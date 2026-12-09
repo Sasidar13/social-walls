@@ -959,6 +959,179 @@ span.chbtn.on:hover,span.chbtn:not(.on):hover{background:transparent}
 
 .btn.primary:disabled{opacity:.42;cursor:not-allowed;filter:none}
 .btn[hidden]{display:none}
+
+/* spacing: nothing in the preview column shrinks over the toolbar */
+.preview>*{flex-shrink:0}
+.ptool{padding:10px 16px 12px}
+.preview .stagebox{padding:0 16px 24px}
+.hlife{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+/* update wall dialog */
+#dialog.updlg{width:min(100%,540px)}
+.upd-sub{margin:4px 0 0!important}
+.upd-note{display:flex;gap:8px;align-items:center;margin:14px 0 2px;font-size:14px;color:var(--mut)}
+.upd-list{list-style:none;margin:10px 0 0;padding:0}
+.upd-row{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;cursor:pointer;position:relative}
+.upd-cb{position:absolute;opacity:0;width:1px;height:1px}
+.upd-ring{width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);flex:none;margin-top:1px;display:grid;place-items:center}
+.upd-cb:checked+.upd-ring{background:var(--acc);border-color:var(--acc)}
+.upd-cb:checked+.upd-ring::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.upd-cb:focus-visible+.upd-ring{outline:2px solid var(--acc);outline-offset:2px}
+.upd-txt{display:block;min-width:0}
+.upd-txt strong{display:block;font-size:16px}
+.upd-txt .sum{display:block;margin-top:3px}
+.upd-txt small{display:block;color:var(--mut);margin-top:3px}
+.upd-det{margin:0 0 8px 44px;padding:0 0 0 18px;color:var(--mut);font-size:13.5px;display:grid;gap:3px}
+.upd-toggle{display:flex;align-items:center;gap:6px;margin:6px auto 0;border:0;background:transparent;color:var(--mut);font:500 14px var(--fb);padding:8px}
+.upd-toggle:hover{color:var(--ink)}
+.upd-foot{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+.upd-foot #upd-count{display:block;color:var(--mut);font-size:14px}
+.upd-foot .dact{margin-top:14px}
+.upd-det[hidden]{display:none}
+
+/* Live tab */
+.ri[hidden]{display:none}
+.livehead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.livehead h2{margin:0}
+.lrow.livestat{margin-top:10px;padding:12px 4px;gap:14px}
+.lstico{display:grid;flex:none}.lstico .ico{width:24px;height:24px}
+.lstico.ok{color:var(--ok)}.lstico.warn{color:var(--warn)}.lstico.mut{color:var(--mut)}
+.livestat small.ok{color:var(--ok)}.livestat small.warn{color:var(--warn)}.livestat small.mut{color:var(--mut)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin:12px 4px 16px}
+.ltile small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5px}
+.ltile small .ico{width:16px;height:16px}
+.ltile b{display:flex;align-items:center;gap:4px;font-size:19px;margin-top:5px}
+.ltile b.warn,.ltile.warnt b{color:var(--warn)}.ltile b.ok{color:var(--ok)}
+button.ltile{border:0;background:transparent;text-align:left;padding:0;color:inherit;cursor:pointer}
+button.ltile:hover b{text-decoration:underline}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.qcard{border:1px solid var(--line);background:var(--s1);border-radius:14px;padding:14px;text-align:left;display:grid;gap:5px;min-height:110px;align-content:start;min-width:0}
+.qcard:hover{border-color:var(--mut)}
+.qcard .ico{width:22px;height:22px;color:var(--mut)}
+.qcard strong{font-size:16px;margin-top:6px}
+.qcard small{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrrow{display:flex;align-items:center;gap:12px;padding:18px 4px 14px}
+.liveend{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.btn.danger-text{color:var(--danger);border-color:transparent;background:transparent}
+.btn.danger-text:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.shlist{list-style:none;margin:10px 0 0;padding:0}
+.shrow{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:13px 2px}
+.shrow strong{display:block;font-size:16px}
+.shrow small{display:block;color:var(--mut);margin-top:2px}
+.shrow.chk{justify-content:flex-start;cursor:pointer;position:relative;gap:14px}
+.shname{font-size:16px}
+
+/* delete dialog, live tab bits, moderation sub-tabs, smart approve */
+.del-head{display:flex;align-items:center;gap:12px}
+.del-head h2{margin:0}
+.del-ico{color:var(--danger);display:grid}.del-ico .ico{width:26px;height:26px}
+.del-sub{margin:14px 0 10px!important;font-size:16px}
+.del-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+.del-list li{display:flex;gap:12px;align-items:flex-start;color:var(--mut)}
+.del-list li .ico{flex:none;margin-top:3px}
+.del-list li:first-child .ico{color:var(--danger)}
+.del-ack{display:flex;align-items:center;gap:12px;cursor:pointer;position:relative;margin:4px 0 6px}
+#dialog .dact .btn:disabled{cursor:not-allowed}
+.urlrow2{display:flex;align-items:center;gap:12px;padding:6px 4px 14px}
+.urlrow2 .lmain{min-width:0}
+.urltxt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.btn.danger-outline{border-color:color-mix(in srgb,var(--danger) 55%,var(--line));color:var(--danger);background:transparent;font-weight:600;min-height:42px}
+.btn.danger-outline:hover{background:color-mix(in srgb,var(--danger) 9%,transparent)}
+.shrow small.pend,.qrrow small.pend{color:var(--warn)}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}
+.subtabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:99px;padding:6px 14px;font:500 14px var(--fb)}
+.subtabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.subtabs .cnt{font-size:12.5px;opacity:.75}
+#dialog.smartdlg{width:min(100%,520px)}
+.sa-sub{margin:4px 0 12px!important;color:var(--mut)}
+.sa-sum{margin:8px 0 4px!important;font-size:14px}
+
+/* background layers, patterns, export */
+.wbg,.wbgc,.wshade,.wpat{position:absolute;inset:0;pointer-events:none}
+.wpat{background-repeat:repeat}
+.patrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
+.patchip{border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:6px 6px 5px;display:grid;gap:5px;justify-items:center;font-size:12px;color:var(--ink)}
+.patchip i{display:block;width:100%;height:34px;border-radius:6px;background-color:#14213d;background-repeat:repeat}
+.patchip[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+#dialog.expdlg{width:min(100%,500px)}
+.exp-sub{margin:4px 0 6px!important;color:var(--mut)}
+
+/* featured content kinds, half screens, hover delete, pattern dropdown + AI */
+.icard{position:relative}
+.rowdel{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;border:0;background:var(--s1);border-radius:8px;color:var(--danger);opacity:0;transition:opacity .12s;box-shadow:0 1px 4px rgba(10,20,50,.18)}
+.icard:hover .rowdel,.icard:focus-within .rowdel,.rowdel:focus-visible{opacity:1}
+.rowdel:hover{background:color-mix(in srgb,var(--danger) 12%,var(--s1))}
+@media(hover:none){.rowdel{opacity:1}}
+.ktag{display:inline-flex;margin:12px 0 4px;padding:4px 12px;border-radius:99px;background:var(--acc-wash);color:var(--acc);font-weight:600;font-size:13px}
+.hchoices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.hopt{border:2px solid var(--line);background:var(--s1);border-radius:14px;padding:10px;display:grid;gap:4px;justify-items:start;text-align:left}
+.hopt strong{font-size:15px}.hopt small{color:var(--mut)}
+.hopt[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.hdiag{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;background:var(--s3);border:1px solid var(--line);overflow:hidden;margin-bottom:4px}
+.hdiag.v{aspect-ratio:9/12;width:58%}
+.hdiag i{position:absolute;background:var(--acc)}
+.hdiag.h.first i{left:0;top:0;bottom:0;width:50%}.hdiag.h.rear i{right:0;top:0;bottom:0;width:50%}
+.hdiag.v.first i{left:0;right:0;top:0;height:50%}.hdiag.v.rear i{left:0;right:0;bottom:0;height:50%}
+.whalf.h.first{right:auto;left:0}
+.whalf.v.first{bottom:auto;top:0}
+.wcol.halfh.first{left:50%;right:0}
+.wcol.halfv.first{top:50%;bottom:0}
+.whalf.fh{background:#101626;padding:0;gap:0;justify-content:flex-start}
+.whalf.fh .fhmedia{flex:1 1 52%;background-size:cover;background-position:center;min-height:0}
+.whalf.fh .fhtext{flex:0 0 auto;padding:calc(var(--u)*2) calc(var(--u)*2.4);display:grid;gap:calc(var(--u)*.7)}
+.whalf.fh .fhtext h2{margin:0;font:800 calc(var(--u)*3.4)/1.05 var(--fd)}
+.whalf.fh .fhtext p{margin:0;font-size:calc(var(--u)*1.8);opacity:.85;line-height:1.3}
+.whalf.fh.h .fhmedia{flex-basis:56%}
+.fullspot{position:relative;background-size:cover;background-position:center;border-radius:calc(var(--u)*1.2);overflow:hidden}
+.fulltext{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*3) calc(var(--u)*3.2);background:linear-gradient(to top,rgba(5,8,16,.88) 20%,rgba(5,8,16,0));color:#fff;display:grid;gap:calc(var(--u)*.8)}
+.fulltext h2{margin:0;font:800 calc(var(--u)*5)/1.04 var(--fd)}
+.fulltext p{margin:0;font-size:calc(var(--u)*2.2);opacity:.9;max-width:70%}
+#dialog.fkdlg{width:min(100%,520px)}
+.fk-sub{margin:4px 0 12px!important;color:var(--mut)}
+.fklist{display:grid;gap:10px;margin-bottom:6px}
+.fkopt{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--s1);border-radius:14px;padding:12px 14px;text-align:left}
+.fkopt:hover{border-color:var(--acc);background:var(--acc-wash)}
+.kdiag{display:block;width:92px;flex:none}.kdiag svg{display:block;width:100%;height:auto}
+.fktxt strong{display:block;font-size:16px}.fktxt small{display:block;color:var(--mut);margin-top:2px}
+.patsel{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:8px 12px;font-weight:500;text-align:left;margin:6px 0 14px}
+.patsel span{flex:1}
+.patsw{display:block;width:34px;height:26px;border-radius:6px;background-color:#14213d;background-repeat:repeat;flex:none;border:1px solid var(--line)}
+.pop.patmenu{padding:6px;width:auto}
+.patlist{display:grid;gap:2px;max-height:min(70vh,420px);overflow:auto}
+.patopt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:8px;padding:8px 10px;text-align:left;font-weight:500}
+.patopt:hover{background:var(--s3)}
+.patopt[aria-selected="true"]{background:var(--acc-wash);color:var(--acc)}
+.patopt.ai{color:var(--acc);font-weight:600}
+.patopt.ai .ico{width:20px;height:20px;margin:0 7px 0 5px}
+.patgrp{font:700 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 10px 4px}
+.patsep{height:1px;background:var(--line);margin:4px 2px}
+#dialog.patdlg{width:min(100%,560px)}
+.pa-sub{margin:4px 0 12px!important;color:var(--mut)}
+.pa-tplh{font:600 13px var(--fb);color:var(--mut);margin:4px 0 8px}
+.pa-result{margin-top:14px;min-height:8px}
+.pa-busy{display:flex;align-items:center;gap:10px;color:var(--mut);padding:18px 4px}
+.spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--acc);border-radius:50%;display:inline-block;animation:spinr .8s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.pa-prev{height:130px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.pa-prev>div{width:100%;height:100%;background-repeat:repeat}
+.pa-by{display:block;margin-top:8px;color:var(--mut)}
+
+/* video media, inline chooser */
+.card .media{position:relative}
+.media>video,.spotmedia>video,.fhmedia>video,.fullspot>video,.ithumb>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.spotmedia,.fhmedia,.fullspot,.ithumb{position:relative;overflow:hidden}
+.fullspot>.fulltext{z-index:1}
+video.preimg{display:block;width:100%;max-height:170px;border-radius:10px;margin-top:8px;background:#000;object-fit:contain}
+#pbody .fklist{margin-top:6px}
+#pbody .fkopt{width:100%}
+#pbody .kdiag{width:84px}
+
+.vidtap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;border:0;border-radius:99px;padding:calc(var(--u)*1) calc(var(--u)*2.2);background:rgba(255,255,255,.95);color:#111;font:700 max(12px,calc(var(--u)*1.6)) var(--fb);box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer}
+.vidnote{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:calc(var(--u)*1) calc(var(--u)*1.6);background:rgba(8,12,24,.82);color:#fff;font:600 max(11px,calc(var(--u)*1.3)) var(--fb);text-align:center}
+
+/* content type pill that doubles as a dropdown */
+.ktwrap{position:relative;display:inline-block;margin:12px 0 6px}
+.ktsel{appearance:none;-webkit-appearance:none;border:0;border-radius:99px;background:var(--acc-wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232748ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--acc);font:700 15px var(--fb);padding:9px 36px 9px 18px;cursor:pointer;width:auto;min-height:0}
+.ktsel:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1029,6 +1202,8 @@ monitorx:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 1
 monitorok:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4m-2.6-7 2-2 3.4-3.4"/>',
 monitorwarn:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 6.8v3.6M12 12.7v.1"/>',
 shieldalert:'<path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="M12 8.5v4M12 15.4v.1"/>',
+power:'<path d="M12 3v8M6.4 6.4a8 8 0 1 0 11.2 0"/>',
+sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
 lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 alignl:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',alignc:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',alignr:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>'};
 const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -1054,6 +1229,16 @@ const SHAPEDIM={standard:[14,8],wide:[16,7],ultrawide:[18,5],square:[10,10],port
 const FIT={banner:['standard','wide','ultrawide'],half:['standard','wide','square','portrait'],full:['standard','wide','ultrawide','square','portrait']};
 const ATYPES={banner:['Banner','A strip across the top. Posts keep playing below it.'],half:['Half screen','Posts on one side, your message on the other. Right half on wide screens, bottom half on tall ones.'],full:['Full screen','Covers the whole wall until you turn it off.']};
 const ANNBG=['#2748ff','#d6174f','#0f7a55','#e0a100','#14213d','#111111','#ffffff'];
+const PATS=[['none','None'],['dots','Dots'],['grid','Grid'],['lines','Lines'],['diag','Diagonal'],['waves','Waves'],['checks','Checks']];
+const PATF={custom:7,dots:3,grid:5,lines:2.4,diag:2.2,waves:8,checks:6},PATP={dots:13,grid:20,lines:10,diag:9,waves:24,checks:22};
+function patUri(k,dark,custom){if(k==='custom')return custom&&custom.svg?tileUri(custom.svg,dark):'none';const C=dark?'%23ffffff':'%230f1423',O=dark?'.17':'.12';const S={
+ dots:`<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><circle cx='13' cy='13' r='1.8' fill='${C}' fill-opacity='${O}'/></svg>`,
+ grid:`<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M40 0H0V40' fill='none' stroke='${C}' stroke-opacity='${O}' stroke-width='1.2'/></svg>`,
+ lines:`<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><path d='M0 10H20' stroke='${C}' stroke-opacity='${O}' stroke-width='1.2'/></svg>`,
+ diag:`<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18'><path d='M-2 2l4-4M0 18L18 0M16 20l4-4' stroke='${C}' stroke-opacity='${O}' stroke-width='1.3'/></svg>`,
+ waves:`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='16'><path d='M0 8c6 0 6-6 12-6s6 6 12 6 6-6 12-6 6 6 12 6' fill='none' stroke='${C}' stroke-opacity='${O}' stroke-width='1.4'/></svg>`,
+ checks:`<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect width='24' height='24' fill='${C}' fill-opacity='${O}'/><rect x='24' y='24' width='24' height='24' fill='${C}' fill-opacity='${O}'/></svg>`}[k];
+ return S?`url('data:image/svg+xml,${encodeURIComponent(S.replace(/%23/g,'#')).replace(/'/g,'%27')}')`:'none'}
 const BG=['#14213d','#1b3a2f','#3b2a56','#4a2c2a','#0f1115','#eef1f6'];
 const DEFLABEL={name:'Name',email:'Email',phone:'Phone number',photo:'Media',description:'Message',cta:'Send to the wall'};
 const FTYPE={name:'Short text',email:'Email address',phone:'Phone number',photo:'Media upload',description:'Long text (up to 280 characters)',cta:'Button text (call to action)'};
@@ -1110,16 +1295,17 @@ const svgURI=s=>'data:image/svg+xml,'+encodeURIComponent(s);
 const LOGO_TS=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2748ff"/><path d="M13 45 25 19l9 17 6-10 11 19" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 const LOGO_CAFE=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#7a4a2b"/><path d="M18 26h24v10a12 12 0 0 1-24 0V26Zm24 3h4a5 5 0 0 1 0 10h-4M24 16c0 3 4 3 4 6M32 16c0 3 4 3 4 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 const SRCNAME=s=>s==='Audience'?'Guest (QR)':s;
-const srcOptions=(cur,posts)=>['all','Instagram','X','Threads','LinkedIn','Google Reviews','Audience'].map(k=>`<option value="${k}" ${cur===k?'selected':''}>${k==='all'?'All sources':SRCNAME(k)+' ('+posts.filter(p=>p.source===k).length+')'}</option>`).join('');
+const msrcOk=(sel,p)=>sel==='all'||(sel==='social'?p.source!=='Audience':p.source===sel);
+const srcOptions=(cur,posts)=>['all','social','Instagram','X','Threads','LinkedIn','Google Reviews','Audience'].map(k=>`<option value="${k}" ${cur===k?'selected':''}>${k==='all'?'All sources':k==='social'?'All social networks ('+posts.filter(p=>p.source!=='Audience').length+')':SRCNAME(k)+' ('+posts.filter(p=>p.source===k).length+')'}</option>`).join('');
 const OFFS=[8,22,35,47,52,63,71,84,96,110,125,138,150,163,178,195,210,18,41,66,92,130,155,14,29,44,58,72,86,20,50,80];
 const visitSeed=now=>{const t0=new Date();t0.setHours(0,0,0,0);return [5,9,14,20,27,33,41,52,60,75,88,97,110,125,140,160,185].map(m=>now-m*60000).concat([130,200,260,330,400,480,560].map(m=>t0.getTime()-m*60000))};
 const mkPost=(t,i,status)=>({id:uid(),...t,time:Date.now()-i*97000-30000,status,approvedAt:status==='approved'?Date.now()-3600000-i*97000:0});
-const mkFeat=(name,description,rule)=>({id:uid(),on:true,name,description,image:'',rule:rule||'cycle',minutes:5});
+const mkFeat=(name,description,rule,kind)=>({id:uid(),on:true,name,description,image:'',mediaType:'',rule:rule||'cycle',minutes:5,kind:kind||'post',half:'first'});
 const tx=(text,size,bold,font)=>({text,font:font||'display',size,color:'#ffffff',bold,italic:false,underline:false,align:'left'});
-const mkAnn=(type,t,s,d)=>{const a={id:uid(),type,status:'off',schedule:{on:false,start:'',end:''},bg:'#2748ff',title:tx(t,'M',true),subtitle:tx(s,'M',false,'sans'),description:tx(d,'M',false,'sans')};if(type==='full'){['title','subtitle','description'].forEach(k=>a[k].align='center')}return a};
+const mkAnn=(type,t,s,d)=>{const a={id:uid(),type,half:'rear',status:'off',schedule:{on:false,start:'',end:''},bg:'#2748ff',title:tx(t,'M',true),subtitle:tx(s,'M',false,'sans'),description:tx(d,'M',false,'sans')};if(type==='full'){['title','subtitle','description'].forEach(k=>a[k].align='center')}return a};
 const conn=(on,account)=>({connected:!!on,account:account||''});
-const baseConfig=(title)=>({title,logo:'',bg:'#14213d',bgimg:'',screen:{preset:'16:9',w:16,h:9},
- layout:{type:'grid',columns:3,movement:'rotate',interval:8},
+const baseConfig=(title)=>({title,logo:'',bg:'#14213d',bgimg:'',bgpattern:'none',bgopacity:100,screen:{preset:'16:9',w:16,h:9},
+ layout:{type:'grid',columns:3,movement:'static',interval:8},
  connections:{Instagram:{on:false},X:{on:false},Threads:{on:false},LinkedIn:{on:false},'Google Reviews':{on:false}},
  collect:{terms:[]},
  sentiments:['Positive','Neutral','Negative'],language:'All languages',types:['image','text','video'],
@@ -1151,7 +1337,8 @@ const KEY='walls.proto.v8';
 let S=(()=>{try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.walls))return d}}catch(e){}return {walls:[],cur:null}})();
 S.profile=S.profile||{name:'Alex Morgan',email:'alex.morgan@example.com',title:'Event producer',org:'',phone:'',tz:'Automatic (browser)'};
 S.users=S.users||[{id:uid(),name:S.profile.name,email:S.profile.email,role:'Admin',owner:true,status:'Active'},{id:uid(),name:'Priya Shah',email:'priya.shah@example.com',role:'Moderator',status:'Active'},{id:uid(),name:'Marcus Webb',email:'marcus.webb@example.com',role:'Admin',status:'Active'},{id:uid(),name:'Elena Rossi',email:'elena.rossi@example.com',role:'Moderator',status:'Invited'}];
-S.tickets=S.tickets||[];
+S.tickets=S.tickets||[];S.patterns=S.patterns||[];
+S.walls.forEach(w=>{[w.config,w.published].forEach(c=>{if(c&&c.layout&&c.layout.movement==='rotate')c.layout.movement='static'})});
 S.walls.forEach(w=>{if(w.status==='live'&&!w.published)w.published=JSON.parse(JSON.stringify(w.config))});
 S.walls.forEach(w=>{const f=w.config.audience&&w.config.audience.fields;if(!f)return;if(f.photo&&f.photo.label==='Photo')f.photo.label='Media';if(!f.cta)f.cta={on:true,required:false,label:'Send to the wall'}});
 (()=>{const had=!!S.channels;const first={};S.walls.forEach(w=>{const cn=(w.config&&w.config.connections)||{};NETWORKS.forEach(n=>{const k=cn[n];if(k&&k.connected&&first[n]===undefined)first[n]=k.account||''})});
@@ -1179,8 +1366,8 @@ const kOf=r=>Math.min(2,Math.max(.7,1.33/Math.sqrt(r)));
 const shapeKey=r=>r<.9?'portrait':r<1.3?'square':r<1.9?'standard':r<2.8?'wide':'ultrawide';
 const screenName=c=>c.screen.preset==='custom'?`Custom ${c.screen.w}:${c.screen.h}`:SCREENS[c.screen.preset][0];
 const hasText=a=>['title','subtitle','description'].some(k=>a[k].text.trim());
-function annActive(a){if(a.status!=='on')return false;const sc=a.schedule;if(!sc||!sc.on)return true;const s0=new Date(sc.start),e0=new Date(sc.end),n=new Date();return !isNaN(s0)&&!isNaN(e0)&&n>=s0&&n<=e0}
-const activeAnn=w=>w.config.announcements.find(a=>annActive(a)&&hasText(a))||null;
+function annActive(a){if(a.force==='off')return false;if(a.force==='on')return true;const sc=a.schedule;if(sc&&sc.on){const s0=new Date(sc.start),e0=new Date(sc.end),n=new Date();return !isNaN(s0)&&!isNaN(e0)&&n>=s0&&n<=e0}return a.status==='on'}
+const activeAnn=w=>w.config.announcements.find(a=>a.force==='on'&&hasText(a))||w.config.announcements.find(a=>annActive(a)&&hasText(a))||null;
 
 /* undo / history */
 let U={undo:[],redo:[],key:null,t:0,id:null};
@@ -1188,9 +1375,145 @@ const snap=w=>({config:clone(w.config),st:Object.fromEntries(w.posts.map(p=>[p.i
 function applySnap(w,s){w.config=clone(s.config);w.posts.forEach(p=>{if(s.st[p.id]){p.status=s.st[p.id];if(p.status==='approved'&&!p.approvedAt)p.approvedAt=Date.now()}})}
 const liveCfg=w=>(w.status==='live'&&w.published)?w.published:w.config;
 const liveWall=w=>(w&&w.status==='live'&&w.published)?{...w,config:w.published}:w;
-const cfgSig=c=>JSON.stringify({...c,moderation:null,audience:{...c.audience,moderation:null}});
-const pendingUpdate=w=>!!w&&w.status==='live'&&!!w.published&&cfgSig(w.config)!==cfgSig(w.published);
-function mutate(fn,key,o={}){const w=W();const now=Date.now();if(!(key&&U.key===key&&now-U.t<900)){U.undo.push(snap(w));if(U.undo.length>60)U.undo.shift();U.redo=[]}U.key=key||null;U.t=now;fn(w);w.updated=now;changed(o)}
+/* ---------- Live tab ---------- */
+const fmtClock=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+function liveHead(w){return `<div class="livehead"><h2>Live</h2>${pendingUpdate(w)?'<span class="tag warn">Unpublished changes</span>':'<span class="tag ok"><i class="dot"></i>Published</span>'}</div>`}
+function liveHome(w){const lw=liveWall(w),c=lw.config,wc=w.config;
+ const sel=NETWORKS.filter(n=>c.connections[n]&&c.connections[n].on);const good=sel.filter(n=>S.channels[n]&&S.channels[n].connected).length;
+ const sess=sessionList(w.id),online=sess.filter(x=>x.state==='ok').length,late=sess.filter(x=>x.state==='late').length;
+ const pend=counts(w).pending,avail=visible(lw).length,an=activeAnn(w),nf=wc.featured.filter(f=>f.on&&f.name.trim()).length;
+ const srcBad=sel.length&&good<sel.length;
+ const st=(srcBad||late)?{cls:'warn',ic:'alert',t:'Needs attention'}:online?{cls:'ok',ic:'checkc',t:'Running smoothly'}:{cls:'mut',ic:'monitor',t:'Waiting for a display'};
+ const qrNow=!!wc.audience.enabled,qrLive=!!c.audience.enabled;
+ return `<button class="lrow livestat" data-act="page" data-val="display"><span class="lstico ${st.cls}">${ico(st.ic)}</span><span class="lmain"><strong>Wall status</strong><small class="${st.cls}">${st.t}</small></span>${ico('arrow','sm')}</button>
+ <div class="lgrid">
+  <div class="ltile"><small>${ico('antenna','sm')} Source health</small><b class="${srcBad?'warn':''}">${sel.length?`${good}/${sel.length} healthy`:'None selected'}</b></div>
+  <div class="ltile"><small>${ico('monitor','sm')} Active sessions</small><b>${online} active</b></div>
+  <div class="ltile"><small>${ico('layers','sm')} Available posts</small><b>${avail} eligible</b></div>
+  ${pend?`<button class="ltile warnt" data-act="page" data-area="content" data-val="moderation"><small>${ico('shieldalert','sm')} Review pending</small><b>${pend} ${pend===1?'post':'posts'} ${ico('arrow','sm')}</b></button>`:`<div class="ltile"><small>${ico('shield','sm')} Review pending</small><b class="ok">Up to date</b></div>`}
+ </div>
+ <div class="urlrow2"><span class="lico">${ico('ext')}</span><span class="lmain"><strong>Live URL</strong><small class="urltxt" title="${esc(displayURL())}">${esc(displayURL())}</small></span><button class="btn sm" data-act="copydisp">${ico('copy','sm')} Copy URL</button></div>
+ <div class="hdiv"></div>
+ <div class="sect" style="margin-top:14px">Quick actions</div>
+ <div class="qgrid"><button class="qcard" data-act="page" data-val="showann">${ico('megaphone')}<strong>Announcement</strong><small>${an?esc(annTitle(an)):'Show announcement…'}</small></button><button class="qcard" data-act="page" data-val="featlive">${ico('star')}<strong>Featured content</strong><small>${nf} enabled</small></button></div>
+ <div class="qrrow"><span class="lico">${ico('qr')}</span><span class="lmain"><strong>Guest QR</strong><small class="${qrNow!==qrLive?'pend':''}">${qrNow?'Visible on wall':'Hidden'}${qrNow!==qrLive?' · after update':''}</small></span><button type="button" class="switch" role="switch" aria-checked="${qrNow}" aria-label="Show the guest QR on the wall" data-act="liveqr"></button></div>
+ <div class="hdiv"></div>
+ <button class="btn danger-outline" data-act="endwallask" style="width:100%;margin-top:6px">${ico('power','sm')} End wall</button>`}
+function displaySub(w){const on=sessionList(w.id).filter(x=>x.state==='ok').length;return `${on} active ${on===1?'session':'sessions'} · ${pendingUpdate(w)?'Changes not published yet':'Published version up to date'}`}
+function displayUI(w){const sess=sessionList(w.id);
+ return `<ul class="sesslist">${sess.length?sess.map(x=>`<li class="sess"><span class="sico ${x.state}">${ico(x.state==='ok'?'monitorok':x.state==='late'?'monitorwarn':'monitorx')}</span><div><strong>${esc(x.name)}</strong><small>Last seen ${ago(x.last)}</small></div><span class="sst ${x.state}">${x.state==='ok'?'Healthy':x.state==='late'?'Update delayed':'Offline'}</span></li>`).join(''):'<li class="sess none">No displays opened yet. Use Full screen to start one.</li>'}</ul><p class="sessnote">Sessions are tracked in this browser only.</p>`}
+function annRowsHTML(w){const q=(ed.liveQ||'').trim().toLowerCase();const act=activeAnn(w);const pa=w.published?activeAnn({config:w.published}):null;
+ const list=w.config.announcements.filter(a=>!q||annTitle(a).toLowerCase().includes(q));
+ return list.length?list.map(a=>{const want=!!act&&act.id===a.id,liveOn=!!pa&&pa.id===a.id;const sc=a.schedule&&a.schedule.on;const when=sc?fmtClock(a.schedule.start):'';
+  const stat=want&&liveOn?'On the wall':want?'Shows after update':liveOn?'Hides after update':sc?'Scheduled'+(when?' · '+when:''):'Prepared';
+  return `<li class="shrow"><div><strong>${esc(annTitle(a))}</strong><small class="${want!==liveOn?'pend':''}">${stat}</small></div><button class="btn sm" data-act="annshow" data-val="${a.id}">${want?'Hide':'Show'}</button></li>`}).join(''):'<li class="empty-list">No announcements match.</li>'}
+function featRowsHTML(w){const q=(ed.liveQ||'').trim().toLowerCase();const pub=(w.published&&w.published.featured)||[];const list=w.config.featured.filter(f=>f.name.trim()&&(!q||f.name.toLowerCase().includes(q)));
+ return list.length?list.map(f=>{const want=!!f.on,liveOn=!!(pub.find(x=>x.id===f.id)||{}).on;const stat=want&&liveOn?'On the wall':want?'Shows after update':liveOn?'Hides after update':'Hidden';
+  return `<li class="shrow"><div><strong>${esc(f.name)}</strong><small class="${want!==liveOn?'pend':''}">${stat}</small></div><button class="btn sm" data-act="featshow" data-val="${f.id}">${want?'Hide':'Show'}</button></li>`}).join(''):'<li class="empty-list">No featured content match.</li>'}
+const showAnnUI=w=>`<div class="field"><label class="sr" for="liveq">Search announcements</label><input type="search" id="liveq" data-live-q="ann" placeholder="Search announcements..." value="${esc(ed.liveQ||'')}" autocomplete="off"></div><ul class="shlist" id="shlist">${annRowsHTML(w)}</ul>`;
+const featLiveUI=w=>`<div class="field"><label class="sr" for="liveq">Search featured content</label><input type="search" id="liveq" data-live-q="feat" placeholder="Search featured content..." value="${esc(ed.liveQ||'')}" autocomplete="off"></div><ul class="shlist" id="shlist">${featRowsHTML(w)}</ul>`;
+
+/* ---------- background patterns: dropdown + AI ---------- */
+const PATTPL=[['Art festival doodles','Playful hand-drawn doodles for an art festival: squiggles, stars, paint splashes and tiny brushes'],['Gallery brush strokes','Loose abstract brush strokes and geometric shapes for a gallery opening'],['Circuit board','Fine-line circuit board traces with square nodes for a tech conference'],['Developer summit','Isometric cubes, brackets and data nodes for a developer summit'],['Science and space','Tiny planets, rockets and sparkles for a science and innovation expo'],['Topographic lines','Minimal topographic contour lines for a technical keynote']];
+const SVGOK={svg:1,g:1,path:1,circle:1,rect:1,line:1,polyline:1,polygon:1,ellipse:1};
+const ATTROK=['d','cx','cy','r','rx','ry','x','y','x1','y1','x2','y2','points','width','height','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-opacity','fill-opacity','opacity','transform','fill-rule','stroke-dasharray'];
+function cleanTile(txt){const m=/<svg[\s\S]*<\/svg>/i.exec(String(txt||''));if(!m)return '';let doc;try{doc=new DOMParser().parseFromString(m[0],'image/svg+xml')}catch(e){return ''}
+ if(doc.querySelector('parsererror')||doc.documentElement.nodeName.toLowerCase()!=='svg')return '';let n=0;
+ const walk=node=>{let out='';node.childNodes.forEach(ch=>{if(ch.nodeType!==1)return;const tag=ch.nodeName.toLowerCase();if(!SVGOK[tag]||++n>80)return;let at='';[...ch.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value;if(!ATTROK.includes(k)||/url\s*\(|javascript:|expression|[<>]/i.test(v))return;at+=` ${k}="${v.replace(/"/g,'&quot;')}"`});out+=`<${tag}${at}>${walk(ch)}</${tag}>`});return out};
+ const inner=walk(doc.documentElement);return inner.length>12?inner:''}
+function tileUri(inner,dark){const C=dark?'#ffffff':'#0f1423',O=dark?.2:.14;const body=String(inner||'').replace(/(fill|stroke)="(?!none)[^"]*"/gi,'$1="'+C+'"');
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g opacity='${O}'>${body}</g></svg>`;return `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g,'%27')}')`}
+function localTile(prompt){let h=2166136261;for(const ch of String(prompt)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}let a=h>>>0;
+ const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const ri=(lo,hi)=>Math.floor(lo+R()*(hi-lo+1));
+ const p=String(prompt).toLowerCase(),has=(...ws)=>ws.some(x=>p.includes(x));const S='stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"',F='fill="#000000" stroke="none"';const el=[];
+ if(has('circuit','code','developer','network','cyber','software','digital','tech','node','bracket','isometric','data')){
+  for(let i=0;i<5;i++){let x=ri(1,6)*8,y=ri(1,6)*8;const pts=[[x,y]];for(let j=0;j<3;j++){const d=(ri(0,1)?1:-1)*ri(1,3)*8;if(j%2===0)x=Math.max(8,Math.min(56,x+d));else y=Math.max(8,Math.min(56,y+d));pts.push([x,y])}
+   el.push(`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" ${S}/>`,`<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="2.2" ${S}/>`,`<circle cx="${x}" cy="${y}" r="2.4" ${F}/>`)}
+  el.push(`<rect x="${ri(10,44)}" y="${ri(10,44)}" width="6" height="6" ${S}/>`,`<rect x="${ri(10,44)}" y="${ri(10,44)}" width="5" height="5" ${S}/>`)}
+ else if(has('space','planet','rocket','science','galaxy','astro','cosmic')){
+  for(let i=0;i<3;i++){const x=ri(14,50),y=ri(14,50),r=ri(4,7);el.push(`<circle cx="${x}" cy="${y}" r="${r}" ${S}/>`,`<ellipse cx="${x}" cy="${y}" rx="${r+5}" ry="${Math.round(r/2.4)}" transform="rotate(-20 ${x} ${y})" ${S}/>`)}
+  for(let i=0;i<7;i++){const x=ri(8,56),y=ri(8,56),r=ri(2,3);el.push(`<path d="M${x} ${y-r}V${y+r}M${x-r} ${y}H${x+r}" ${S}/>`)}for(let i=0;i<5;i++)el.push(`<circle cx="${ri(8,56)}" cy="${ri(8,56)}" r="1" ${F}/>`)}
+ else if(has('topo','contour')){[.4,.6,.8,1].forEach((k,i)=>el.push(`<path d="M8 32C20 ${10+i*2} 44 ${10+i*2} 56 32S44 54 32 52 10 50 8 32Z" transform="translate(32 32) scale(${k}) translate(-32 -32)" ${S}/>`))}
+ else{for(let i=0;i<8;i++){const x=ri(10,46),y=ri(10,46),k=ri(0,4),rot=ri(0,359);let m;
+   if(k===0)m=`<path d="M${x} ${y}q4 -7 8 0t8 0t8 0" ${S}/>`;else if(k===1){const r=5,pts=[0,1,2,3,4].map(j=>{const ang=-Math.PI/2+j*4*Math.PI/5;return `${(x+6+r*Math.cos(ang)).toFixed(1)},${(y+6+r*Math.sin(ang)).toFixed(1)}`}).join(' ');m=`<polygon points="${pts}" ${S}/>`}
+   else if(k===2)m=`<circle cx="${x+4}" cy="${y+4}" r="${ri(3,5)}" ${S}/>`;else if(k===3)m=`<path d="M${x} ${y+8}a8 8 0 0 1 14 -3" ${S}/><circle cx="${x+3}" cy="${y+2}" r="1.3" ${F}/><circle cx="${x+9}" cy="${y+1}" r="1" ${F}/>`;else m=`<path d="M${x} ${y}l9 9M${x+9} ${y}l-9 9" ${S}/>`;
+   el.push(`<g transform="rotate(${rot} ${x+6} ${y+6})">${m}</g>`)}}
+ return el.join('')}
+async function aiTile(prompt,attempt){let sample=null;try{if(window.claude&&claude.use)sample=await claude.use('sample')}catch(e){}
+ if(sample){const ask=`You design seamless background pattern tiles for event display walls.\nBrief: ${prompt}\n\nReturn ONLY one SVG element, with no markdown and no commentary.\nRules:\n- width="64" height="64" viewBox="0 0 64 64"\n- monochrome: use only #000000 for every stroke and fill; transparent background (no full-size rectangle)\n- every element must carry explicit fill and stroke attributes (fill="none" for outlines)\n- stroke-width between 1 and 2.5, stroke-linecap="round"\n- only path, circle, rect, line, polyline, polygon, ellipse and g; no text, images, gradients, filters, styles or scripts\n- at most 40 elements; sparse, subtle motifs; keep everything at least 6 units from the edges so the tile repeats cleanly`;
+  try{const r=await sample(ask,{modelTier:'quick',cache:false});const inner=cleanTile(r.text);if(inner)return {inner,by:'ai'}}catch(e){}}
+ return {inner:localTile(prompt+'#'+attempt),by:'local',noAI:!sample}}
+const pa={prompt:'',tile:null,by:'',attempt:0,busy:false,noAI:false};
+const patLabel=c=>{const k=c.bgpattern||'none';if(k==='custom')return (c.bgcustom&&c.bgcustom.name)||'AI pattern';return (PATS.find(x=>x[0]===k)||[0,'None'])[1]};
+const patSw=(k,svg)=>`<i class="patsw" style="${k==='none'?'':k==='custom'?`background-image:${tileUri(svg,true)};background-size:32px auto`:`background-image:${patUri(k,true)};background-size:${PATP[k]}px auto`}"></i>`;
+const patDropHTML=c=>`<button type="button" class="patsel" id="patsel" data-act="patmenu" aria-haspopup="listbox" aria-expanded="false">${patSw(c.bgpattern||'none',c.bgcustom&&c.bgcustom.svg)}<span>${esc(patLabel(c))}</span>${ico('chevdown','sm')}</button>`;
+function patMenuHTML(){const c=W().config,cur=c.bgpattern||'none';const lib=S.patterns||[];
+ return `<div class="patlist" role="listbox" aria-label="Pattern">${PATS.map(([k,l])=>`<button type="button" role="option" class="patopt" data-act="patpick" data-val="${k}" aria-selected="${cur===k}">${patSw(k)}<span>${l}</span></button>`).join('')}
+ ${lib.length?`<div class="patgrp">Your AI patterns</div>${lib.map(it=>`<button type="button" role="option" class="patopt" data-act="patpick" data-val="lib:${it.id}" aria-selected="${cur==='custom'&&c.bgcustom&&c.bgcustom.id===it.id}">${patSw('custom',it.svg)}<span>${esc(it.name)}</span></button>`).join('')}`:''}
+ <div class="patsep"></div><button type="button" class="patopt ai" data-act="pataimake">${ico('sparkle','sm')}<span>Create with AI…</span></button></div>`}
+function patDlgHTML(){return `<h2 id="dlgtitle">Create a pattern with AI</h2><p class="pa-sub">Describe a doodle or pattern. We’ll draw a seamless tile for your wall background.</p>
+ <div class="field"><label for="pa-prompt">Describe your pattern</label><textarea id="pa-prompt" maxlength="200" placeholder="e.g. Fine-line circuit traces and nodes for a developer summit">${esc(pa.prompt)}</textarea><p class="err" id="pa-err" role="alert"></p></div>
+ <div class="pa-tplh">Start from a template</div><div class="chiprow">${PATTPL.map(([l],i)=>`<button type="button" class="chip" data-act="patprompt" data-val="${i}">${esc(l)}</button>`).join('')}</div>
+ <div class="pa-result" id="pa-result" aria-live="polite"></div>
+ <div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn" id="pa-again" data-act="pagen" hidden>Try again</button><button class="btn primary" id="pa-go" data-act="pagen">Generate</button></div>`}
+function paRender(){const r=$('#pa-result'),go=$('#pa-go'),ag=$('#pa-again');if(!r)return;const dark=lum(W().config.bg)<=.5;
+ if(pa.busy){r.innerHTML='<div class="pa-busy"><span class="spin"></span> Drawing your pattern…</div>'}
+ else if(pa.tile){r.innerHTML=`<div class="pa-prev" style="background:${esc(W().config.bg)}"><div style="background-image:${tileUri(pa.tile,dark)};background-size:64px"></div></div><small class="pa-by">${pa.by==='ai'?'Drawn by Claude.':pa.noAI?'Claude isn’t available here, so this one came from the built-in generator.':'Claude couldn’t draw that one, so this came from the built-in generator.'}</small>`}
+ else r.innerHTML='';
+ if(go){go.disabled=pa.busy;go.dataset.act=pa.tile&&!pa.busy?'patuse':'pagen';go.textContent=pa.tile?'Use this pattern':'Generate'}if(ag){ag.hidden=!pa.tile;ag.disabled=pa.busy}}
+
+/* ---------- staged updates for a live wall ---------- */
+const GROUPS=[['announcements','Announcements',['announcements']],['featured','Featured content',['featured']],['sources','Social sources',['connections','collect','sentiments','language','types']],['guests','Guest submissions',['audience']],['post','Post appearance',['post']],['layout','Layout',['layout','screen']],['brand','Branding and background',['title','logo','bg','bgimg','bgpattern','bgcustom','bgopacity']]];
+const groupDefs=cfg=>{const used=new Set(GROUPS.flatMap(g=>g[2]).concat('moderation'));const rest=Object.keys(cfg).filter(k=>!used.has(k));return rest.length?GROUPS.concat([['other','Other settings',rest]]):GROUPS};
+const gSig=(cfg,keys)=>JSON.stringify(keys.map(k=>k==='audience'&&cfg.audience?{...cfg.audience,moderation:null}:k==='announcements'?(()=>{const act=activeAnn({config:cfg});return (cfg.announcements||[]).map(a=>({...a,force:0,_on:!!act&&act.id===a.id}))})():cfg[k]));
+const pendingCount=w=>groupDefs(w.config).filter(([id,l,k])=>gSig(w.config,k)!==gSig(w.published,k)).length;
+const pendingUpdate=w=>!!w&&w.status==='live'&&!!w.published&&pendingCount(w)>0;
+const actorId=()=>{const o=S.users.find(u=>u.owner);return (S.actor&&S.users.some(u=>u.id===S.actor))?S.actor:(o?o.id:'me')};
+const firstOf=n=>String(n||'').trim().split(/\s+/)[0]||'Someone';
+const editorName=id=>id===actorId()?'You':firstOf((S.users.find(u=>u.id===id)||{}).name);
+const LTYPE={grid:'Grid',masonry:'Masonry',bento:'Bento',slideshow:'Slideshow'},MOVE={rotate:'Rotate screens',scroll:'Scroll',static:'Hold still',shuffle:'Shuffle'};
+const DET={avatar:'Author DP',name:'Author name',username:'Author user name',source:'Network',likes:'Likes and ratings',date:'Time posted'};
+const termText=t=>typeof t==='string'?t:String(t.value||t.text||t.tag||t.term||t.label||JSON.stringify(t));
+const annTitle=a=>(a.title&&a.title.text)||(a.subtitle&&a.subtitle.text)||'Untitled announcement';
+function listDiff(a,b,name,onKey){const out=[];const am=new Map((a||[]).map(x=>[x.id,x])),bm=new Map((b||[]).map(x=>[x.id,x]));
+ bm.forEach((x,id)=>{const o=am.get(id);if(!o)out.push(`Added “${name(x)}”`);else if(JSON.stringify(o)!==JSON.stringify(x)){if(o[onKey]!==x[onKey]&&JSON.stringify({...o,[onKey]:0,})===JSON.stringify({...x,[onKey]:0}))out.push(`${(onKey==='on'?x.on:x.status==='on')?'Turn on':'Turn off'} “${name(x)}”`);else out.push(`Edited “${name(x)}”`)}});
+ am.forEach((x,id)=>{if(!bm.has(id))out.push(`Removed “${name(x)}”`)});return out}
+function groupDetails(id,p,c){const out=[];const ch=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
+ if(id==='announcements'){const A=x=>x||[],strip=a=>JSON.stringify({...a,force:0});const pm=new Map(A(p.announcements).map(a=>[a.id,a])),cm=new Map(A(c.announcements).map(a=>[a.id,a]));cm.forEach((a,i)=>{const o=pm.get(i);if(!o)out.push(`Added “${annTitle(a)}”`);else if(strip(o)!==strip(a))out.push(`Edited “${annTitle(a)}”`)});pm.forEach((a,i)=>{if(!cm.has(i))out.push(`Removed “${annTitle(a)}”`)});const pa=activeAnn({config:p}),ca=activeAnn({config:c});if((pa&&pa.id)!==(ca&&ca.id)){if(ca)out.push(`Show “${annTitle(ca)}” on the wall`);else if(pa)out.push(`Hide “${annTitle(pa)}”`)}return out}
+ if(id==='featured')return listDiff(p.featured,c.featured,f=>f.name||'Untitled','on').map(x=>x.replace(/^Turn on/,'Show').replace(/^Turn off/,'Hide'));
+ if(id==='sources'){NETWORKS.forEach(n=>{const a=!!(p.connections&&p.connections[n]&&p.connections[n].on),b=!!(c.connections&&c.connections[n]&&c.connections[n].on);if(a!==b)out.push(`${n} ${b?'selected':'unselected'}`)});
+  const pt=((p.collect||{}).terms||[]).map(termText),ct=((c.collect||{}).terms||[]).map(termText);const add=ct.filter(x=>!pt.includes(x)),rem=pt.filter(x=>!ct.includes(x));
+  if(add.length)out.push(`Added ${add.length===1?'keyword '+add[0]:add.length+' keywords'}`);if(rem.length)out.push(`Removed ${rem.length===1?'keyword '+rem[0]:rem.length+' keywords'}`);
+  if(ch(p.sentiments,c.sentiments))out.push('Sentiment filter updated');if(p.language!==c.language)out.push(`Language: ${p.language} → ${c.language}`);if(ch(p.types,c.types))out.push('Post types updated');return out}
+ if(id==='guests'){const a=p.audience||{},b=c.audience||{};if(a.enabled!==b.enabled)out.push(`Guest submissions turned ${b.enabled?'on':'off'}`);
+  Object.keys(b.fields||{}).forEach(k=>{const x=(a.fields||{})[k]||{},y=b.fields[k];if(x.label!==y.label)out.push(`“${x.label||k}” renamed to “${y.label}”`);if(!!x.on!==!!y.on&&k!=='cta')out.push(`${y.on?'Show':'Hide'} “${y.label}”`);if(!!x.required!==!!y.required)out.push(`“${y.label}” is now ${y.required?'mandatory':'not mandatory'}`)});
+  if(a.placement!==b.placement)out.push(`QR placement: ${a.placement} → ${b.placement}`);if(a.cta!==b.cta)out.push('QR message updated');if(a.consent!==b.consent)out.push('Consent text updated');return out.length?out:['Guest form updated']}
+ if(id==='post'){const a=p.post||{},b=c.post||{};if(a.style!==b.style){const L=k=>(POSTSTYLES.find(x=>x[0]===k)||[0,k==='photo'?'Image first':k])[1];out.push(`Post style: ${L(a.style)} → ${L(b.style)}`)}
+  Object.keys(DET).forEach(k=>{if((a[k]!==false)!==(b[k]!==false))out.push(`${b[k]!==false?'Show':'Hide'} ${DET[k]}`)});if(a.size!==b.size)out.push('Text size updated');if(a.color!==b.color||a.bg!==b.bg)out.push('Colors updated');return out.length?out:['Post appearance updated']}
+ if(id==='layout'){const a=p.layout||{},b=c.layout||{};if(a.type!==b.type)out.push(`Template: ${LTYPE[a.type]||a.type} → ${LTYPE[b.type]||b.type}`);if(a.movement!==b.movement)out.push(`Post movement: ${MOVE[a.movement]||a.movement} → ${MOVE[b.movement]||b.movement}`);if(a.interval!==b.interval)out.push(`Time per screen: ${a.interval}s → ${b.interval}s`);if(a.columns!==b.columns)out.push(`Columns: ${a.columns} → ${b.columns}`);
+  if(ch(p.screen,c.screen))out.push(`Screen shape: ${(p.screen||{}).preset} → ${(c.screen||{}).preset}`);return out.length?out:['Layout updated']}
+ if(id==='brand'){if(p.title!==c.title)out.push(`Title changed to “${c.title}”`);if(p.logo!==c.logo)out.push(c.logo?'Logo updated':'Logo removed');if(p.bg!==c.bg)out.push('Background color changed');if((p.bgpattern||'none')!==(c.bgpattern||'none')){const L=k=>(PATS.find(x=>x[0]===(k||'none'))||[0,k==='custom'?'AI pattern':k])[1];out.push(`Background pattern: ${L(p.bgpattern)} → ${L(c.bgpattern)}`)}if((p.bgopacity==null?100:p.bgopacity)!==(c.bgopacity==null?100:c.bgopacity))out.push(`Background opacity: ${p.bgopacity==null?100:p.bgopacity}% → ${c.bgopacity==null?100:c.bgopacity}%`);if(p.bgimg!==c.bgimg)out.push(c.bgimg?'Background image updated':'Background image removed');return out.length?out:['Branding updated']}
+ return ['Settings updated']}
+function pendingGroups(w){return groupDefs(w.config).filter(([id,l,k])=>gSig(w.config,k)!==gSig(w.published,k)).map(([id,label,keys])=>{const e=(w.edits||{})[id];const by=e?e.by:actorId();const details=groupDetails(id,w.published,w.config);return {id,label,keys,by,mine:by===actorId(),details,summary:details.length<=2?details.join(' · '):details.slice(0,2).join(' · ')+` · +${details.length-2} more`}})}
+function publishGroups(w,ids){const defs=groupDefs(w.config);const keys=new Set();ids.forEach(id=>{const d=defs.find(g=>g[0]===id);if(d)d[2].forEach(k=>keys.add(k))});keys.forEach(k=>{w.published[k]=clone(w.config[k])});
+ w.published.moderation=clone(w.config.moderation);if(w.published.audience&&w.config.audience)w.published.audience.moderation=clone(w.config.audience.moderation);
+ ids.forEach(id=>{if(w.edits)delete w.edits[id]});w.updated=Date.now();checkpoint(w,pendingUpdate(w)?'Updated live wall (partly)':'Updated live wall');save();pushPublic(w);renderChrome();if(view==='editor'){renderPanel();stage&&stage.refresh()}toast('Wall updated')}
+const ud={list:[],sel:new Set(),detail:false};
+function updateHTML(){const n=ud.list.length,others=ud.list.some(g=>!g.mine);
+ return `<h2 id="dlgtitle">Update wall</h2><p class="upd-sub">${n} updates are ready to publish.</p>${others?`<div class="upd-note">${ico('users','sm')} Some updates were made by other team members.</div>`:''}
+ <ul class="upd-list">${ud.list.map(g=>`<li><label class="upd-row"><input type="checkbox" class="upd-cb" data-updsel="${g.id}" ${ud.sel.has(g.id)?'checked':''}><span class="upd-ring" aria-hidden="true"></span><span class="upd-txt"><strong>${esc(g.label)}</strong><span class="sum">${esc(g.summary)}</span><small>Edited by ${esc(editorName(g.by))}</small></span></label><ul class="upd-det" ${ud.detail?'':'hidden'}>${g.details.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></li>`).join('')}</ul>
+ <button type="button" class="upd-toggle" data-act="upddetail" aria-expanded="${ud.detail}">${ud.detail?'Hide detailed changes':'View detailed changes'} ${ico(ud.detail?'chevup':'chevdown','sm')}</button>
+ <div class="upd-foot"><span id="upd-count"></span><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="upd-go" data-act="updgo"></button></div></div>`}
+function syncUpd(){const k=ud.sel.size,m=ud.list.length-k;const c=$('#upd-count'),g=$('#upd-go');if(c)c.textContent=m?`${k} selected · ${m} will remain saved but unpublished`:`${k} selected`;if(g){g.textContent=`Update selected (${k})`;g.disabled=!k}}
+function openUpdateDialog(){const w=W();if(!pendingUpdate(w))return;const list=pendingGroups(w);
+ if(list.length===1){publishGroups(w,[list[0].id]);return}
+ ud.list=list;ud.sel=new Set(list.filter(g=>g.mine).map(g=>g.id));ud.detail=false;openDialog(updateHTML(),'updlg');syncUpd()}
+
+function mutate(fn,key,o={}){const w=W();const now=Date.now();if(!(key&&U.key===key&&now-U.t<900)){U.undo.push(snap(w));if(U.undo.length>60)U.undo.shift();U.redo=[]}U.key=key||null;U.t=now;
+ const defs=(w.status==='live'&&w.published)?groupDefs(w.config):null;const before=defs?defs.map(([id,l,k])=>gSig(w.config,k)):null;
+ fn(w);
+ if(before)defs.forEach(([id,l,k],i)=>{if(gSig(w.config,k)!==before[i]){(w.edits=w.edits||{})[id]={by:actorId(),at:now}}});
+ w.updated=now;changed(o)}
 function undo(){const w=W();if(!U.undo.length)return;U.redo.push(snap(w));applySnap(w,U.undo.pop());U.key=null;changed();toast('Change undone')}
 function redo(){const w=W();if(!U.redo.length)return;U.undo.push(snap(w));applySnap(w,U.redo.pop());U.key=null;changed();toast('Change redone')}
 function checkpoint(w,label){w.history.unshift({label,date:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),...snap(w)});w.history=w.history.slice(0,20)}
@@ -1231,21 +1554,21 @@ const typeOK=(p,T)=>(T.includes('image')&&hasImgP(p))||(T.includes('video')&&p.t
 const shufKey=(id,salt)=>{let h=2166136261;const t=id+':'+salt;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);h^=h>>>15;return h>>>0};
 function visible(w,salt){const c=w.config;const p=w.posts.filter(x=>x.status==='approved'&&isConn(c,x.source)&&termsOK(x,c)&&c.sentiments.includes(x.sentiment)&&(c.language==='All languages'||x.lang===c.language)&&typeOK(x,c.types));
  return c.layout.movement==='shuffle'?p.sort((a,b)=>shufKey(a.id,salt||0)-shufKey(b.id,salt||0)):p.sort((a,b)=>(b.approvedAt||0)-(a.approvedAt||0))}
-const featPost=f=>({id:'feat'+f.id,isFeat:true,author:f.name,source:'Featured',type:'image',text:f.description,img:f.image,hue:42,rule:f.rule,minutes:f.minutes});
+const featPost=f=>({id:'feat'+f.id,isFeat:true,author:f.name,source:'Featured',type:'image',text:f.description,img:f.image,hue:42,vid:f.mediaType==='video',rule:f.kind==='full'?'cycle':f.rule,minutes:f.minutes,kind:f.kind||'post',half:f.half});
 function packMasonry(items,cols,rows){const pages=[];let cur=[],h=Array(cols).fill(0);
  for(const it of items){const sp=it.type==='text'?1:Math.min(2,rows);let ci=h.indexOf(Math.min(...h));if(h[ci]+sp>rows){ci=h.findIndex(x=>x+sp<=rows);if(ci<0){pages.push(cur);cur=[];h=Array(cols).fill(0);ci=0}}
   cur.push({it,col:ci+1,row:h[ci]+1,sp});h[ci]+=sp}
  if(cur.length)pages.push(cur);return pages}
-function geom(w,o){const c=w.config,au=c.audience,L=c.layout;const r=ratioOf(c),k=kOf(r);const ann=o.ann||null;const half=!!ann&&ann.type==='half',full=!!ann&&ann.type==='full';const horiz=r>=1.2;
+function geom(w,o){const c=w.config,au=c.audience,L=c.layout;const r=ratioOf(c),k=kOf(r);const ann=o.ann||null;const hobj=(ann&&ann.type==='half')?ann:((ann&&ann.type==='full')?null:(o.hf||null));const half=!!hobj,full=!!ann&&ann.type==='full';const side=hobj&&hobj.half==='first'?'first':'rear';const horiz=r>=1.2;
  const fw=half&&horiz?.5:1,fh=half&&!horiz?.5:1;const Wu=(100/k)*fw,Hu=((100/r)/k)*fh;const foot=au.enabled&&au.placement==='banner'&&!full?11:0;const ban=ann&&ann.type==='banner'?4.5:0;const regR=Wu/Hu;
  const maxc=Math.max(1,Math.floor((Wu-3.7)/21.5));let cols=Math.round(L.columns*regR/1.78);cols=Math.min(8,Math.max(Math.min(2,maxc),Math.min(maxc,cols)));
  const rows=Math.max(1,Math.min(4,Math.floor((Hu-12.3-foot-ban)/15.5)));
  const cw=(Wu-5.2-(cols-1)*1.5)/cols,ch=(Hu-12.3-foot-ban-(rows-1)*1.5)/rows;
- return {r,k,half,horiz,vert:r<1.2,cols,rows,wide:cw/Math.max(8,ch)>=1.45,wideScroll:cw/17>=1.45}}
+ return {r,k,half,side,horiz,vert:r<1.2,cols,rows,wide:cw/Math.max(8,ch)>=1.45,wideScroll:cw/17>=1.45}}
 function bentoPage(items,g){const cols=Math.max(3,Math.min(6,g.cols+1)),n=items.length;let r2=g.rows;if(n<cols*g.rows-1)r2=Math.max(1,Math.min(g.rows,Math.ceil((n+1)/cols)));const cap=cols*r2-1;return {k:'bento',cols,rows:r2,items:n>=cap?items.slice(0,cap):cyc(items,0,cap)}}
 function buildPlan(w,o){const c=w.config,L=c.layout;const g=geom(w,o);const {cols,rows}=g;
- const items=visible(w,o.salt);const feats=c.featured.filter(f=>(o.featId?f.id===o.featId:f.on)&&f.name.trim()).map(featPost);
- const mv=((reduced&&L.movement==='scroll')||L.movement==='shuffle')?'rotate':L.movement;
+ const items=visible(w,o.salt);const feats=c.featured.filter(f=>(o.featId?f.id===o.featId:f.on)&&f.name.trim()&&f.kind!=='half').map(featPost);
+ const mv=(L.movement==='scroll'&&!reduced)?'scroll':'rotate';
  const pinnedF=L.type==='grid'?feats.find(f=>f.rule==='pinned'):null;
  const spots=feats.filter(f=>f!==pinnedF);const cycleS=spots.filter(f=>f.rule!=='repeat'),repS=spots.filter(f=>f.rule==='repeat');
  const dur=Math.max(3,L.interval);let pages=[];
@@ -1306,7 +1629,7 @@ function cardHTML(p,c,o,extra=''){const P=c.post,T=c.types;const S0=SRC[p.source
  const hasMedia=showImg||(showVid&&!!im);
  const mediaIn=(st==='center'&&av&&hasMedia)?`<span class="ovlav">${av}</span>`:'';
  let m='';
- if(hasMedia)m=`<div class="media ${isVid?'vid':''}" style="background-image:url('${im}')">${isVid&&st!=='headline'?'<span class="play"></span>':''}${mediaIn}</div>`;
+ if(p.vid&&im)m=`<div class="media">${vidTag(im)}</div>`;else if(hasMedia)m=`<div class="media ${isVid?'vid':''}" style="background-image:url('${im}')">${isVid&&st!=='headline'?'<span class="play"></span>':''}${mediaIn}</div>`;
  else if(showVid)m=`<div class="media" style="background-image:${grad}">${ico('monitor')}</div>`;
  let quote=false;
  if(!m&&wantsQuote&&hasText){quote=true;m=`<div class="media txt" style="background:${feat?'#f3dfa4':`hsl(${p.hue||200} 70% 90%)`}"><span>${rich(p.text)}</span></div>`}
@@ -1328,7 +1651,8 @@ function cardHTML(p,c,o,extra=''){const P=c.post,T=c.types;const S0=SRC[p.source
  return `<div class="card ${st} ${m?'':'nomedia'} ${ex}">${isNew?'<span class="newtag">New</span>':''}${feat?'<span class="pintag">Featured</span>':''}${badge}${st==='text'?cb+m:m+cb}</div>`}
 function pageHTML(pg,w,o,plan){const c=w.config,L=c.layout,cols=plan.g.cols;
  if(pg.k==='empty'){const q=c.audience.enabled?qrSVG(guestURL()):'';return `<div class="wview empty">${q}<h2>${c.audience.enabled?'Be the first on the wall':'Your wall is ready'}</h2><p>${c.audience.enabled?esc(c.audience.cta):'Connect a source or turn on guest submissions to start filling the wall.'}</p></div>`}
- if(pg.k==='spot'){const f=pg.f;return `<div class="wview spot"><div class="spotmedia" style="background-image:${imgSrc(f.img)?`url('${imgSrc(f.img)}')`:'linear-gradient(135deg,hsl(42 80% 62%),hsl(18 85% 66%))'}"></div><div class="spottext"><span class="spotchip">Featured</span><h2>${esc(f.author)}</h2>${f.text?`<p>${esc(f.text)}</p>`:''}</div></div>`}
+ if(pg.k==='spot'&&pg.f.kind==='full'){const f=pg.f,im=imgSrc(f.img);return `<div class="wview spot fullspot" style="background-image:${im&&!f.vid?`url('${im}')`:'linear-gradient(135deg,hsl(42 80% 62%),hsl(18 85% 66%))'}">${f.vid&&im?vidTag(im):''}<div class="fulltext"><span class="spotchip">Featured</span><h2>${esc(f.author)}</h2>${f.text?`<p>${esc(f.text)}</p>`:''}</div></div>`}
+ if(pg.k==='spot'){const f=pg.f;return `<div class="wview spot"><div class="spotmedia" style="background-image:${imgSrc(f.img)&&!f.vid?`url('${imgSrc(f.img)}')`:'linear-gradient(135deg,hsl(42 80% 62%),hsl(18 85% 66%))'}">${f.vid&&imgSrc(f.img)?vidTag(imgSrc(f.img)):''}</div><div class="spottext"><span class="spotchip">Featured</span><h2>${esc(f.author)}</h2>${f.text?`<p>${esc(f.text)}</p>`:''}</div></div>`}
  if(pg.k==='slide')return `<div class="wview slide">${cardHTML(pg.items[0],c,o)}</div>`;
  if(pg.k==='grid')return `<div class="wview wgridv" style="--cols:${pg.cols||cols}">${pg.items.map(p=>cardHTML(p,c,o,plan.g.wide?'short':'')).join('')}</div>`;
  if(pg.k==='bento')return `<div class="wview wgridv bento" style="--cols:${pg.cols};grid-template-rows:repeat(${pg.rows},minmax(0,1fr))">${pg.items.map((p,i)=>`<div class="${i===0?'bw':''}" style="display:flex;flex-direction:column;min-height:0">${cardHTML(p,c,o,i===0?'wide':'')}</div>`).join('')}</div>`;
@@ -1336,18 +1660,19 @@ function pageHTML(pg,w,o,plan){const c=w.config,L=c.layout,cols=plan.g.cols;
  if(pg.k==='scroll'){const list=pg.items.map(p=>{const tall=L.type==='masonry'&&isTall(p);return `<div class="${tall?'tall':''}" style="display:flex;flex-direction:column;min-height:0">${cardHTML(p,c,o,(L.type==='masonry'&&!tall)||(L.type!=='masonry'&&plan.g.wideScroll)?'short':'')}</div>`}).join('');const dur=Math.max(24,pg.items.length*5);return `<div class="wview"><div class="scroller" style="--dur:${dur}s"><div class="wgridv" style="--cols:${cols}">${list}</div><div class="wgridv" style="--cols:${cols}" aria-hidden="true">${list}</div></div></div>`}
  return ''}
 function annBlocks(a,base){return ['title','subtitle','description'].filter(k=>a[k].text.trim()).map(k=>{const t=a[k];return `<div class="at" style="font-family:${FONTS[t.font]||FONTS.sans};font-size:calc(var(--u)*${base[k]}*${SIZES[t.size]||1});color:${esc(t.color)};font-weight:${t.bold?700:400};font-style:${t.italic?'italic':'normal'};text-decoration:${t.underline?'underline':'none'};text-align:${t.align}">${esc(t.text)}</div>`}).join('')}
+function featHalfHTML(f,g){const im=imgSrc(f.image);const first=g.side==='first';return `<div class="whalf ${g.horiz?'h':'v'} ${first?'first':''} fh"><div class="fhmedia" style="background-image:${im&&f.mediaType!=='video'?`url('${im}')`:'linear-gradient(135deg,hsl(42 80% 62%),hsl(18 85% 66%))'}">${im&&f.mediaType==='video'?vidTag(im):''}</div><div class="fhtext"><span class="spotchip">Featured</span><h2>${esc(f.name)}</h2>${f.description?`<p>${esc(f.description)}</p>`:''}</div></div>`}
 function wallHTML(w,o,plan,page){const c=w.config,au=c.audience,g=plan.g;const ann=o.ann||null;const ink=lum(c.bg)>.5?'#12151c':'#ffffff';const pg=plan.pages[page]||plan.pages[0];
  const showQR=au.enabled;const q=showQR?qrSVG(guestURL()):'';
- const full=ann&&ann.type==='full',banner=ann&&ann.type==='banner',half=ann&&ann.type==='half';
+ const full=ann&&ann.type==='full',banner=ann&&ann.type==='banner',half=!!g.half;const hobj=half?((ann&&ann.type==='half')?ann:o.hf):null;const first=g.side==='first';
  const meta=o.hideChrome?'':`<div class="wmeta">${o.live&&w.status==='live'?'<span class="wlive"><i></i>Live</span>':''}${plan.pages.length>1&&plan.mv!=='scroll'?`<span>${page+1} of ${plan.pages.length}</span>`:''}</div>`;
- const floatPos=half?(g.horiz?'right:calc(50% + var(--u)*2.4)':'bottom:calc(50% + var(--u)*2.4)'):'';
- return `<div class="wall ${g.vert?'vert':''} ${g.r>=1.5?'land':''}" style="--ratio:${g.r};--k:${g.k};background:${esc(c.bg)};--wi:${ink};--cbg:${esc(c.post.bg)};--cfg:${esc(c.post.color)};--sz:${Number(c.post.size)||14};--hl:${lum(c.post.bg)>.5?'#2748ff':'#9db4ff'}">
- ${c.bgimg?`<div class="wbg" style="background-image:url('${imgSrc(c.bgimg)}')"></div><div class="wshade" style="background:color-mix(in srgb,${esc(c.bg)} 62%,transparent)"></div>`:''}
- <div class="wcol ${banner?'hasbanner':''} ${half?(g.horiz?'halfh':'halfv'):''}"><div class="whead">${c.logo?`<img src="${c.logo}" alt="">`:''}<span>${esc(c.title)}</span>${meta}</div><div class="wmain" data-main>${pageHTML(pg,w,o,plan)}</div>
+ const floatPos=half&&!first?(g.horiz?'right:calc(50% + var(--u)*2.4)':'bottom:calc(50% + var(--u)*2.4)'):'';
+ return `<div class="wall ${g.vert?'vert':''} ${g.r>=1.5?'land':''}" style="--ratio:${g.r};--k:${g.k};background:${lum(c.bg)>.5?'#fff':'#000'};--wi:${ink};--cbg:${esc(c.post.bg)};--cfg:${esc(c.post.color)};--sz:${Number(c.post.size)||14};--hl:${lum(c.post.bg)>.5?'#2748ff':'#9db4ff'}">
+ <div class="wbgc" style="background:${esc(c.bg)};opacity:${c.bgopacity==null?1:Math.max(0,Math.min(100,Number(c.bgopacity)))/100}"></div>${c.bgimg?`<div class="wbg" style="background-image:url('${imgSrc(c.bgimg)}');opacity:${c.bgopacity==null?1:Math.max(0,Math.min(100,Number(c.bgopacity)))/100}"></div><div class="wshade" style="background:color-mix(in srgb,${esc(c.bg)} 62%,transparent);opacity:${c.bgopacity==null?1:Math.max(0,Math.min(100,Number(c.bgopacity)))/100}"></div>`:''}${!c.bgimg&&c.bgpattern&&c.bgpattern!=='none'&&PATF[c.bgpattern]&&(c.bgpattern!=='custom'||c.bgcustom)?`<div class="wpat" style="background-image:${patUri(c.bgpattern,lum(c.bg)<=.5,c.bgcustom)};background-size:calc(var(--u)*${PATF[c.bgpattern]}) auto"></div>`:''}
+ <div class="wcol ${banner?'hasbanner':''} ${half?(g.horiz?'halfh':'halfv'):''} ${half&&first?'first':''}"><div class="whead">${c.logo?`<img src="${c.logo}" alt="">`:''}<span>${esc(c.title)}</span>${meta}</div><div class="wmain" data-main>${pageHTML(pg,w,o,plan)}</div>
  ${showQR&&au.placement==='banner'&&pg.k!=='empty'&&!full?`<div class="wfoot">${q}<div><b>${esc(au.cta)}</b><small>Point your camera at the code</small></div></div>`:''}</div>
  ${showQR&&au.placement==='floating'&&pg.k!=='empty'&&!full?`<div class="wfloat" style="${floatPos}">${q}<b>${esc(au.cta)}</b></div>`:''}
  ${banner?`<div class="wannounce" style="--ab:${esc(ann.bg)}">${annBlocks(ann,{title:2.4,subtitle:1.8,description:1.4})}</div>`:''}
- ${half?`<div class="whalf ${g.horiz?'h':'v'}" style="--ab:${esc(ann.bg)}">${annBlocks(ann,{title:4.6,subtitle:2.6,description:1.8})}</div>`:''}
+ ${half?(hobj===ann?`<div class="whalf ${g.horiz?'h':'v'} ${first?'first':''}" style="--ab:${esc(ann.bg)}">${annBlocks(ann,{title:4.6,subtitle:2.6,description:1.8})}</div>`:featHalfHTML(hobj,g)):''}
  ${full?`<div class="wfull" style="--ab:${esc(ann.bg)}">${annBlocks(ann,{title:7,subtitle:3.6,description:2.4})}</div>`:''}</div>`}
 
 /* stage: renders + rotates the wall */
@@ -1356,11 +1681,11 @@ let dispHB=0;
 function killStage(){clearInterval(dispHB);stages.forEach(s=>{clearTimeout(s.t);clearInterval(s.wt)});stages.length=0;stage=null}
 function Stage(box,opts){const st={page:0,cycle:0,t:null,wt:null,playing:true,box,annKey:''};stages.push(st);
  const getW=()=>opts.wall?opts.wall():W();
- const mk=()=>{const w=getW();if(!w)return {};const o={...opts(),salt:st.cycle};const a=o.annId?w.config.announcements.find(x=>x.id===o.annId):activeAnn(w);o.ann=a&&hasText(a)?a:null;return {w,o}};
- const key=o=>o.ann?o.ann.id+o.ann.type:'';
- st.refresh=()=>{clearTimeout(st.t);const {w,o}=mk();if(!w)return;st.plan=buildPlan(w,o);if(st.page>=st.plan.pages.length)st.page=0;st.annKey=key(o);box.innerHTML=wallHTML(w,o,st.plan,st.page);st.sched();opts.after&&opts.after(st)};
+ const mk=()=>{const w=getW();if(!w)return {};const o={...opts(),salt:st.cycle};const a=o.annId?w.config.announcements.find(x=>x.id===o.annId):activeAnn(w);o.ann=a&&hasText(a)?a:null;const hl=w.config.featured.filter(f=>f.kind==='half'&&f.name.trim()&&(o.featId?f.id===o.featId:f.on));o.hf=(!o.ann||o.ann.type==='banner')&&hl.length?hl[0]:null;return {w,o}};
+ const key=o=>(o.ann?o.ann.id+o.ann.type+(o.ann.half||''):'')+(o.hf?'|hf'+o.hf.id+o.hf.half:'');
+ st.refresh=()=>{clearTimeout(st.t);const {w,o}=mk();if(!w)return;st.plan=buildPlan(w,o);if(st.page>=st.plan.pages.length)st.page=0;st.annKey=key(o);box.innerHTML=wallHTML(w,o,st.plan,st.page);armVideos(box);st.sched();opts.after&&opts.after(st)};
  st.sched=()=>{clearTimeout(st.t);const w=getW();if(!w||!st.playing||!st.plan)return;const pl=st.plan;if(pl.pages.length>1&&pl.mv!=='scroll'){const d=((pl.pages[st.page]||{}).dur||Math.max(3,w.config.layout.interval))*1000;st.t=setTimeout(()=>st.tick(),d)}};
- st.tick=()=>{const {w,o}=mk();if(!w)return;if(key(o)!==st.annKey){st.refresh();return}const nx=(st.page+1)%st.plan.pages.length;if(nx===0&&st.plan.pages.length>1&&w.config.layout.movement==='shuffle'){st.cycle++;st.page=0;st.refresh();return}st.page=nx;const m=$('[data-main]',box);if(!m){st.refresh();return}m.innerHTML=pageHTML(st.plan.pages[st.page],w,o,st.plan);const mt=o.hideChrome?null:$('.wmeta',box);if(mt){const live=o.live&&w.status==='live'?'<span class="wlive"><i></i>Live</span>':'';mt.innerHTML=live+(st.plan.pages.length>1?`<span>${st.page+1} of ${st.plan.pages.length}</span>`:'')}st.sched()};
+ st.tick=()=>{const {w,o}=mk();if(!w)return;if(key(o)!==st.annKey){st.refresh();return}const nx=(st.page+1)%st.plan.pages.length;if(nx===0&&st.plan.pages.length>1&&w.config.layout.movement==='shuffle'){st.cycle++;st.page=0;st.refresh();return}st.page=nx;const m=$('[data-main]',box);if(!m){st.refresh();return}m.innerHTML=pageHTML(st.plan.pages[st.page],w,o,st.plan);armVideos(m);const mt=o.hideChrome?null:$('.wmeta',box);if(mt){const live=o.live&&w.status==='live'?'<span class="wlive"><i></i>Live</span>':'';mt.innerHTML=live+(st.plan.pages.length>1?`<span>${st.page+1} of ${st.plan.pages.length}</span>`:'')}st.sched()};
  st.setPlaying=v=>{st.playing=v;st.sched()};
  st.wt=setInterval(()=>{const {o}=mk();if(o&&key(o)!==st.annKey)st.refresh()},10000);
  return st}
@@ -1379,15 +1704,15 @@ function renderEmpty(){
  <div class="herowall"><span class="tag samplechip">Sample wall</span><div class="herostage" id="herostage" aria-label="Sample wall preview" role="img"></div></div></section></div>${dockHTML()}${helpFab()}`;
  const o=()=>({preview:true,hideChrome:true});o.wall=sampleWall;stage=Stage($('#herostage'),o);stage.refresh()}
 function dmScope(){return dash.mw==='all'?S.walls:S.walls.filter(w=>w.id===dash.mw)}
-function dmList(){const t=dash.mtab,q=dash.mq.trim().toLowerCase();const out=[];dmScope().forEach(w=>w.posts.forEach(p=>{const ok=t==='pending'?p.status==='pending':t==='approved'?p.status==='approved':(p.status==='hidden'||p.status==='blocked');if(ok&&(dash.msrc==='all'||p.source===dash.msrc)&&(!q||((p.author||'')+' '+(p.text||'')+' '+p.source).toLowerCase().includes(q)))out.push({p,w})}));return out.sort((a,b)=>b.p.time-a.p.time)}
+function dmList(){const t=dash.mtab,q=dash.mq.trim().toLowerCase();const out=[];dmScope().forEach(w=>{const phase=t==='approved'?postPhase(w):null;w.posts.forEach(p=>{const ok=t==='pending'?p.status==='pending':t==='approved'?(p.status==='approved'&&phase[p.id]===(dash.onSub||'now')):(p.status==='hidden'||p.status==='blocked');if(ok&&(msrcOk(dash.msrc,p))&&(!q||((p.author||'')+' '+(p.text||'')+' '+p.source).toLowerCase().includes(q)))out.push({p,w})})});return out.sort((a,b)=>b.p.time-a.p.time)}
 function dmFind(id){for(const w of S.walls){const p=w.posts.find(x=>x.id===id);if(p)return {p,w}}return null}
 function dmSet(p,w,st){if(st==='approved'){if(p.status==='blocked')p.override=true;p.approvedAt=Date.now();p.reason=''}p.status=st;w.updated=Date.now()}
-function dashModHTML(){const n={pending:0,approved:0,hidden:0};dmScope().forEach(w=>{const c=counts({posts:w.posts.filter(p=>dash.msrc==='all'||p.source===dash.msrc)});n.pending+=c.pending;n.approved+=c.approved;n.hidden+=c.hidden});
+function dashModHTML(){const n={pending:0,approved:0,hidden:0};const dpc={now:0,ready:0,done:0};dmScope().forEach(w=>{const ph=postPhase(w);w.posts.forEach(p=>{if(ph[p.id]&&(msrcOk(dash.msrc,p)))dpc[ph[p.id]]++})});dmScope().forEach(w=>{const c=counts({posts:w.posts.filter(p=>msrcOk(dash.msrc,p))});n.pending+=c.pending;n.approved+=c.approved;n.hidden+=c.hidden});
  const list=dmList();dash.msel=new Set([...dash.msel].filter(id=>list.some(x=>x.p.id===id)));const sel=[...dash.msel];
  const tab=(k,l,v)=>`<button role="tab" data-act="dmtab" data-val="${k}" aria-selected="${dash.mtab===k}">${l}<span class="cnt">${v}</span></button>`;
  return `<div class="mtools dmtools"><div><label class="sr" for="dmwall">Wall</label><select id="dmwall"><option value="all" ${dash.mw==='all'?'selected':''}>All walls</option>${S.walls.map(w=>`<option value="${w.id}" ${dash.mw===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select></div>
   <div class="msrc"><label class="sr" for="dmsrc">Source</label><select id="dmsrc">${srcOptions(dash.msrc,dmScope().flatMap(w=>w.posts))}</select></div>
-  <div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','On the wall',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>
+  <div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','On the wall',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>${dash.mtab==='approved'?subtabsHTML(dpc,dash.onSub||'now','dmsub'):''}
   <div class="msearch"><label class="sr" for="dmq">Search posts</label><input type="search" id="dmq" placeholder="Search by name, text or network" value="${esc(dash.mq)}"></div>
   ${list.length?`<label class="selall"><input type="checkbox" data-act="dmselall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${dash.mtab==='pending'&&!sel.length?`<button class="btn sm primary" data-act="dmbulk" data-val="approved" data-all="1">Approve all ${list.length}</button>`:''}${sel.length?`${dash.mtab!=='approved'?'<button class="btn sm primary" data-act="dmbulk" data-val="approved">Approve selected</button>':''}${dash.mtab!=='hidden'?'<button class="btn sm" data-act="dmbulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
  ${list.length?`<div class="mgrid">${list.map(x=>modCardHTML(x.p,{sel:dash.msel,pre:'dm',wall:dash.mw==='all'?x.w.name:''})).join('')}</div>`:`<div class="note" style="max-width:520px">${dash.mq?'No posts match your search.':dash.mtab==='pending'?'You’re all caught up. New posts from every wall will appear here for review.':dash.mtab==='approved'?'No approved posts yet.':'Nothing hidden.'}</div>`}`}
@@ -1404,8 +1729,8 @@ function renderDash(){killStage();
  const cats={draft:[],live:[],past:[]};S.walls.forEach(w=>(cats[w.status]||cats.draft).push(w));
  if(!dash.cat)dash.cat=cats.draft.length?'draft':cats.live.length?'live':'past';
  const keep=app.querySelector('.dash')?app.querySelector('.dash').scrollTop:0;const pa=pendingAll();
- app.innerHTML=`<div class="dash"><div class="dhead"><h1>${dash.view==='moderation'?'Moderation':'Your walls'}</h1>
-  <div class="seg dnav" role="group" aria-label="Section"><button data-act="dnav" data-val="walls" aria-pressed="${dash.view==='walls'}">Walls</button><button data-act="dnav" data-val="moderation" aria-pressed="${dash.view==='moderation'}">Moderation${pa?`<span class="cnt hot">${pa}</span>`:''}</button></div>
+ app.innerHTML=`<div class="dash"><div class="dhead"><h1>${dash.view==='moderation'?'Posts':'Your walls'}</h1>
+  <div class="seg dnav" role="group" aria-label="Section"><button data-act="dnav" data-val="walls" aria-pressed="${dash.view==='walls'}">Walls</button><button data-act="dnav" data-val="moderation" aria-pressed="${dash.view==='moderation'}">Posts${pa?`<span class="cnt hot">${pa}</span>`:''}</button></div>
   <button class="btn" data-act="share" aria-haspopup="dialog" aria-expanded="false">${ico('userplus','sm')} Invite</button><button class="btn primary" data-act="newwall">${ico('plus','sm')} New wall</button></div>
   ${dash.view==='moderation'?`<p class="dsub">Posts from all your walls in one place. Pick a wall to focus on it.</p>${dashModHTML()}`:`<p class="dsub">A wall collects posts from social networks and guests, lets you moderate them, and shows the approved ones on a venue screen.</p>${dashWallsHTML(cats)}`}</div>${dockHTML()}${helpFab()}`;
  const d=$('.dash');if(d)d.scrollTop=keep;
@@ -1414,14 +1739,15 @@ function renderDash(){killStage();
 /* ---------- editor ---------- */
 const ed={repPeriod:'all',repView:'overview',q:'',modSrc:'all',formPrev:false,area:'content',page:'',editId:null,tab:'panel',modTab:'pending',modQ:'',sel:new Set(),annPrev:null,ptKey:''};
 function renderEditor(){const w=W();
- if(U.id!==w.id){U={undo:[],redo:[],key:null,t:0,id:w.id};ed.area='content';ed.page='';ed.editId=null;ed.sel=new Set();ed.modTab='pending'}
+ if(U.id!==w.id){U={undo:[],redo:[],key:null,t:0,id:w.id};ed.area=w.status==='live'?'live':'content';ed.page='';ed.editId=null;ed.sel=new Set();ed.modTab='pending'}
  ed.annPrev=null;ed.featPrev=null;ed.formPrev=false;ed.ptKey='';ed.q='';
  app.innerHTML=`<div class="editor" id="editor" data-tab="${ed.tab}">
  <header class="ebar"><button class="btn ghost" data-act="nav" data-val="walls" aria-label="Back to your walls">${ico('back')}<span class="hide-s">Your walls</span></button>
   <div class="ename"><input type="text" id="wname" class="nameinput" aria-label="Wall name" value="${esc(w.name)}"><span id="wstatus"></span></div>
-  <div class="eright"><button class="iconbtn" id="undo" data-act="undo" aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo')}</button><button class="iconbtn" id="redo" data-act="redo" aria-label="Redo" title="Redo">${ico('redo')}</button><button class="iconbtn" data-act="page" data-area="customize" data-val="history" aria-label="Version history" title="Version history">${ico('history')}</button><span class="sep"></span><button class="btn" data-act="share" aria-haspopup="dialog" aria-expanded="false">${ico('userplus','sm')}<span class="hide-s">Invite</span></button><button class="btn" id="livectl" data-act="livectl" hidden>Live controls</button><button class="btn primary" id="golive" data-act="golive">Go live</button></div></header>
+  <div class="eright"><button class="iconbtn" id="undo" data-act="undo" aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo')}</button><button class="iconbtn" id="redo" data-act="redo" aria-label="Redo" title="Redo">${ico('redo')}</button><span class="sep"></span><button class="btn" data-act="share" aria-haspopup="dialog" aria-expanded="false">${ico('userplus','sm')}<span class="hide-s">Invite</span></button><button class="btn primary" id="golive" data-act="golive">Go live</button></div></header>
  <div class="ebody">
   <nav class="rail" aria-label="Editor sections">
+   <button class="ri" id="railLive" data-act="area" data-val="live" hidden>${ico('antenna')}<span>Live</span></button>
    <button class="ri" data-act="area" data-val="content">${ico('layers')}<span>Content</span></button>
    <button class="ri" data-act="area" data-val="customize">${ico('palette')}<span>Customize</span></button>
    <button class="ri" data-act="area" data-val="reports">${ico('chart')}<span>Reports</span></button>
@@ -1431,12 +1757,11 @@ function renderEditor(){const w=W();
   <section class="panel" id="panel" aria-label="Settings"><div class="psearch"><div class="sbox">${ico('search','sm')}<input type="search" id="psearch" placeholder="Search settings and posts" aria-label="Search settings and posts" autocomplete="off"><button class="iconbtn" id="psclear" data-act="sclear" aria-label="Clear search" hidden>${ico('x','sm')}</button></div></div><div class="phead" id="phead"></div><div class="pbody" id="pbody"></div></section>
   <section class="preview" aria-label="Wall">
    <div class="ptool" id="ptool"></div>
-   <div class="health" id="health" hidden></div>
-   <div class="stagebox"><div id="stage"></div><div id="formprev" aria-label="Guest form preview"></div></div><p class="pnote" id="pnote"></p>
+   <div class="stagebox"><div id="stage"></div><div id="formprev" aria-label="Guest form preview"></div></div>
   </section>
-  <section class="modview" id="modview" aria-label="Moderation"></section>
+  <section class="modview" id="modview" aria-label="Posts"></section>
   <section class="repview" id="reportview" aria-label="Reports"></section></div>${helpFab()}</div>`;
- const o=()=>({preview:true,annId:ed.annPrev,featId:ed.featPrev});o.after=s=>{const w=W();if(!w)return;const v=visible(w);const c=counts(w);const n=$('#pnote');if(n)n.textContent=`${screenName(w.config)}. ${noteFor(s,v)} Preview uses sample posts and runs in this browser.`};
+ const o=()=>({preview:true,annId:ed.annPrev,featId:ed.featPrev});o.wall=()=>{const w=W();return ed.area==='live'?liveWall(w):w};o.after=s=>{const w=W();if(!w)return;const v=visible(w);const c=counts(w);const n=$('#pnote');if(n)n.textContent=`${screenName(w.config)}. ${noteFor(s,v)} Preview uses sample posts and runs in this browser.`};
  stage=Stage($('#stage'),o);stage.refresh();renderPtool();renderRail();renderPanel(true);renderChrome();
  if(ed.focusName){ed.focusName=false;const n=$('#wname');if(n){n.focus();n.select()}}}
 function renderPtool(){const w=W();if(!w||view!=='editor')return;const s=w.config.screen;const key=s.preset+'|'+((ed.annPrev||ed.featPrev||ed.formPrev)?'p':'')+'|'+w.status;const box=$('#ptool');
@@ -1445,11 +1770,30 @@ function renderPtool(){const w=W();if(!w||view!=='editor')return;const s=w.confi
   <label class="sr" for="screen">Screen shape</label><select id="screen" class="screensel">${Object.entries(SCREENS).map(([k,v])=>`<option value="${k}" ${s.preset===k?'selected':''}>${v[0]}</option>`).join('')}</select>
   ${s.preset==='custom'?`<span class="dims"><label class="sr" for="cw">Width</label><input type="number" id="cw" min="1" max="64" value="${s.w}"><span aria-hidden="true">:</span><label class="sr" for="ch">Height</label><input type="number" id="ch" min="1" max="64" value="${s.h}"></span>`:''}
   ${a?`<button class="btn sm primary" data-act="stopprev">${ico('x','sm')} Stop preview</button>`:''}
-  ${w.status==='live'?`<button class="btn sm icononly" data-act="livefull" aria-label="Full screen" title="Full screen">${ico('expand','sm')}</button><button class="btn sm" data-act="copydisp">${ico('copy','sm')} Copy URL</button>`:`<button class="btn sm" data-act="show" data-val="${w.id}">${ico('expand','sm')} Open display</button>`}`}
+  ${w.status==='live'?`<button class="btn sm icononly" data-act="livefull" aria-label="Full screen" title="Full screen">${ico('expand','sm')}</button>`:`<button class="btn sm" data-act="show" data-val="${w.id}">${ico('expand','sm')} Open display</button>`}`}
  else{const sel=$('#screen');if(sel)sel.value=s.preset;const cw=$('#cw'),ch=$('#ch');if(cw&&document.activeElement!==cw)cw.value=s.w;if(ch&&document.activeElement!==ch)ch.value=s.h}}
-function renderChrome(){const w=W();if(!w||view!=='editor')return;$('#wstatus').innerHTML=w.status==='live'?'':w.status==='past'?'<span class="tag">Past</span>':'<span class="tag">Draft</span>';{const g=$('#golive'),live=w.status==='live',pend=pendingUpdate(w);g.dataset.act=live?'updatewall':'golive';g.textContent=live?'Update wall':w.status==='past'?'Reopen wall':'Go live';g.disabled=live&&!pend;g.title=live?(pend?'Publish your changes to the live wall':'No changes to publish'):'';$('#livectl').hidden=!live}$('#undo').disabled=!U.undo.length;$('#redo').disabled=!U.redo.length;renderRail();renderPtool();renderHealth()}
+function renderChrome(){const w=W();if(!w||view!=='editor')return;$('#wstatus').innerHTML=w.status==='live'?'':w.status==='past'?'<span class="tag">Past</span>':'<span class="tag">Draft</span>';{const g=$('#golive'),live=w.status==='live',pend=pendingUpdate(w);g.dataset.act=live?'updatewall':'golive';g.textContent=live?(pend&&pendingCount(w)>1?'Update wall ('+pendingCount(w)+')':'Update wall'):w.status==='past'?'Reopen wall':'Go live';g.disabled=live&&!pend;g.title=live?(pend?'Publish your changes to the live wall':'No changes to publish'):''}$('#undo').disabled=!U.undo.length;$('#redo').disabled=!U.redo.length;{const lv=w.status==='live';const rl=$('#railLive');if(rl)rl.hidden=!lv;if(!lv&&ed.area==='live'){ed.area='content';ed.page=''}}renderRail();renderPtool()}
+/* ---------- export ---------- */
+const expState={wall:true,guests:false,posts:false};
+const EXPROWS=[['wall','Wall report','PDF · posts, review outcomes and featured timing'],['guests','Guest submissions','CSV · every submission with contact details'],['posts','Posts','CSV · all collected social and guest posts with their status']];
+function exportHTML(){const w=W();return `<h2 id="dlgtitle">Export</h2><p class="exp-sub">${esc(w.name)} · ${esc(periodLabel(ed.repPeriod))}. Choose what to include.</p>
+ <ul class="upd-list">${EXPROWS.map(([k,t,d])=>`<li><label class="upd-row"><input type="checkbox" class="upd-cb" data-expsel="${k}" ${expState[k]?'checked':''}><span class="upd-ring" aria-hidden="true"></span><span class="upd-txt"><strong>${t}</strong><span class="sum">${d}</span></span></label></li>`).join('')}</ul>
+ <div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="exp-go" data-act="expgo"></button></div>`}
+function syncExp(){const n=Object.values(expState).filter(Boolean).length;const g=$('#exp-go');if(g){g.textContent=n?`Export (${n})`:'Export';g.disabled=!n}}
+function openExport(pre){expState.wall=pre!=='guests';expState.guests=pre==='guests';expState.posts=false;openDialog(exportHTML(),'expdlg');syncExp()}
+const stLabel=p=>p.status==='approved'?'On the wall':p.status==='pending'?'Waiting for review':p.status==='blocked'?'Hidden by filter':'Hidden by you';
+function postsCSV(w,period){const st=reportStats(w,period);const q=v=>{v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const head=['Submitted','Source','Author','Username','Post','Status','Reason','Likes','Rating','Email','Phone'];
+ const rows=st.social.concat(st.guest).sort((a,b)=>b.time-a.time).map(p=>[isoDT(p.time),SRCNAME(p.source),p.author||'',p.handle||'',p.text||'',stLabel(p),p.status==='blocked'||p.status==='hidden'?(p.reason||''):'',p.likes||'',p.rating||'',(p.contact&&p.contact.email)||'',(p.contact&&p.contact.phone)||'']);
+ return '\ufeff'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n')}
+async function runExport(){const w=W(),per=ed.repPeriod,files=[];
+ if(expState.wall){try{files.push([`${slug(w.name)}-report-${per}.pdf`,buildReportPDF(w,per)])}catch(e){toast('The report PDF couldn’t be created.')}}
+ if(expState.guests)files.push([`${slug(w.name)}-guest-submissions-${per}.csv`,new Blob([guestCSV(w,per)],{type:'text/csv'})]);
+ if(expState.posts)files.push([`${slug(w.name)}-posts-${per}.csv`,new Blob([postsCSV(w,per)],{type:'text/csv'})]);
+ closeDialog(true);for(let i=0;i<files.length;i++){await saveFile(files[i][0],files[i][1],files.length>1?`Exported ${i+1} of ${files.length}`:'Export saved');if(i<files.length-1)await new Promise(r=>setTimeout(r,400))}}
+
 /* ---------- wall health, form preview, reports ---------- */
-function noteFor(s,v){const pl=s.plan,p0=pl.pages[0]||{};const spots=pl.pages.filter(p=>p.k==='spot').length;const L=W().config.layout;if(L.type==='slideshow')return `${v.length} ${v.length===1?'slide':'slides'}${spots?' plus the featured post':''}.`;const shown=p0.items?p0.items.length:p0.cells?p0.cells.length:0;return `Showing ${shown} of ${v.length} eligible posts${spots&&pl.mv!=='scroll'?', rotating with the featured post':''}.`}
+function noteFor(s,v){const pl=s.plan,p0=pl.pages[0]||{};const spots=pl.pages.filter(p=>p.k==='spot').length;const L=W().config.layout;if(L.type==='slideshow')return `${v.length} ${v.length===1?'slide':'slides'}${spots?' plus the featured content':''}.`;const shown=p0.items?p0.items.length:p0.cells?p0.cells.length:0;return `Showing ${shown} of ${v.length} eligible posts${spots&&pl.mv!=='scroll'?', rotating with the featured content':''}.`}
 const ago=ts=>{const t=Math.max(0,Math.round((Date.now()-ts)/1000));if(t<60)return t+'s ago';const m=Math.floor(t/60);if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';return Math.floor(h/24)+'d ago'};
 const displayURL=()=>(S.shareBase||SHARE_DEFAULT).split('#')[0]+'#display';
 function readSessions(wid){try{const o=JSON.parse(localStorage.getItem('walls.sess.'+wid)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}}
@@ -1471,10 +1815,10 @@ function renderHealth(){const w=W();const el=$('#health');if(!w||!el||view!=='ed
  ${open?`<div id="hbody"><div class="hrule"></div><div class="hgrid3">
   <div class="hs"><small>Available posts</small><b class="hbig">${avail}</b><small title="${total} collected in total. Last collected ${last?ago(last):'never'}.">${total} collected · ${last?ago(last):'never'}</small></div>
   <button type="button" class="hs hsess" data-act="sessions" aria-expanded="${!!ed.sessOpen}"><small>Displays ${ico('arrow','sm')}</small><b class="hbig">${online} active</b><small>${sess.length?`${sess.length} opened`:'None opened yet'}</small></button>
-  <div class="hs"><small>Featured posts</small><b class="hbig">${nf} enabled</b></div>
+  <div class="hs"><small>Featured content</small><b class="hbig">${nf} enabled</b></div>
   <div class="hs"><small>Announcement</small><b class="hbig">${esc(anName)}</b>${anSub?`<small class="${an?'hgood':''}">${anSub}</small>`:''}</div>
   <div class="hs"><small>Guest submissions</small><b class="hbig">${c.audience.enabled?'Open':'Closed'}</b><small>${c.audience.enabled?'QR visible':'No QR on the wall'}</small></div></div>
-  ${ed.sessOpen?`<div class="hrule"></div><div class="sesshead"><strong>Display details</strong><button class="iconbtn" data-act="sessions" aria-label="Close display details">${ico('x','sm')}</button></div><ul class="sesslist">${sessRows}</ul><p class="sessnote">Sessions are tracked in this browser only.</p>`:''}</div>`:''}</div>`}
+  ${ed.sessOpen?`<div class="hrule"></div><div class="sesshead"><strong>Display details</strong><button class="iconbtn" data-act="sessions" aria-label="Close display details">${ico('x','sm')}</button></div><ul class="sesslist">${sessRows}</ul><p class="sessnote">Sessions are tracked in this browser only.</p>`:''}<div class="hlife"><button class="btn sm" data-act="gostop">Back to draft</button><button class="btn sm" data-act="endwallask">End wall</button></div></div>`:''}</div>`}
 function formPreviewHTML(w){const c=w.config,a=c.audience,F=a.fields;const ink=lum(c.bg)>.5?'#12151c':'#fff';const nm={name:'text',email:'email',phone:'tel'};
  const sub=(t=>t?t[0].toUpperCase()+t.slice(1):'')(String(a.cta||'').replace(/^scan to /i,''));
  const fld=(id,inner)=>`<div class="field"><label for="fp-${id}">${esc(F[id].label)}${F[id].required?'<span class="req">Mandatory</span>':''}</label>${inner}</div>`;
@@ -1512,7 +1856,7 @@ function reportStats(w,period){const r=periodRange(period),c=w.config;const post
  const sources=[...NETWORKS,'Audience'].map(n=>({n,c:posts.filter(p=>p.source===n).length}));
  const trend=trendFor(social,r,period);
  const plan=buildPlan(w,{});const rot=plan.pages.length*c.layout.interval;const grid=c.layout.type==='grid';
- const feats=c.featured.filter(f=>f.name.trim()).map(f=>{let timing,appear='';const pinG=f.rule==='pinned'&&grid;
+ const feats=c.featured.filter(f=>f.name.trim()).map(f=>{let timing,appear='';const pinG=(f.rule==='pinned'&&grid&&(f.kind||'post')==='post')||f.kind==='half';
   if(!f.on)timing='Off';
   else if(!liveMs)timing=(w.status==='draft'||!w.liveAt)?'Not live yet':'Not live';
   else if(plan.mv==='static'&&!pinG)timing='Not shown while held still';
@@ -1542,28 +1886,28 @@ function pieHTML(items){const tot=items.reduce((a,x)=>a+x.c,0);if(!tot)return '<
  const slices=live.map(x=>{const lbl=`${SRCLBL(x.n)}: ${x.c} (${Math.round(x.c/tot*100)}%)`;if(live.length===1)return `<circle cx="${C}" cy="${C}" r="${R}" fill="${SRC[x.n].c}"><title>${esc(lbl)}</title></circle>`;const sw=x.c/tot*2*Math.PI;const p0=pt(a),p1=pt(a+sw);a+=sw;return `<path class="pieslice" d="M${C} ${C} L${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${R} ${R} 0 ${sw>Math.PI?1:0} 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} Z" fill="${SRC[x.n].c}"><title>${esc(lbl)}</title></path>`});
  return `<div class="pieWrap"><svg class="pie" viewBox="0 0 180 180" role="img" aria-label="Source content: ${esc(items.map(x=>SRCLBL(x.n)+' '+x.c).join(', '))}">${slices.join('')}</svg><div class="pleg">${items.map(x=>`<div class="prow"><i class="pdot" style="background:${SRC[x.n].c}"></i><span>${SRCLBL(x.n)}</span><b>${x.c}</b><small>${Math.round(x.c/tot*100)}%</small></div>`).join('')}</div></div>`}
 function renderReport(w){return ed.repView==='guests'?renderGuests(w):renderOverview(w)}
-const repLive=()=>W().status==='live'?`<small class="upd">Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small><button class="btn sm" data-act="reprefresh">${ico('refresh','sm')} Refresh</button>`:'';
-const repCtl=(extra)=>`<div class="repctl">${repLive()}<label class="sr" for="reppd">Time period</label><select id="reppd">${PERIODS.map(([k,l])=>`<option value="${k}" ${ed.repPeriod===k?'selected':''}>${l}</option>`).join('')}</select>${extra}</div>`;
+/*unused*/const repLive=()=>W().status==='live'?`<small class="upd">Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small><button class="btn sm" data-act="reprefresh">${ico('refresh','sm')} Refresh</button>`:'';
+const repCtl=(extra)=>`<div class="repctl"><label class="sr" for="reppd">Time period</label><select id="reppd">${PERIODS.map(([k,l])=>`<option value="${k}" ${ed.repPeriod===k?'selected':''}>${l}</option>`).join('')}</select>${extra}</div>`;
 function renderOverview(w){const st=reportStats(w,ed.repPeriod);const decidedAll=st.decided+st.cnt.pending;
  const seg=(v,col)=>decidedAll?`<i style="width:${v/decidedAll*100}%;background:${col}"></i>`:'';const nmax=Math.max(1,...st.nets.map(x=>x.c));
  const frow=f=>`<tr><td><b>${esc(f.name)}</b></td><td>${esc(f.timing)}${f.appear?`<small class="gres2">${esc(f.appear)}</small>`:''}</td></tr>`;
  const tr=st.trend&&st.trend.vals.some(v=>v>0)?trendSVG(st.trend):'';
- $('#reportview').innerHTML=`<div class="rephead"><h2>Reports</h2><span class="tag ${w.status==='live'?'live':''}">${w.status==='live'?'<i class="dot"></i>Live':w.status==='past'?'Past':'Draft'}</span><small>${esc(w.name)}</small>${repCtl(`<button class="btn sm" data-act="reppdf">${ico('download','sm')} Download PDF</button><button class="btn sm" data-act="repmail">${ico('mail','sm')} Email report</button>`)}</div>
+ $('#reportview').innerHTML=`<div class="rephead"><h2>Reports</h2><span class="tag ${w.status==='live'?'live':''}">${w.status==='live'?'<i class="dot"></i>Live':w.status==='past'?'Past':'Draft'}</span><small>${esc(w.name)}</small>${repCtl(`<button class="btn sm" data-act="repexport" data-val="wall">${ico('download','sm')} Export</button>`)}</div>
  <div class="repgrid">
-  <div class="rcard"><h3>Social posts</h3><div class="kpi">${st.social.length}</div><div class="ksub">${st.socialOn} on the wall</div></div>
+  <div class="rcard gcard"><div class="gch"><h3>Social posts</h3><button class="iconbtn" data-act="repposts" aria-label="View social posts">${ico('arrow')}</button></div><div class="kpi">${st.social.length}</div><div class="gfoot"><span class="ksub">${st.socialOn} on the wall</span><button class="linkbtn" data-act="repposts">View all</button></div></div>
   <div class="rcard gcard"><div class="gch"><h3>Guest submissions</h3><button class="iconbtn" data-act="repguests" aria-label="View guest submissions">${ico('arrow')}</button></div><div class="kpi">${st.guest.length}</div><div class="gfoot"><span class="ksub">${st.guestOn} on the wall</span><button class="linkbtn" data-act="repguests">View all</button></div></div>
   <div class="rcard"><h3>Wall duration</h3><div class="kpi">${esc(st.dur)}</div><div class="ksub">${esc(st.durSub)}</div></div>
-  <div class="rcard w3"><h3>Moderation</h3><div class="mrows"><div class="mrow2"><span>Approved</span><b>${st.cnt.approved}</b></div><div class="mrow2"><span>Hidden by you</span><b>${st.hidMan}</b></div><div class="mrow2"><span>Hidden by filters</span><b>${st.hidAuto}</b></div><div class="mrow2"><span>Waiting for review</span><b>${st.cnt.pending}</b></div></div>
+  <div class="rcard w3"><h3>Post review</h3><div class="mrows"><div class="mrow2"><span>Approved</span><b>${st.cnt.approved}</b></div><div class="mrow2"><span>Hidden by you</span><b>${st.hidMan}</b></div><div class="mrow2"><span>Hidden by filters</span><b>${st.hidAuto}</b></div><div class="mrow2"><span>Waiting for review</span><b>${st.cnt.pending}</b></div></div>
    <div class="mstack" aria-hidden="true">${seg(st.cnt.approved,'var(--ok)')}${seg(st.hidMan,'var(--danger)')}${seg(st.hidAuto,'var(--warn)')}${seg(st.cnt.pending,'var(--live)')}</div><div class="ksub">Approval rate ${st.rate}% of reviewed posts</div></div>
   <div class="rcard w3"><h3>Source content</h3>${pieHTML(st.sources)}</div>
   <div class="rcard w3"><h3>Social post volume</h3>${tr||`<div class="ksub">No social posts ${ed.repPeriod==='all'?'yet':'in this period'}.</div>`}</div>
-  <div class="rcard w3"><h3>Featured post timing</h3>${st.feats.length?`<table class="ftable"><thead><tr><th>Post</th><th>Total timing</th></tr></thead><tbody>${st.feats.map(frow).join('')}</tbody></table>`:'<div class="ksub">No featured posts yet.</div>'}</div>
+  <div class="rcard w3"><h3>Featured content timing</h3>${st.feats.length?`<table class="ftable"><thead><tr><th>Post</th><th>Total timing</th></tr></thead><tbody>${st.feats.map(frow).join('')}</tbody></table>`:'<div class="ksub">No featured content yet.</div>'}</div>
  </div>`}
 function renderGuests(w){const st=reportStats(w,ed.repPeriod),F=w.config.audience.fields,fl=gFields(w);
  const rows=st.guest.slice().sort((a,b)=>b.time-a.time);
  const stTag=p=>p.status==='approved'?'<span class="tag ok"><i class="dot"></i>On the wall</span>':p.status==='pending'?'<span class="tag warn">Waiting for review</span>':`<span class="tag bad">${p.status==='blocked'?'Hidden by filter':'Hidden'}</span>${p.status==='blocked'&&p.reason?`<small class="gres">${esc(p.reason)}</small>`:''}`;
  const cell=(k,p)=>{if(k==='photo')return imgSrc(p.img)?`<img class="gthumb" src="${imgSrc(p.img)}" alt="Photo from ${esc(p.author||'guest')}">`:'<span class="dash0">—</span>';const v=gCell(k,p);if(!v)return '<span class="dash0">—</span>';return k==='description'?`<span class="gmsg" title="${esc(v)}">${esc(v)}</span>`:esc(v)};
- $('#reportview').innerHTML=`<div class="rephead"><button class="back" data-act="repview" data-val="overview" style="margin:0">${ico('back','sm')} Back to Reports</button><h2>Guest submissions</h2>${repCtl(`<button class="btn sm" data-act="repcsv" ${rows.length?'':'disabled'}>${ico('download','sm')} Export CSV</button>`)}</div>
+ $('#reportview').innerHTML=`<div class="rephead"><button class="back" data-act="repview" data-val="overview" style="margin:0">${ico('back','sm')} Back to Reports</button><h2>Guest submissions</h2>${repCtl(`<button class="btn sm" data-act="repexport" data-val="guests">${ico('download','sm')} Export</button>`)}</div>
  <div class="repgrid">
   <div class="rcard"><h3>Page visits</h3><div class="kpi">${st.visits}</div><div class="ksub ok">${st.subRate}% submission rate</div></div>
   <div class="rcard"><h3>Guest submissions</h3><div class="kpi">${st.guest.length}</div><div class="ksub">${st.unique} unique ${st.unique===1?'contributor':'contributors'}*</div></div>
@@ -1596,30 +1940,37 @@ function buildReportPDF(w,period){const st=reportStats(w,period),F=w.config.audi
  P.text(M,y+4,`${w.name}  |  ${w.status==='live'?'Live':w.status==='past'?'Past':'Draft'}`,11,false,MUT);y+=16;
  P.text(M,y+4,`Time period: ${periodLabel(period)}   |   Generated ${new Date().toLocaleString()}`,9.5,false,MUT);y+=24;
  const kw=(PW-2*M-24)/3;[['Social posts',st.social.length,`${st.socialOn} on the wall`],['Guest submissions',st.guest.length,`${st.guestOn} on the wall`],['Wall duration',st.dur,st.durSub]].forEach((k,i)=>{const x=M+i*(kw+12);P.rect(x,y,kw,66,CARD);P.text(x+12,y+19,k[0],9.5,false,MUT);P.text(x+12,y+44,fit(k[1],kw-24,String(k[1]).length>10?15:22),String(k[1]).length>10?15:22,true,INK);P.text(x+12,y+59,fit(k[2],kw-24,8.5),8.5,false,MUT)});y+=86;
- h2('Moderation');[['Approved',st.cnt.approved],['Hidden by you',st.hidMan],['Hidden by filters',st.hidAuto],['Waiting for review',st.cnt.pending]].forEach(([l,v])=>{P.text(M,y+9,l,10,false,INK);P.text(M+160,y+9,String(v),10,true,INK);y+=15});
+ h2('Post review');[['Approved',st.cnt.approved],['Hidden by you',st.hidMan],['Hidden by filters',st.hidAuto],['Waiting for review',st.cnt.pending]].forEach(([l,v])=>{P.text(M,y+9,l,10,false,INK);P.text(M+160,y+9,String(v),10,true,INK);y+=15});
  const tot=st.decided+st.cnt.pending;if(tot){let x=M;[[st.cnt.approved,[15,122,85]],[st.hidMan,[180,35,42]],[st.hidAuto,[138,79,0]],[st.cnt.pending,[214,23,79]]].forEach(([v,c])=>{const wd=v/tot*(PW-2*M);if(wd>0){P.rect(x,y+4,wd,8,c);x+=wd}})}y+=18;P.text(M,y+4,`Approval rate ${st.rate}% of reviewed posts`,9,false,MUT);y+=24;
  h2('Source content');{const tot=st.sources.reduce((q,x)=>q+x.c,0);ensure(130);const R=52,pcx=M+R+4,pcy=y+R+4;
   if(tot){let ang=-Math.PI/2;st.sources.forEach(x=>{if(!x.c)return;const sw=x.c/tot*2*Math.PI;const pts=[[pcx,pcy]];const steps=Math.max(2,Math.ceil(sw/0.07));for(let i=0;i<=steps;i++){const t=ang+sw*i/steps;pts.push([pcx+R*Math.cos(t),pcy+R*Math.sin(t)])}P.fillPoly(pts,hex2rgb(SRC[x.n].c));ang+=sw})}else P.text(M,y+12,'No posts yet.',10,false,MUT);
   st.sources.forEach((x,i)=>{const ly=y+14+i*20;P.rect(M+150,ly-1,10,10,hex2rgb(SRC[x.n].c));P.text(M+168,ly+8,SRCLBL(x.n),10,false,INK);P.text(M+320,ly+8,String(x.c),10,true,INK);P.text(M+352,ly+8,`${tot?Math.round(x.c/tot*100):0}%`,9,false,MUT)});y+=R*2+26}
  h2('Social post volume');ensure(150);const cx=M+26,cw=PW-2*M-30,ch=100,vals=st.trend?st.trend.vals:[];if(vals.length&&vals.some(v=>v>0)){const mx=Math.max(4,Math.ceil(Math.max(...vals)/4)*4);[0,.5,1].forEach(g=>{const gy=y+ch*(1-g);P.line(cx,gy,cx+cw,gy,LINE,.6);P.text(M,gy+3,String(Math.round(mx*g)),8,false,MUT)});
   const pts=vals.map((v,i)=>[cx+(vals.length===1?cw/2:i*cw/(vals.length-1)),y+ch*(1-v/mx)]);P.poly(pts,ACC,2);pts.forEach(p=>P.rect(p[0]-2,p[1]-2,4,4,ACC));st.trend.labels.forEach((l,i)=>{if(i%2===0||i===vals.length-1)P.text(pts[i][0]-8,y+ch+14,l,7.5,false,MUT)});y+=ch+30}else{P.text(M,y+10,`No social posts ${period==='all'?'yet':'in this period'}.`,10,false,MUT);y+=24}
- h2('Featured post timing');if(st.feats.length){const cols=[[M,230],[M+240,275]];['Post','Total timing'].forEach((t,i)=>P.text(cols[i][0],y+8,t,8.5,true,MUT));y+=14;st.feats.forEach(f=>{ensure(18);P.line(M,y,PW-M,y,LINE,.5);[f.name,f.timing+(f.appear?' ('+f.appear+')':'')].forEach((t,i)=>P.text(cols[i][0],y+11,fit(t,cols[i][1]-6,9),9,i===0,INK));y+=17})}else{P.text(M,y+10,'No featured posts yet.',10,false,MUT);y+=20}
+ h2('Featured content timing');if(st.feats.length){const cols=[[M,230],[M+240,275]];['Post','Total timing'].forEach((t,i)=>P.text(cols[i][0],y+8,t,8.5,true,MUT));y+=14;st.feats.forEach(f=>{ensure(18);P.line(M,y,PW-M,y,LINE,.5);[f.name,f.timing+(f.appear?' ('+f.appear+')':'')].forEach((t,i)=>P.text(cols[i][0],y+11,fit(t,cols[i][1]-6,9),9,i===0,INK));y+=17})}else{P.text(M,y+10,'No featured content yet.',10,false,MUT);y+=20}
  y+=14;h2('Guest submissions');const ks=[['Page visits',st.visits],['Submission rate',st.subRate+'%'],['Submissions',st.guest.length],['Unique contributors',st.unique],['On the wall',st.guestOn],['Hidden',st.gHidden],['Pending',st.gPending]];ensure(40);const kx=(PW-2*M)/ks.length;ks.forEach((k,i)=>{P.text(M+i*kx,y+10,k[0],8,false,MUT);P.text(M+i*kx,y+26,String(k[1]),14,true,INK)});y+=42;
  const rows=st.guest.slice().sort((a,b)=>b.time-a.time).slice(0,60);
  if(rows.length){const colsG=[['Submitted',M,66,r=>fmtDT(r.time)],['Name',M+68,64,r=>gCell('name',r)],['Email',M+134,106,r=>gCell('email',r)||'-'],['Contact',M+242,72,r=>gCell('phone',r)||'-'],['Type',M+316,54,r=>gType(r)],['Status',M+372,72,r=>gStatus(r)],['Message',M+446,PW-M-446,r=>gCell('description',r)||'-']];
   const head=()=>{colsG.forEach(c=>P.text(c[1],y+8,c[0],8.5,true,MUT));y+=14};ensure(40);head();rows.forEach(r=>{if(y+16>PH-M){page();head()}P.line(M,y,PW-M,y,LINE,.5);colsG.forEach(c=>P.text(c[1],y+11,fit(c[3](r),c[2]-4,8.5),8.5,false,INK));y+=16});if(st.guest.length>rows.length)P.text(M,y+14,`Showing the latest ${rows.length} of ${st.guest.length} submissions. Export the CSV for the full list.`,8.5,false,MUT)}
  else P.text(M,y+10,`No guest submissions ${period==='all'?'yet':'in this period'}.`,10,false,MUT);
  return P.build()}
-function reportSummary(w,period,note){const st=reportStats(w,period);const L=[];if(note)L.push(note,'');L.push(`Report: ${w.name} (${periodLabel(period)})`,`Social posts: ${st.social.length} (${st.socialOn} on the wall)`,`Guest submissions: ${st.guest.length} (${st.guestOn} on the wall, ${st.gHidden} hidden, ${st.gPending} pending)`,`Page visits: ${st.visits} (${st.subRate}% submission rate)`,`Wall duration: ${st.dur}`,`Moderation: ${st.cnt.approved} approved, ${st.hidMan} hidden by you, ${st.hidAuto} hidden by filters, ${st.cnt.pending} waiting for review (${st.rate}% approval rate)`,`Source content: ${st.sources.map(x=>SRCLBL(x.n)+' '+x.c).join(', ')}`);if(st.feats.length)L.push('Featured posts: '+st.feats.map(f=>`${f.name}: ${f.timing}${f.appear?' ('+f.appear+')':''}`).join('; '));return L.join('\n')}
+function reportSummary(w,period,note){const st=reportStats(w,period);const L=[];if(note)L.push(note,'');L.push(`Report: ${w.name} (${periodLabel(period)})`,`Social posts: ${st.social.length} (${st.socialOn} on the wall)`,`Guest submissions: ${st.guest.length} (${st.guestOn} on the wall, ${st.gHidden} hidden, ${st.gPending} pending)`,`Page visits: ${st.visits} (${st.subRate}% submission rate)`,`Wall duration: ${st.dur}`,`Post review: ${st.cnt.approved} approved, ${st.hidMan} hidden by you, ${st.hidAuto} hidden by filters, ${st.cnt.pending} waiting for review (${st.rate}% approval rate)`,`Source content: ${st.sources.map(x=>SRCLBL(x.n)+' '+x.c).join(', ')}`);if(st.feats.length)L.push('Featured content: '+st.feats.map(f=>`${f.name}: ${f.timing}${f.appear?' ('+f.appear+')':''}`).join('; '));return L.join('\n')}
 function renderRail(){if(view!=='editor')return;$$('.ri[data-act="area"]').forEach(b=>b.setAttribute('aria-current',b.dataset.val===ed.area&&ed.tab==='panel'?'page':'false'));$('.ri.mobonly')?.setAttribute('aria-current',ed.tab==='preview'?'page':'false')}
-function changed(o={}){save();if(W())pushPublic(W());if(view==='editor'){renderChrome();if(!o.noPanel)renderPanel();if(ed.page!=='moderation'&&ed.area!=='reports')stage&&stage.refresh();if(ed.formPrev)renderFormPrev()}else if(view==='display'){stage&&stage.refresh()}}
+function changed(o={}){{const cw=W();if(cw&&cw.status==='live')syncShown(cw)}save();if(W())pushPublic(W());if(view==='editor'){renderChrome();if(!o.noPanel)renderPanel();if(ed.page!=='moderation'&&ed.area!=='reports')stage&&stage.refresh();if(ed.formPrev)renderFormPrev()}else if(view==='display'){stage&&stage.refresh()}}
 
 /* panel */
 let lastPanelKey='';
 const optRadio=(path,val,title,sub,cur)=>`<label class="opt"><input type="radio" name="r-${path}" data-path="${path}" value="${val}" ${cur===val?'checked':''}><span><strong>${title}</strong><small>${sub}</small></span></label>`;
 const swRow=(path,label,sub,on,h)=>`<div class="row" ${h?`data-h="${h}"`:''}><div><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}</div><button type="button" class="switch" role="switch" aria-checked="${!!on}" aria-label="${label}" data-act="toggle" data-path="${path}"></button></div>`;
 const tf=(path,label,val,ph='',type='text')=>`<div class="field"><label for="f-${path}">${label}</label><input type="${type}" id="f-${path}" data-path="${path}" value="${esc(val)}" ${ph?`placeholder="${esc(ph)}"`:''}></div>`;
-const fileField=(path,label,cur,alt)=>`<label class="filebtn">${ico('images')} ${cur?'Change '+label:'Upload '+label}<input type="file" accept="image/*" data-file="${path}"></label>${cur?`<img class="preimg" src="${imgSrc(cur)}" alt="${alt}"><button class="btn sm" data-act="clearimg" data-path="${path}">Remove ${label}</button>`:''}`;
+function armVideos(root){if(!root)return;root.querySelectorAll('video').forEach(v=>{if(v.dataset.armed)return;v.dataset.armed='1';v.muted=true;v.defaultMuted=true;v.playsInline=true;const host=v.parentElement;
+ const note=msg=>{if(!host||host.querySelector('.vidnote'))return;host.querySelectorAll('.vidtap').forEach(x=>x.remove());const n=document.createElement('div');n.className='vidnote';n.textContent=msg;host.appendChild(n)};
+ const tap=()=>{if(!host||host.querySelector('.vidtap')||host.querySelector('.vidnote'))return;const b=document.createElement('button');b.type='button';b.className='vidtap';b.textContent='▶ Play video';b.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('video[data-armed]').forEach(x=>{x.muted=true;const pr=x.play();if(pr&&pr.catch)pr.catch(()=>{})});document.querySelectorAll('.vidtap').forEach(x=>x.remove())});host.appendChild(b)};
+ const go=()=>{let pr;try{pr=v.play()}catch(e){return}if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='NotAllowedError')tap();else if(e&&e.name==='NotSupportedError')note('This video can’t be played here. Use an MP4 (H.264) or WebM file.')})};
+ v.addEventListener('error',()=>note('This video can’t be played here. Use an MP4 (H.264) or WebM file.'));v.addEventListener('playing',()=>host&&host.querySelectorAll('.vidtap').forEach(x=>x.remove()));
+ if(v.readyState>=2)go();else v.addEventListener('loadeddata',go,{once:true});go()})}
+const vidTag=(src,cls)=>`<video class="${cls||''}" src="${esc(src)}" autoplay muted loop playsinline preload="auto"></video>`;
+const fileField=(path,label,cur,alt,accept,vid)=>`<label class="filebtn">${ico('images')} ${cur?'Change '+label:'Upload '+label}<input type="file" accept="${accept||'image/*'}" data-file="${path}"></label>${cur?`${vid?`<video class="preimg" src="${esc(imgSrc(cur))}" muted playsinline controls preload="metadata"></video>`:`<img class="preimg" src="${imgSrc(cur)}" alt="${alt}">`}<button class="btn sm" data-act="clearimg" data-path="${path}">Remove ${label}</button>`:''}`;
 const CHICON={Instagram:'instagram',X:'xlogo',LinkedIn:'linkedin','Google Reviews':'star'};
 function customizeHome(w){
  const row=(icon,title,sub,page)=>`<button class="lrow" data-act="page" data-val="${page}"><span class="lico">${ico(icon)}</span><span class="lmain"><strong>${title}</strong><small>${sub}</small></span>${ico('arrow','sm')}</button>`;
@@ -1640,27 +1991,29 @@ function contentHome(w){const c=w.config,n=counts(w);
  <button class="lrow plain sochead" data-act="page" data-val="social"><span class="lmain"><span class="sotitle"><strong>Social sources</strong><small class="soconn">${sel} selected</small></span><small>Connect accounts, hashtags and mentions</small></span>${ico('arrow','sm')}</button>
  <div class="hdiv"></div>
  <div class="eyebrow">More on your wall</div>
- ${row('star','Featured posts','Spotlight posts and sponsors','featured')}${row('megaphone','Announcements','Event updates and agendas','announcement')}${row('qr','Guest submissions','Collect photos and messages','audience')}
+ ${row('star','Featured content','Spotlight posts and sponsors','featured')}${row('megaphone','Announcements','Event updates and agendas','announcement')}${row('qr','Guest submissions','Collect photos and messages','audience')}
  <div class="hdiv"></div>
- <button class="lrow mod" data-act="page" data-val="moderation"><span class="lico">${ico('shield')}</span><span class="lmain"><strong>Moderation</strong></span>${n.pending?`<span class="pendtxt">${n.pending} pending</span>`:'<span class="mutetxt">Up to date</span>'}${ico('arrow','sm')}</button>`}
+ <button class="lrow mod" data-act="page" data-val="moderation"><span class="lico">${ico('shield')}</span><span class="lmain"><strong>Posts</strong></span>${n.pending?`<span class="pendtxt">${n.pending} pending</span>`:'<span class="mutetxt">Up to date</span>'}${ico('arrow','sm')}</button>`}
 function featureBtn(icon,title,sub,page,chip,hot){return `<button class="feature" data-act="page" data-val="${page}"><span class="ficon">${ico(icon)}</span><span class="fmain"><strong>${title}</strong><small>${sub}</small></span>${chip?`<span class="tag ${hot?'live':''}">${esc(chip)}</span>`:''}${ico('arrow','sm')}</button>`}
-const LABELS={social:['Social sources','Connect your accounts and choose what to collect.'],featured:['Featured posts','Spotlight sponsors, speakers or messages.'],announcement:['Announcements','Show banners and messages on your wall.'],audience:['Guest submissions','Let guests send photos and messages by QR code.'],moderation:['Moderation','Decide what reaches the wall.'],layout:['Layout','Choose a template and how posts move.'],post:['Post appearance','Choose a post style, details and colors.'],history:['Version history','Restore an earlier setup. Moderation decisions are restored too.']};
+const LABELS={social:['Social sources','Connect your accounts and choose what to collect.'],featured:['Featured content','Spotlight sponsors, speakers or messages.'],announcement:['Announcements','Show banners and messages on your wall.'],audience:['Guest submissions','Let guests send photos and messages by QR code.'],moderation:['Posts','Review, approve and hide posts.'],layout:['Layout','Choose a template and how posts move.'],post:['Post appearance','Choose a post style, details and colors.'],history:['Version history','Restore an earlier setup. Post decisions are restored too.'],display:['Display health',''],showann:['Show announcement','Pick the announcement to show on the wall. Changes go live when you update the wall.'],featlive:['Featured content','Show or hide your prepared featured content. Changes go live when you update the wall.']};
 function renderPanel(force){const w=W();if(!w||view!=='editor')return;const c=w.config;
  const modMode=ed.page==='moderation',repMode=ed.area==='reports';const edEl=$('#editor');if(edEl){edEl.classList.toggle('modmode',modMode);edEl.classList.toggle('reportmode',repMode)}
  if(modMode||repMode){if(stage&&!ed.wasMod)stage.setPlaying(false);ed.wasMod=true;lastPanelKey='';modMode?renderMod(w):renderReport(w);return}
  if(ed.wasMod){ed.wasMod=false;if(stage){stage.setPlaying(true);stage.refresh()}}
  if(ed.editId){const list=ed.page==='featured'?c.featured:ed.page==='announcement'?c.announcements:[];if(!list.some(x=>x.id===ed.editId))ed.editId=null}
- const key=ed.area+'/'+ed.page+'/'+(ed.editId||'')+'/'+ed.q;const body=$('#pbody');const keep=(key===lastPanelKey&&!force)?body.scrollTop:0;lastPanelKey=key;
+ const key=ed.area+'/'+ed.page+'/'+(ed.editId||'')+(ed.featAdd?'/add':'')+'/'+ed.q;const body=$('#pbody');const keep=(key===lastPanelKey&&!force)?body.scrollTop:0;lastPanelKey=key;
  let head='',html='';const n=counts(w);
  $('#panel').classList.toggle('wide',ed.page==='moderation');
  if(ed.q.trim()){head=`<h2>Search</h2><p>Results for “${esc(ed.q.trim())}”</p>`;html=searchUI(ed.q.trim(),w)}
  else if(!ed.page){
-  if(ed.area==='content'){head=`<h2>Content</h2><p>Choose what appears on your wall.</p>`;
+  if(ed.area==='live'){head=liveHead(w);html=liveHome(w)}
+  else if(ed.area==='content'){head=`<h2>Content</h2><p>Choose what appears on your wall.</p>`;
    html=contentHome(w)}
   else{head=`<h2>Customize</h2><p>Change how your wall looks and moves.</p>`;html=customizeHome(w)}}
- else{const L=LABELS[ed.page];let title=L[0],sub=L[1];let back=`<button class="back" data-act="page" data-val="">${ico('back','sm')} Back to ${ed.area==='content'?'Content':'Customize'}</button>`;
-  if(ed.editId){back=`<button class="back" data-act="backlist">${ico('back','sm')} Back to ${ed.page==='featured'?'featured posts':'announcements'}</button>`;title=ed.page==='featured'?'Featured post':'Announcement';sub=ed.page==='featured'?'Add the name, description and image people will see.':'Choose a type, write your message and style it.'}
-  head=`${back}<h2>${title}</h2><p>${sub}</p>`;html=({social:sourcesUI,featured:featuredUI,announcement:announceUI,audience:audienceUI,layout:layoutUI,post:postUI,history:historyUI})[ed.page](w)}
+ else{const L=LABELS[ed.page];let title=L[0],sub=L[1];if(ed.page==='display')sub=displaySub(w);let back=`<button class="back" data-act="page" data-val="">${ico('back','sm')} Back to ${ed.area==='content'?'Content':ed.area==='live'?'Live':'Customize'}</button>`;
+  if(ed.editId){back=`<button class="back" data-act="backlist">${ico('back','sm')} Back to ${ed.page==='featured'?'featured content':'announcements'}</button>`;title=ed.page==='featured'?'Featured content':'Announcement';sub=ed.page==='featured'?'Add the name, description and media people will see.':'Choose a type, write your message and style it.'}
+  if(!ed.editId&&ed.page==='featured'&&ed.featAdd){back=`<button class="back" data-act="backlist">${ico('back','sm')} Back to featured content</button>`;title='Add featured content';sub='Choose how it appears on the wall.'}
+  head=`${back}<h2>${title}</h2><p>${sub}</p>`;html=({social:sourcesUI,featured:featuredUI,announcement:announceUI,audience:audienceUI,layout:layoutUI,post:postUI,history:historyUI,display:displayUI,showann:showAnnUI,featlive:featLiveUI})[ed.page](w)}
  $('#phead').innerHTML=head;body.innerHTML=html;body.scrollTop=keep;initCarousel()}
 function initCarousel(){const ps=$('#pstrack');if(ps){const cur=W().config.post.style;const idx=Math.max(0,POSTSTYLES.findIndex(x=>x[0]===cur));requestAnimationFrame(()=>{ps.style.scrollBehavior='auto';const card=ps.children[idx];if(card)ps.scrollLeft=card.offsetLeft-ps.offsetLeft;ps.style.scrollBehavior=''})}
 const t=$('#cartrack');if(!t)return;const a=W().config.announcements.find(x=>x.id===ed.editId);const idx=Math.max(0,['full','half','banner'].indexOf(a&&a.type));
@@ -1678,23 +2031,29 @@ function sourcesUI(w){const c=w.config;const m=c.moderation;
  ${c.collect.terms.length?'':'<div class="note warn">Add at least one hashtag or mention. Until then, no posts are collected from Instagram, X or LinkedIn.</div>'}
  <p class="hint">Google Reviews collects from your business location, so hashtags and mentions don’t apply to it.</p>
  ${H('modmode','sect','Social post moderation')}
- ${optRadio('moderation.mode','manual','Manual only','Every new post waits in Moderation until you approve it.',m.mode)}${optRadio('moderation.mode','auto','Automatic','New posts go straight to the wall. Hidden words and profanity are still filtered out.',m.mode)}
+ ${optRadio('moderation.mode','manual','Manual only','Every new post waits for your approval.',m.mode)}${optRadio('moderation.mode','auto','Automatic','New posts go straight to the wall. Hidden words and profanity are still filtered out.',m.mode)}
  ${H('filters','sect','Collection filters')}
  ${H('words','sub','Hide social posts using these words'+tip('Applies to social posts. Matching posts are moved to Hidden with the reason shown.'))}
  ${tagField('newword','Add a word to hide','Type a word or phrase, then press Enter',m.words,'rmword',()=>'')}
  ${swRow('moderation.profanity','Hide profanity','',m.profanity,'profanity')}
  ${H('sentiment','sub','Sentiment')}<div class="chiprow">${['Positive','Neutral','Negative'].map(x=>`<button class="chip" data-act="arr" data-path="sentiments" data-val="${x}" aria-pressed="${c.sentiments.includes(x)}">${x}</button>`).join('')}</div>
  ${H('language','sub','Language')}<select aria-label="Language" data-path="language">${['All languages','English','Tamil'].map(x=>`<option ${x===c.language?'selected':''}>${x}</option>`).join('')}</select>`}
-function featuredUI(w){const c=w.config,list=c.featured;
- if(ed.editId){const i=list.findIndex(f=>f.id===ed.editId);const f=list[i],b=`featured.${i}`;
+const FKIND_L={post:'Post in wall',half:'Half featured screen',full:'Full featured screen'};
+const FKINDS=[['post','Post in wall','A featured card that shows with your posts.'],['half','Half featured screen','Takes one half of the wall while posts stay in the other half.'],['full','Full featured screen','Takes over the whole screen.']];
+const KDIAG={post:'<svg viewBox="0 0 84 47"><rect width="84" height="47" rx="5" fill="#1b2440"/><rect x="6" y="6" width="22" height="16" rx="2" fill="#4a557d"/><rect x="31" y="6" width="22" height="16" rx="2" fill="#f3b63f"/><rect x="56" y="6" width="22" height="16" rx="2" fill="#4a557d"/><rect x="6" y="25" width="22" height="16" rx="2" fill="#4a557d"/><rect x="31" y="25" width="22" height="16" rx="2" fill="#4a557d"/><rect x="56" y="25" width="22" height="16" rx="2" fill="#4a557d"/></svg>',half:'<svg viewBox="0 0 84 47"><rect width="84" height="47" rx="5" fill="#1b2440"/><rect x="42" y="0" width="42" height="47" fill="#f3b63f"/><rect x="5" y="6" width="15" height="14" rx="2" fill="#4a557d"/><rect x="22" y="6" width="15" height="14" rx="2" fill="#4a557d"/><rect x="5" y="24" width="15" height="14" rx="2" fill="#4a557d"/><rect x="22" y="24" width="15" height="14" rx="2" fill="#4a557d"/></svg>',full:'<svg viewBox="0 0 84 47"><rect width="84" height="47" rx="5" fill="#f3b63f"/><rect x="10" y="30" width="40" height="5" rx="2" fill="#1b2440" opacity=".75"/><rect x="10" y="20" width="26" height="7" rx="2" fill="#1b2440"/></svg>'};
+const featKindPanel=()=>`<div class="fklist">${FKINDS.map(([k,t,d])=>`<button type="button" class="fkopt" data-act="addfeatkind" data-val="${k}"><span class="kdiag" aria-hidden="true">${KDIAG[k]}</span><span class="fktxt"><strong>${t}</strong><small>${d}</small></span></button>`).join('')}</div>`;
+function halfPicker(path,cur,c){const horiz=ratioOf(c)>=1.2;const opt=(v,l,sub)=>`<button type="button" class="hopt" data-act="set" data-path="${path}" data-val="${v}" aria-pressed="${cur===v}"><span class="hdiag ${horiz?'h':'v'} ${v}" aria-hidden="true"><i></i></span><strong>${l}</strong><small>${sub}</small></button>`;
+ return `<div class="sect">How it appears</div><div class="hchoices">${opt('first','First half',horiz?'Left side':'Top')}${opt('rear','Rear half',horiz?'Right side':'Bottom')}</div>`}
+function featuredUI(w){const c=w.config,list=c.featured;if(ed.featAdd)return featKindPanel();
+ if(ed.editId){const i=list.findIndex(f=>f.id===ed.editId);const f=list[i],b=`featured.${i}`,kind=f.kind||'post';
   return `<button class="btn" data-act="featprev" data-val="${f.id}" style="width:100%">${ico('eye','sm')} ${ed.featPrev===f.id?'Stop previewing':'Preview on wall'}</button>
-  ${fileField(b+'.image','image',f.image,'Featured image')}${tf(b+'.name','Name',f.name,'e.g. Innovation Partner')}<div class="field"><label for="f-${b}.description">Description</label><textarea id="f-${b}.description" data-path="${b}.description" placeholder="One or two short lines">${esc(f.description)}</textarea></div>
-  <div class="sect">When it appears</div>${optRadio(b+'.rule','cycle','Once per rotation','Takes over the screen once after all posts have shown.',f.rule)}${optRadio(b+'.rule','pinned','Pinned card','A fixed card in every grid screen. Only one card can be pinned. Other layouts show it as a spotlight.',f.rule)}${optRadio(b+'.rule','repeat','Repeat every few minutes','Returns as a spotlight on a schedule.',f.rule)}
-  ${f.rule==='repeat'?`<div class="field"><label for="f-${b}.minutes">Minutes between appearances</label><select id="f-${b}.minutes" data-path="${b}.minutes" data-kind="num">${[1,2,5,10,15].map(x=>`<option ${x===f.minutes?'selected':''}>${x}</option>`).join('')}</select><p class="hint">The preview shortens long gaps so you can see the spotlight.</p></div>`:''}
-  <div class="rule"></div><button class="btn danger sm" data-act="delfeat" data-val="${f.id}">${ico('trash','sm')} Delete featured post</button>`}
+  <div class="ktwrap"><label class="sr" for="f-kind">Content type</label><select id="f-kind" class="ktsel" data-path="${b}.kind">${FKINDS.map(([k,t])=>`<option value="${k}" ${kind===k?'selected':''}>${t}</option>`).join('')}</select></div>${fileField(b+'.image','media',f.image,'Featured media','image/*,video/*',f.mediaType==='video')}${tf(b+'.name','Name',f.name,'e.g. Innovation Partner')}<div class="field"><label for="f-${b}.description">Description</label><textarea id="f-${b}.description" data-path="${b}.description" placeholder="One or two short lines">${esc(f.description)}</textarea></div>
+  ${kind==='post'?`<div class="sect">When it appears</div>${optRadio(b+'.rule','cycle','Once per rotation','Takes over the screen once after all posts have shown.',f.rule)}${optRadio(b+'.rule','pinned','Pinned card','A fixed card in every grid screen. Only one card can be pinned. Other layouts show it as a spotlight.',f.rule)}${optRadio(b+'.rule','repeat','Repeat every few minutes','Returns as a spotlight on a schedule.',f.rule)}
+  ${f.rule==='repeat'?`<div class="field"><label for="f-${b}.minutes">Minutes between appearances</label><select id="f-${b}.minutes" data-path="${b}.minutes" data-kind="num">${[1,2,5,10,15].map(x=>`<option ${x===f.minutes?'selected':''}>${x}</option>`).join('')}</select><p class="hint">The preview shortens long gaps so you can see the spotlight.</p></div>`:''}`:kind==='half'?halfPicker(b+'.half',f.half||'first',c):''}
+  <div class="rule"></div><button class="btn danger sm" data-act="delfeat" data-val="${f.id}">${ico('trash','sm')} Delete featured content</button>`}
  const RN={cycle:'Once per rotation',pinned:'Pinned',repeat:'Repeats'};
- return `<div class="sect">Your featured posts</div>${list.length?list.map(f=>{const nm=f.name||'Untitled featured post';return `<div class="icard"><div class="irow"><button type="button" class="rowbtn" data-act="editfeat" data-val="${f.id}" aria-label="Edit ${esc(nm)}"><span class="ithumb" style="background-image:${imgSrc(f.image)?`url('${imgSrc(f.image)}')`:'linear-gradient(135deg,hsl(42 80% 62%),hsl(18 85% 66%))'}">${imgSrc(f.image)?'':ico('star')}</span><span class="imain"><strong>${esc(nm)}</strong>${f.description?`<small>${esc(f.description)}</small>`:''}<span class="tag">${f.rule==='repeat'?'Every '+f.minutes+' min':RN[f.rule]}</span></span></button><span class="swcol"><button type="button" class="switch" role="switch" aria-checked="${!!f.on}" aria-label="Show ${esc(nm)} on the wall" data-act="togglefeat" data-val="${f.id}"></button><small>On wall</small></span></div></div>`}).join(''):'<div class="empty-list">No featured posts yet.</div>'}
- <button class="btn primary addbtn" data-act="addfeat">${ico('plus','sm')} Add featured post</button>`}
+ return `<div class="sect">Your featured content</div>${list.length?list.map(f=>{const nm=f.name||'Untitled featured content';return `<div class="icard"><div class="irow"><button type="button" class="rowbtn" data-act="editfeat" data-val="${f.id}" aria-label="Edit ${esc(nm)}">${f.mediaType==='video'&&imgSrc(f.image)?`<span class="ithumb">${vidTag(imgSrc(f.image))}</span>`:`<span class="ithumb" style="background-image:${imgSrc(f.image)?`url('${imgSrc(f.image)}')`:'linear-gradient(135deg,hsl(42 80% 62%),hsl(18 85% 66%))'}">${imgSrc(f.image)?'':ico('star')}</span>`}<span class="imain"><strong>${esc(nm)}</strong>${f.description?`<small>${esc(f.description)}</small>`:''}<span class="tag">${FKIND_L[f.kind||'post']}</span><span class="tag">${(f.kind||'post')==='half'?(f.half==='rear'?'Rear half':'First half'):(f.kind||'post')==='full'?'Once per rotation':(f.rule==='repeat'?'Every '+f.minutes+' min':RN[f.rule])}</span>${f.on?'':' <span class="tag">Off</span>'}</span></button><button type="button" class="rowdel" data-act="delfeat" data-val="${f.id}" aria-label="Delete ${esc(nm)}">${ico('trash','sm')}</button></div></div>`}).join(''):'<div class="empty-list">No featured content yet.</div>'}
+ <button class="btn primary addbtn" data-act="addfeat">${ico('plus','sm')} Add featured content</button>`}
 function annEditor(w,i){const c=w.config,a=c.announcements[i],b=`announcements.${i}`;const here=shapeKey(ratioOf(c));
  const tcard=t=>{const fits=FIT[t];return `<button type="button" class="tcard big" data-act="set" data-path="${b}.type" data-val="${t}" aria-pressed="${a.type===t}">${a.type===t?'<span class="seltag">Selected</span>':''}<span class="adiag ${t}"><i></i></span><strong>${ATYPES[t][0]}</strong><span class="fitrow"><small>Best for</small><span class="fits" role="list" aria-label="Best for these screen ratios">${fits.map(k=>`<span class="fit ${k===here?'here':''}" role="listitem"><span class="sh" style="width:${SHAPEDIM[k][0]}px;height:${SHAPEDIM[k][1]}px"></span>${SHAPERATIO[k]}</span>`).join('')}</span></span></button>`};
  const block=(k,label,multi)=>{const t=a[k],p=`${b}.${k}`;const al=(v,ic,l)=>`<button type="button" data-act="set" data-path="${p}.align" data-val="${v}" aria-pressed="${t.align===v}" aria-label="${label} align ${l}">${ico(ic)}</button>`;
@@ -1702,25 +2061,26 @@ function annEditor(w,i){const c=w.config,a=c.announcements[i],b=`announcements.$
   <div class="fmt"><select aria-label="${label} font" data-path="${p}.font">${Object.keys(FONTS).map(f=>`<option value="${f}" ${t.font===f?'selected':''}>${FONTNAMES[f]}</option>`).join('')}</select><select aria-label="${label} size" data-path="${p}.size">${Object.keys(SIZES).map(s=>`<option value="${s}" ${t.size===s?'selected':''}>${SIZENAMES[s]}</option>`).join('')}</select><input type="color" aria-label="${label} color" data-path="${p}.color" value="${t.color}">
   <button type="button" class="fb" data-act="toggle" data-path="${p}.bold" aria-pressed="${t.bold}" aria-label="${label} bold"><b>B</b></button><button type="button" class="fb" data-act="toggle" data-path="${p}.italic" aria-pressed="${t.italic}" aria-label="${label} italic"><i>I</i></button><button type="button" class="fb" data-act="toggle" data-path="${p}.underline" aria-pressed="${t.underline}" aria-label="${label} underline"><u>U</u></button>
   <span class="seg" role="group" aria-label="${label} alignment">${al('left','alignl','left')}${al('center','alignc','center')}${al('right','alignr','right')}</span></div></div></div>`};
- const sch=a.schedule||{on:false,start:'',end:''};const schedHTML=`${H('sched','sect','Schedule')}<label class="row" style="justify-content:flex-start"><input type="checkbox" data-path="announcements.${i}.schedule.on" ${sch.on?'checked':''}> Only show between these times</label>${sch.on?`<div class="field"><label for="sc1">From</label><input type="datetime-local" id="sc1" data-path="announcements.${i}.schedule.start" value="${esc(sch.start)}"></div><div class="field"><label for="sc2">Until</label><input type="datetime-local" id="sc2" data-path="announcements.${i}.schedule.end" value="${esc(sch.end)}"></div>`:''}<p class="hint">Turn the announcement on from the list to put it on the wall. With a schedule, it shows only inside this window.</p>`;
+ const sch=a.schedule||{on:false,start:'',end:''};const schedHTML=`${H('sched','sect','Schedule')}<label class="row" style="justify-content:flex-start"><input type="checkbox" data-path="announcements.${i}.schedule.on" ${sch.on?'checked':''}> Only show between these times</label>${sch.on?`<div class="field"><label for="sc1">From</label><input type="datetime-local" id="sc1" data-path="announcements.${i}.schedule.start" value="${esc(sch.start)}"></div><div class="field"><label for="sc2">Until</label><input type="datetime-local" id="sc2" data-path="announcements.${i}.schedule.end" value="${esc(sch.end)}"></div>`:''}<p class="hint">Show it from the Live tab once your wall is live, or add a schedule to show it automatically.</p>`;
  return `<button class="btn" data-act="annprev" data-val="${a.id}" style="width:100%">${ico('eye','sm')} ${ed.annPrev===a.id?'Stop previewing':'Preview on wall'}</button>
  <div class="sect">Type</div><div class="carousel" role="group" aria-roledescription="carousel" aria-label="Announcement type"><button type="button" class="carbtn prev" data-act="carnav" data-dir="-1" aria-label="Previous type">${ico('back')}</button><div class="cartrack" id="cartrack">${['full','half','banner'].map(tcard).join('')}</div><button type="button" class="carbtn next" data-act="carnav" data-dir="1" aria-label="Next type">${ico('arrow')}</button></div><div class="cardots">${['full','half','banner'].map((t,i)=>`<button type="button" class="cdot" data-act="carto" data-val="${i}" aria-label="Show ${ATYPES[t][0]}" aria-current="${a.type===t}"></button>`).join('')}</div>
+ ${a.type==='half'?halfPicker(b+'.half',a.half||'rear',c):''}
  <div class="sect">Message</div>${block('title','Title',false)}${block('subtitle','Subtitle',false)}${block('description','Description',true)}
  <div class="sect">Background</div><div class="swatches">${ANNBG.map(x=>`<button class="swatch" style="background:${x}" data-act="set" data-path="${b}.bg" data-val="${x}" aria-label="Background ${x}" aria-pressed="${a.bg===x}"></button>`).join('')}<input type="color" data-path="${b}.bg" value="${a.bg}" aria-label="Custom background color"></div>
  ${schedHTML}<div class="rule"></div><button class="btn danger sm" data-act="delann" data-val="${a.id}">${ico('trash','sm')} Delete announcement</button>`}
 function announceUI(w){const c=w.config,list=c.announcements;
  if(ed.editId){const i=list.findIndex(a=>a.id===ed.editId);return annEditor(w,i)}
- return `<div class="sect">Your announcements</div>${list.length?list.map(a=>{const live=annActive(a)&&hasText(a);const sched=a.status==='on'&&!live&&a.schedule&&a.schedule.on;const nm=a.title.text||a.subtitle.text||'Untitled announcement';
-  return `<div class="icard"><div class="irow"><button type="button" class="rowbtn" data-act="editann" data-val="${a.id}" aria-label="Edit ${esc(nm)}"><span class="adiag sm ${a.type}"><i></i></span><span class="imain"><strong>${esc(nm)}</strong><small>${ATYPES[a.type][0]}${a.subtitle.text&&a.title.text?' · '+esc(a.subtitle.text):''}</small>${live?'<span class="tag live"><i class="dot"></i>On the wall</span>':sched?'<span class="tag warn">Scheduled</span>':''}</span></button><span class="swcol"><button type="button" class="switch" role="switch" aria-checked="${a.status==='on'}" aria-label="Show ${esc(nm)} on the wall" data-act="toggleann" data-val="${a.id}"></button><small>On wall</small></span></div></div>`}).join(''):'<div class="empty-list">No announcements yet.</div>'}
+ return `<div class="sect">Your announcements</div>${list.length?list.map(a=>{const live=annActive(a)&&hasText(a);const sched=!live&&a.schedule&&a.schedule.on;const nm=a.title.text||a.subtitle.text||'Untitled announcement';
+  return `<div class="icard"><div class="irow"><button type="button" class="rowbtn" data-act="editann" data-val="${a.id}" aria-label="Edit ${esc(nm)}"><span class="adiag sm ${a.type}"><i></i></span><span class="imain"><strong>${esc(nm)}</strong><small>${ATYPES[a.type][0]}${a.subtitle.text&&a.title.text?' · '+esc(a.subtitle.text):''}</small>${live?'<span class="tag live"><i class="dot"></i>On the wall</span>':sched?'<span class="tag warn">Scheduled</span>':''}</span></button><button type="button" class="rowdel" data-act="delann" data-val="${a.id}" aria-label="Delete ${esc(nm)}">${ico('trash','sm')}</button></div></div>`}).join(''):'<div class="empty-list">No announcements yet.</div>'}
  <button class="btn primary addbtn" data-act="addann">${ico('plus','sm')} Add announcement</button>
- <div class="note">Only one announcement is supported at a time. Turning one on turns the others off.</div>`}
+ <div class="note">Only one announcement can show at a time.</div>`}
 function audienceUI(w){const a=w.config.audience;const q=qrSVG(guestURL());
  return `${swRow('audience.enabled','Display QR in wall','',a.enabled,'guest')}
  ${a.enabled?`${H('qrplace','sect','QR code on the wall')}${optRadio('audience.placement','banner','Footer bar','QR code and message along the bottom.',a.placement)}${optRadio('audience.placement','floating','Floating chip','A compact code over the corner.',a.placement)}${tf('audience.cta','Message next to the code',a.cta)}`:''}
  ${H('link','sect','QR code and guest link')}
  <div class="qrmini"><div class="qrthumb">${q||'<div class="note" style="margin:0">Loading…</div>'}</div><div class="qrside"><div class="urlrow"><input type="text" readonly value="${esc(guestURL())}" aria-label="Guest form link" onfocus="this.select()"><button class="btn sm" data-act="copylink">${ico('copy','sm')} Copy</button></div><button class="btn sm" data-act="dlqr">${ico('download','sm')} Download QR code</button></div></div>
  ${H('gmod','sect','Guest post moderation')}
- ${optRadio('audience.moderation.mode','manual','Manual only','Every guest post waits in Moderation until you approve it.',a.moderation.mode)}${optRadio('audience.moderation.mode','auto','Automatic','Guest posts go straight to the wall unless they contain a blocked word. Words are checked, photos are not.',a.moderation.mode)}
+ ${optRadio('audience.moderation.mode','manual','Manual only','Every guest post waits for your approval.',a.moderation.mode)}${optRadio('audience.moderation.mode','auto','Automatic','Guest posts go straight to the wall unless they contain a blocked word. Words are checked, photos are not.',a.moderation.mode)}
  ${H('gwords','sub','Don’t allow posts with these words'+tip('Guest posts with these words go to Hidden with the reason shown. Profanity follows the switch in Social sources.'))}
  ${tagField('newgword','Add a word guests can’t use','Type a word or phrase, then press Enter',a.moderation.words,'rmgword',()=>'')}
  ${H('fields','sect','Form fields')}<p class="hint" style="margin-top:0">Turn fields on or off and rename them. Guests see these names.</p><button class="btn" data-act="formprev" style="width:100%;margin-bottom:8px">${ico('eye','sm')} ${ed.formPrev?'Stop previewing':'Preview form'}</button>
@@ -1731,10 +2091,12 @@ function audienceUI(w){const a=w.config.audience;const q=qrSVG(guestURL());
 function layoutUI(w){const c=w.config,L=c.layout;const ch=(path,id,name,cls,n)=>`<button class="choice" data-act="set" data-path="${path}" data-val="${id}" aria-pressed="${getPath(c,path)===id}"><span class="cthumb ${cls||id}">${'<i></i>'.repeat(n)}</span>${name}</button>`;
  return `<div class="sect" data-h="arrangement">Templates</div><div class="choices tpl">${ch('layout.type','grid','Grid','grid',6)}${ch('layout.type','masonry','Masonry','masonry',5)}${ch('layout.type','bento','Bento','bento',7)}${ch('layout.type','slideshow','Slideshow','slideshow',1)}</div>
  ${L.type==='grid'?`<div class="row"><div><strong>Columns</strong><small>On a standard screen. Other shapes adjust automatically.</small></div><span class="stepper"><button class="btn sm" data-act="cols" data-val="-1" aria-label="Fewer columns" ${L.columns<=2?'disabled':''}>−</button><output aria-live="polite">${L.columns}</output><button class="btn sm" data-act="cols" data-val="1" aria-label="More columns" ${L.columns>=4?'disabled':''}>+</button></span></div>`:''}
- <div class="sect" data-h="motion">Post movement${tip('Rotate switches between the posts screen and your featured post. Scroll moves the posts continuously. Hold still keeps one screen. Shuffle mixes the order each round.')}</div><div class="field"><select id="f-layout.movement" aria-label="Post movement" data-path="layout.movement"><option value="rotate" ${L.movement==='rotate'?'selected':''}>Rotate screens</option><option value="scroll" ${L.movement==='scroll'?'selected':''} ${L.type==='slideshow'?'disabled':''}>Scroll continuously</option><option value="static" ${L.movement==='static'?'selected':''}>Hold still</option><option value="shuffle" ${L.movement==='shuffle'?'selected':''}>Shuffle</option></select>${L.type==='slideshow'?'<p class="hint">Slideshows always rotate.</p>':''}</div>
- ${L.movement==='rotate'||L.movement==='shuffle'||L.type==='slideshow'?`<div class="field"><label for="f-layout.interval">Time per screen: ${L.interval} s</label><input type="range" id="f-layout.interval" data-path="layout.interval" min="4" max="30" step="1" value="${L.interval}"></div>`:''}
+ <div class="sect" data-h="motion">Post movement${tip('Hold still keeps posts in place and brings featured screens in on their schedule. Scroll moves the posts continuously. Shuffle mixes the order of the posts each round.')}</div><div class="field"><select id="f-layout.movement" aria-label="Post movement" data-path="layout.movement">${(()=>{const mv=L.movement==='rotate'?'static':L.movement;return `<option value="static" ${mv==='static'?'selected':''}>Hold still</option><option value="scroll" ${mv==='scroll'?'selected':''} ${L.type==='slideshow'?'disabled':''}>Scroll continuously</option><option value="shuffle" ${mv==='shuffle'?'selected':''}>Shuffle</option>`})()}</select>${L.type==='slideshow'?'<p class="hint">Slideshows always rotate.</p>':''}</div>
+ ${L.movement!=='scroll'||L.type==='slideshow'?`<div class="field"><label for="f-layout.interval">Time per screen: ${L.interval} s</label><input type="range" id="f-layout.interval" data-path="layout.interval" min="4" max="30" step="1" value="${L.interval}"></div>`:''}
  <div class="sect" data-h="branding">Branding</div>${tf('title','Wall title',c.title)}${fileField('logo','logo',c.logo,'Wall logo')}
- <div class="sub">Background color</div><div class="swatches">${BG.map(x=>`<button class="swatch" style="background:${x}" data-act="set" data-path="bg" data-val="${x}" aria-label="Background ${x}" aria-pressed="${c.bg===x}"></button>`).join('')}<input type="color" data-path="bg" value="${c.bg}" aria-label="Custom background color"></div>${fileField('bgimg','background image',c.bgimg,'Wall background')}`}
+ <div class="sub">Background color</div><div class="swatches">${BG.map(x=>`<button class="swatch" style="background:${x}" data-act="set" data-path="bg" data-val="${x}" aria-label="Background ${x}" aria-pressed="${c.bg===x}"></button>`).join('')}<input type="color" data-path="bg" value="${c.bg}" aria-label="Custom background color"></div>${fileField('bgimg','background image',c.bgimg,'Wall background')}
+ ${c.bgimg?'':`<div class="sub">Pattern</div>${patDropHTML(c)}`}
+ <div class="field"><label for="f-bgopacity">Opacity: ${c.bgopacity==null?100:c.bgopacity}%${tip('Applies to the background color and image.')}</label><input type="range" id="f-bgopacity" data-path="bgopacity" min="0" max="100" step="5" value="${c.bgopacity==null?100:c.bgopacity}"></div>`}
 function postUI(w){const p=w.config.post,c=w.config;const cur=['top','text','center','overlay'].includes(p.style)?p.style:'top';
  const sample={id:'sample',author:'Username',handle:'',source:'Instagram',type:'image',img:'@flower',text:'Post caption text would appear here...',time:Date.now()-2*3600000,likes:0,hue:210};
  const prev=k=>cardHTML(sample,{...c,post:{...p,style:k,avatar:true,name:true,username:false,source:true,likes:false,date:true},layout:{...c.layout,type:'grid'},types:['image','text','video']},{});
@@ -1755,8 +2117,8 @@ const INDEX=[
 {t:'Hide profanity',d:'Move swearing to Hidden',k:'swearing offensive language filter clean',a:'content',p:'social',h:'profanity'},
 {t:'Sentiment',d:'Positive, neutral or negative posts',k:'positive neutral negative mood filter',a:'content',p:'social',h:'sentiment'},
 {t:'Language',d:'Show posts in one language',k:'english tamil language filter',a:'content',p:'social',h:'language'},
-{t:'Moderation',d:'Review, approve and hide posts',k:'to review on the wall hidden approve hide pending queue bulk',a:'content',p:'moderation'},
-{t:'Featured posts',d:'Spotlight a sponsor or message',k:'sponsor partner spotlight pinned highlight featured',a:'content',p:'featured'},
+{t:'Posts',d:'Review, approve and hide posts',k:'moderation to review on the wall hidden approve hide pending queue bulk',a:'content',p:'moderation'},
+{t:'Featured content',d:'Spotlight a sponsor or message',k:'sponsor partner spotlight pinned highlight featured',a:'content',p:'featured'},
 {t:'Announcements',d:'Banner, half screen or full screen',k:'banner half full screen message notice schedule status preview',a:'content',p:'announcement'},
 {t:'Guest submissions',d:'Let guests post by QR code',k:'guest audience qr submit upload accept',a:'content',p:'audience',h:'guest'},
 {t:'Guest post moderation',d:'Manual only or automatic for guest posts',k:'guest qr moderation manual automatic approve review',a:'content',p:'audience',h:'gmod'},
@@ -1786,20 +2148,39 @@ function searchUI(q,w){const ql=q.toLowerCase(),toks=ql.split(/\s+/).filter(Bool
  return html}
 
 /* moderation */
-const modCounts=w=>counts({posts:w.posts.filter(p=>ed.modSrc==='all'||p.source===ed.modSrc)});
-function modList(w){const t=ed.modTab,q=ed.modQ.trim().toLowerCase();return w.posts.filter(p=>(t==='pending'?p.status==='pending':t==='approved'?p.status==='approved':(p.status==='hidden'||p.status==='blocked'))&&(ed.modSrc==='all'||p.source===ed.modSrc)&&(!q||(p.author+' '+p.text+' '+p.source).toLowerCase().includes(q))).sort((a,b)=>b.time-a.time)}
+const modCounts=w=>counts({posts:w.posts.filter(p=>msrcOk(ed.modSrc,p))});
+const ph0=()=>ed.onSub||'now';
+function modList(w){const t=ed.modTab,q=ed.modQ.trim().toLowerCase();const phase=t==='approved'?postPhase(w):null;const out=w.posts.filter(p=>(t==='pending'?p.status==='pending':t==='approved'?(p.status==='approved'&&phase[p.id]===ph0()):(p.status==='hidden'||p.status==='blocked'))&&(msrcOk(ed.modSrc,p))&&(!q||(p.author+' '+p.text+' '+p.source).toLowerCase().includes(q)));return out.sort((a,b)=>ph0()==='done'&&t==='approved'?((w.shown||{})[b.id]||0)-((w.shown||{})[a.id]||0):b.time-a.time)}
 function modCardHTML(p,o){const sel=o.sel,pre=o.pre||'';const im=imgSrc(p.img);const S0=SRC[p.source]||{c:'#888'};const parts=[p.rating?stars(p.rating):p.likes?'<span class="likes">♥ '+p.likes+'</span>':'',rel(p.time)].filter(Boolean);
   return `<article class="mcard ${sel.has(p.id)?'sel':''}"><label class="mchk"><input type="checkbox" data-act="${pre}selone" data-val="${p.id}" aria-label="Select post by ${esc(p.author)}" ${sel.has(p.id)?'checked':''}></label>${p.status==='blocked'?`<span class="mflag">${esc(p.reason||'Blocked')}</span>`:''}
   ${im?`<div class="mmedia ${p.type==='video'?'vid':''}" style="background-image:url('${im}')">${p.type==='video'?'<span class="play"></span>':''}</div>`:`<div class="mmedia quote" style="background:hsl(${p.hue||200} 70% 90%)"><span>${rich(p.text||'')}</span></div>`}
   <div class="mbody2">${o.wall?`<span class="wtag">${esc(o.wall)}</span>`:''}<div class="cauth"><span class="avatar" style="background:linear-gradient(135deg,hsl(${p.hue||200} 55% 48%),hsl(${((p.hue||200)+40)%360} 60% 36%))">${esc((p.author||'G')[0])}</span><span class="cname"><b>${esc(p.author)}</b>${p.handle?`<span class="hdl">@${esc(p.handle)}</span>`:''}</span><span class="csrc" style="--c:${S0.c}"><i></i>${esc(p.source)}</span></div>${im&&p.text?`<p class="ctext2">${rich(p.text)}</p>`:''}<div class="cdate">${parts.join(' · ')}</div></div>
   <div class="mact">${p.status!=='approved'?`<button class="btn primary" data-act="${pre}mod" data-val="${p.id}" data-st="approved">${p.status==='blocked'?'Approve anyway':'Approve'}</button>`:''}${p.status==='pending'||p.status==='approved'?`<button class="btn" data-act="${pre}mod" data-val="${p.id}" data-st="hidden">Hide</button>`:''}</div></article>`}
-function renderMod(w){const c=w.config,n=modCounts(w),list=modList(w);const sel=[...ed.sel].filter(id=>list.some(p=>p.id===id));ed.sel=new Set(sel);
+function renderMod(w){if(w.status==='live'&&syncShown(w))save();const c=w.config,n=modCounts(w),list=modList(w);const phs=postPhase(w),pc={now:0,ready:0,done:0};w.posts.forEach(p=>{if(phs[p.id]&&(msrcOk(ed.modSrc,p)))pc[phs[p.id]]++});const sel=[...ed.sel].filter(id=>list.some(p=>p.id===id));ed.sel=new Set(sel);
  const tab=(k,l,v)=>`<button role="tab" data-act="modtab" data-val="${k}" aria-selected="${ed.modTab===k}">${l}<span class="cnt">${v}</span></button>`;
  const card=p=>modCardHTML(p,{sel:ed.sel});
- $('#modview').innerHTML=`<div class="mhead"><button class="back" data-act="page" data-val="">${ico('back','sm')} Back to Content</button><h2>Moderation</h2></div>
- <div class="mtools"><div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','On the wall',n.approved)}${tab('hidden','Hidden',n.hidden)}</div><div class="msrc"><label class="sr" for="modsrc">Source</label><select id="modsrc">${srcOptions(ed.modSrc,w.posts)}</select></div><div class="msearch"><label class="sr" for="modq">Search posts</label><input type="search" id="modq" placeholder="Search by name, text or network" value="${esc(ed.modQ)}"></div>
-  ${list.length?`<label class="selall"><input type="checkbox" data-act="selall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${ed.modTab==='pending'&&!sel.length?`<button class="btn sm primary" data-act="bulk" data-val="approved" data-all="1">Approve all ${list.length}</button>`:''}${sel.length?`${ed.modTab!=='approved'?'<button class="btn sm primary" data-act="bulk" data-val="approved">Approve selected</button>':''}${ed.modTab!=='hidden'?'<button class="btn sm" data-act="bulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
- <div class="mscroll">${list.length?`<div class="mgrid">${list.map(card).join('')}</div>`:`<div class="note" style="max-width:520px">${ed.modQ?'No posts match your search.':ed.modTab==='pending'?'You’re all caught up. New posts will appear here for review.':ed.modTab==='approved'?'No approved posts yet. Approve posts to put them on the wall.':'Nothing hidden.'}</div>`}</div>`}
+ $('#modview').innerHTML=`<div class="mhead"><button class="back" data-act="page" data-val="">${ico('back','sm')} Back to Content</button><h2>Posts</h2></div>
+ <div class="mtools"><div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','On the wall',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>${ed.modTab==='approved'?subtabsHTML(pc,ph0(),'onsub'):''}<div class="msrc"><label class="sr" for="modsrc">Source</label><select id="modsrc">${srcOptions(ed.modSrc,w.posts)}</select></div><div class="msearch"><label class="sr" for="modq">Search posts</label><input type="search" id="modq" placeholder="Search by name, text or network" value="${esc(ed.modQ)}"></div>
+  ${list.length?`<label class="selall"><input type="checkbox" data-act="selall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${ed.modTab==='pending'&&!sel.length?`<button class="btn sm primary" data-act="bulk" data-val="approved" data-all="1">Approve all ${list.length}</button>`:''}${ed.modTab==='pending'&&list.length?`<button class="btn sm" data-act="smartapprove">${ico('sparkle','sm')} Smart approve</button>`:''}${sel.length?`${ed.modTab!=='approved'?'<button class="btn sm primary" data-act="bulk" data-val="approved">Approve selected</button>':''}${ed.modTab!=='hidden'?'<button class="btn sm" data-act="bulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
+ <div class="mscroll">${list.length?`<div class="mgrid">${list.map(card).join('')}</div>`:`<div class="note" style="max-width:520px">${ed.modQ?'No posts match your search.':ed.modTab==='pending'?'You’re all caught up. New posts will appear here for review.':ed.modTab==='approved'?(ph0()==='now'?'Nothing is posting on the wall right now.':ph0()==='ready'?'No approved posts are waiting to be posted.':'No posts have finished posting yet.'):'Nothing hidden.'}</div>`}</div>`}
+/* ---------- moderation: what is posting, what is waiting, what has finished ---------- */
+function contentIds(w){const pl=buildPlan(liveWall(w),{});const pg=pl.pages.find(p=>['grid','bento','mas','scroll','slide'].includes(p.k));const ids=new Set();if(!pg)return ids;
+ if(pg.k==='mas')pg.cells.forEach(x=>{if(x.it&&!x.it.isFeat)ids.add(x.it.id)});else(pg.items||[]).forEach(p=>{if(p&&!p.isFeat)ids.add(p.id)});return ids}
+function syncShown(w){if(w.status!=='live')return false;const now=Date.now();w.shown=w.shown||{};let ch=false;contentIds(w).forEach(id=>{if(!w.shown[id]){w.shown[id]=now;ch=true}});return ch}
+function postPhase(w){const now=contentIds(w),live=w.status==='live',map={};w.posts.forEach(p=>{if(p.status!=='approved')return;map[p.id]=now.has(p.id)?'now':(live&&w.shown&&w.shown[p.id])?'done':'ready'});return map}
+const PHASES=[['now','Right now'],['ready','Ready to be posted'],['done','Posting completed']];
+const subtabsHTML=(pc,cur,act)=>`<div class="subtabs" role="tablist" aria-label="On the wall">${PHASES.map(([k,l])=>`<button role="tab" data-act="${act}" data-val="${k}" aria-selected="${cur===k}">${l}<span class="cnt">${pc[k]||0}</span></button>`).join('')}</div>`;
+/* smart approve */
+const sa={words:[]};
+function saStats(){const list=modList(W());const bad=list.filter(p=>sa.words.length&&wordHit(p.text+' '+p.author,sa.words));const ok=list.filter(p=>!bad.includes(p));const hide=sa.words.length?W().posts.filter(p=>p.status==='approved'&&p.source!=='Audience'&&!p.override&&wordHit(p.text+' '+p.author,sa.words)).length:0;return {n:list.length,flag:bad.length,ok:ok.length,hide,ids:ok.map(p=>p.id)}}
+const saChips=()=>sa.words.map((x,i)=>`<span class="chip">${esc(x)}<button type="button" class="x" data-act="sarm" data-val="${i}" aria-label="Remove ${esc(x)}">${ico('x','sm')}</button></span>`).join('');
+function smartHTML(){return `<h2 id="dlgtitle">Smart approve</h2><p class="sa-sub">Add the words you want to flag. Posts that don’t contain them are approved. The words are added to “Hide social posts using these words”.</p>
+ <div class="field"><label for="sa-in">Words to flag</label><div class="tagbox" id="sa-box">${saChips()}<input type="text" id="sa-in" placeholder="${sa.words.length?'':'Type a word, then press Enter'}" autocomplete="off" aria-label="Word to flag"></div></div>
+ <p class="sa-sum" id="sa-sum" aria-live="polite"></p><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="sa-go" data-act="sago"></button></div>`}
+function syncSa(){const st=saStats();const s=$('#sa-sum'),g=$('#sa-go');if(s)s.textContent=`${st.ok} of ${st.n} posts will be approved.`+(st.flag?` ${st.flag} contain${st.flag===1?'s':''} a flagged word and won’t be approved.`:'')+(st.hide?` ${st.hide} already approved ${st.hide===1?'post':'posts'} with these words will be hidden too.`:'');if(g){g.textContent=`Approve ${st.ok} ${st.ok===1?'post':'posts'}`;g.disabled=!st.ok}}
+function saBox(){const b=$('#sa-box');if(!b)return;b.innerHTML=saChips()+`<input type="text" id="sa-in" placeholder="${sa.words.length?'':'Type a word, then press Enter'}" autocomplete="off" aria-label="Word to flag">`;const i=$('#sa-in');i&&i.focus();syncSa()}
+function saAdd(){const i=$('#sa-in');if(!i)return;const parts=i.value.split(',').map(x=>x.trim()).filter(Boolean);let added=false;parts.forEach(x=>{if(!sa.words.some(y=>y.toLowerCase()===x.toLowerCase())){sa.words.push(x);added=true}});i.value='';if(added)saBox();else i.focus()}
+
 /* auth popup (simulated) */
 let authCtx={net:'',user:''};
 function authHTML(net,step){const A=AUTH[net];const bar=`<div class="obar">${ico('lock','sm')}<span class="url">${esc(A.host)}</span><button class="iconbtn" style="width:28px;height:28px" data-act="authback" aria-label="Close sign-in window">${ico('x','sm')}</button></div>`;
@@ -1823,7 +2204,12 @@ document.addEventListener('submit',e=>{const id=e.target.id;
 
 /* panel events */
 document.addEventListener('click',e=>{const tb=e.target.closest('.tagbox');if(tb&&!e.target.closest('button')){const i=tb.querySelector('input');i&&i.focus()}const el=e.target.closest('[data-act]');if(!el||el.matches('input[type=checkbox]'))return;act(el,e)});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='fp-photo'){const n=$('#fp-upname');if(n)n.textContent=t.files&&t.files[0]?t.files[0].name:'';return}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.expsel){expState[t.dataset.expsel]=t.checked;syncExp();return}
+ if(t.id==='del-ack'){const g=$('#del-go');if(g)g.disabled=!t.checked;return}
+ if(t.id==='fp-photo'){const n=$('#fp-upname');if(n)n.textContent=t.files&&t.files[0]?t.files[0].name:'';return}
+ if(t.dataset&&t.dataset.featsel){if(!ed.featSel)ed.featSel=new Set();if(t.checked)ed.featSel.add(t.dataset.featsel);else ed.featSel.delete(t.dataset.featsel);return}
+ if(t.dataset&&t.dataset.updsel){if(t.checked)ud.sel.add(t.dataset.updsel);else ud.sel.delete(t.dataset.updsel);syncUpd();return}
+ if(t.id==='actorsel'){S.actor=t.value;save();toast('Now editing as '+(t.value===(S.users.find(u=>u.owner)||{}).id?'yourself':firstOf((S.users.find(u=>u.id===t.value)||{}).name)));return}
  if(t.dataset&&t.dataset.roleuid){const u=S.users.find(x=>x.id===t.dataset.roleuid);if(u){u.role=t.value;save();toast(`${u.name} is now ${u.role==='Admin'?'an Admin':'a Moderator'}`);if(view==='settings')renderSettingsTab();else refreshShare()}return}
  if(t.id==='sh-role'){const d=$('#sh-desc');if(d)d.textContent=roleDesc(t.value)+'.';return}
  if(t.matches('input[data-act=selall],input[data-act=selone],input[data-act=dmselall],input[data-act=dmselone]')){act(t,e);return}
@@ -1835,21 +2221,31 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='fp-photo'){co
  if(t.dataset.share!==undefined){S.shareBase=t.value.trim().replace(/#.*$/,'');if(S.shareBase===SHARE_DEFAULT)S.shareBase='';qrCache={};save();renderPanel();stage&&stage.refresh();pushPublic(W());return}
  if(t.id==='screen'){const k=t.value;mutate(w=>{const s=w.config.screen;s.preset=k;if(k!=='custom'){s.w=SCREENS[k][1];s.h=SCREENS[k][2]}});const n=$('#screen');n&&n.focus();return}
  if(t.id==='cw'||t.id==='ch'){const v=Math.max(1,Math.min(64,Math.round(Number(t.value))||1));mutate(w=>{w.config.screen[t.id==='cw'?'w':'h']=v},'screen-dim');t.value=v;return}
- if(t.dataset.path&&!t.closest('#gform')){commit(t,false)}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='fp-description'){const cn=$('#fp-count');if(cn)cn.textContent=t.value.length+' of 280 characters'}if(t.id==='hl-q'){const l=$('#hl-list');if(l)l.innerHTML=helpListHTML(t.value);placePop();return}if(t.dataset.path&&(t.type==='range'||t.type==='color')&&!t.closest('#gform'))commit(t,true);if(t.id==='psearch'){ed.q=t.value;const b=$('#psclear');if(b)b.hidden=!t.value;renderPanel(true);return}if(t.id==='dmq'){dash.mq=t.value;const pos=t.selectionStart;renderDash();const n=$('#dmq');if(n){n.focus();n.setSelectionRange(pos,pos)}return}if(t.id==='modq'){ed.modQ=t.value;const pos=t.selectionStart;renderPanel(true);const n=$('#modq');if(n){n.focus();n.setSelectionRange(pos,pos)}}});
-function commit(t,live){const path=t.dataset.path;if(path==='__feed')return;if(t.type==='radio'&&!t.checked)return;const kind=t.dataset.kind||(t.type==='checkbox'?'bool':t.type==='range'||t.type==='number'?'num':'str');let v=kind==='bool'?t.checked:kind==='num'?Number(t.value):t.value;
+ if(t.dataset.path&&!t.closest('#gform')){const txt=t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&['text','email','tel','search','url','datetime-local'].includes(t.type));commit(t,false,txt)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='pa-prompt'){pa.prompt=t.value;return}
+ if(t.dataset&&t.dataset.liveQ){ed.liveQ=t.value;const l=$('#shlist');if(l)l.innerHTML=t.dataset.liveQ==='ann'?annRowsHTML(W()):featRowsHTML(W());return}
+ if(t.id==='fp-description'){const cn=$('#fp-count');if(cn)cn.textContent=t.value.length+' of 280 characters'}if(t.id==='hl-q'){const l=$('#hl-list');if(l)l.innerHTML=helpListHTML(t.value);placePop();return}if(t.dataset.path&&(t.type==='range'||t.type==='color')&&!t.closest('#gform'))commit(t,true);if(t.id==='psearch'){ed.q=t.value;const b=$('#psclear');if(b)b.hidden=!t.value;renderPanel(true);return}if(t.id==='dmq'){dash.mq=t.value;const pos=t.selectionStart;renderDash();const n=$('#dmq');if(n){n.focus();n.setSelectionRange(pos,pos)}return}if(t.id==='modq'){ed.modQ=t.value;const pos=t.selectionStart;renderPanel(true);const n=$('#modq');if(n){n.focus();n.setSelectionRange(pos,pos)}}});
+function commit(t,live,quiet){const path=t.dataset.path;if(path==='__feed')return;if(t.type==='radio'&&!t.checked)return;const kind=t.dataset.kind||(t.type==='checkbox'?'bool':t.type==='range'||t.type==='number'?'num':'str');let v=kind==='bool'?t.checked:kind==='num'?Number(t.value):t.value;
  if(/^audience\.fields\.\w+\.label$/.test(path)){v=String(v).trim()||DEFLABEL[path.split('.')[2]];t.value=v}
  mutate(w=>{setPath(w.config,path,v);
   if(/^audience\.fields\.\w+\.on$/.test(path)&&!v)setPath(w.config,path.replace(/\.on$/,'.required'),false);
   if(/^announcements\.\d+\.schedule\.on$/.test(path)&&v){const a=getPath(w.config,path.replace(/\.schedule\.on$/,''));if(!a.schedule.start){a.schedule.start=localDT(Date.now());a.schedule.end=localDT(Date.now()+30*60000)}}
-  if(path==='moderation.mode'){}},path,{noPanel:live});
+  if(path==='moderation.mode'){}},path,{noPanel:live||quiet});
  if(live&&t.type==='range'){const l=t.closest('.field')?.querySelector('label');if(l)l.textContent=l.textContent.replace(/:\s*\d+(\s*s)?/,': '+t.value+(path==='layout.interval'?' s':''))}}
-function fileIn(t){const f=t.files&&t.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Choose an image file.');return}if(f.size>3e6){toast('That image is over 3 MB. Choose a smaller one.');return}
- shrink(f,1400).then(url=>mutate(w=>setPath(w.config,t.dataset.file,url),t.dataset.file)).catch(()=>toast('That image couldn’t be read.'))}
+function fileIn(t){const f=t.files&&t.files[0];if(!f)return;const path=t.dataset.file,feat=/^featured\.\d+\.image$/.test(path);
+ if(feat&&/^video\//.test(f.type)){uploadVideo(f,path);return}
+ if(!/^image\//.test(f.type)){toast(feat?'Choose an image or a video.':'Choose an image file.');return}if(f.size>3e6){toast('That image is over 3 MB. Choose a smaller one.');return}
+ shrink(f,1400).then(url=>mutate(w=>{setPath(w.config,path,url);if(feat)setPath(w.config,path.replace(/\.image$/,'.mediaType'),'image');if(path==='bgimg')w.config.bgpattern='none'},path)).catch(()=>toast('That image couldn’t be read.'))}
+async function uploadVideo(f,path){if(f.size>20*1024*1024){toast('That video is over 20 MB. Choose a smaller one.');return}
+ let assets=null;try{if(window.claude&&claude.use)assets=await claude.use('assets')}catch(e){}
+ if(!assets){toast('Video upload works in the published page for people who can edit it. Use an image here.');return}
+ toast('Uploading video…');
+ try{const r=await assets.upload(f);const url='/_blob/'+r.id;mutate(w=>{setPath(w.config,path,url);setPath(w.config,path.replace(/\.image$/,'.mediaType'),'video')},path);toast('Video added')}
+ catch(e){toast(e&&e.code==='unsupported_type'?'That video format isn’t supported. Try MP4 or WebM.':'The video couldn’t be uploaded.')}}
 function shrink(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{try{const s=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',q||.84))}catch(e){rej(e)}};im.src=r.result};r.readAsDataURL(file)})}
 function clearSearch(){ed.q='';const i=$('#psearch');if(i)i.value='';const b=$('#psclear');if(b)b.hidden=true}
-function setPage(area,page){clearSearch();if(area==='reports'&&ed.area!=='reports')ed.repView='overview';if(ed.formPrev&&page!=='audience'){ed.formPrev=false;renderFormPrev()}if(area)ed.area=area;ed.page=page;ed.editId=null;ed.tab='panel';$('#editor').dataset.tab='panel';if((ed.annPrev&&page!=='announcement')||(ed.featPrev&&page!=='featured')){if(page!=='announcement')ed.annPrev=null;if(page!=='featured')ed.featPrev=null;stage&&stage.refresh()}renderRail();renderPtool();renderPanel(true)}
-function leaveEdit(){const w=W();if(ed.page==='featured'){const f=w.config.featured.find(x=>x.id===ed.editId);if(f&&!f.name.trim()&&!f.description.trim()&&!f.image){w.config.featured=w.config.featured.filter(x=>x!==f);save();stage&&stage.refresh()}}ed.editId=null;renderPanel(true)}
+function setPage(area,page){clearSearch();ed.featAdd=false;const wasLive=ed.area==='live';if(page==='featlive')ed.featSel=null;if(page!=='showann'&&page!=='featlive')ed.liveQ='';if(area==='reports'&&ed.area!=='reports')ed.repView='overview';if(ed.formPrev&&page!=='audience'){ed.formPrev=false;renderFormPrev()}if(area)ed.area=area;ed.page=page;ed.editId=null;ed.tab='panel';$('#editor').dataset.tab='panel';if((ed.annPrev&&page!=='announcement')||(ed.featPrev&&page!=='featured')){if(page!=='announcement')ed.annPrev=null;if(page!=='featured')ed.featPrev=null;stage&&stage.refresh()}renderRail();renderPtool();renderPanel(true);if((ed.area==='live')!==wasLive&&stage)stage.refresh()}
+function leaveEdit(){const w=W();if(ed.featAdd){ed.featAdd=false;renderPanel(true);return}if(ed.page==='featured'){const f=w.config.featured.find(x=>x.id===ed.editId);if(f&&!f.name.trim()&&!f.description.trim()&&!f.image){w.config.featured=w.config.featured.filter(x=>x!==f);save();stage&&stage.refresh()}}ed.editId=null;renderPanel(true)}
 const actions={
  nav:el=>{if(el.dataset.val==='walls'&&W())dash.cat=W().status||'draft';go(el.dataset.val)},
  settheme:el=>{setTheme(el.dataset.val);$$('.pop [data-act=settheme]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.val===curTheme()))},
@@ -1866,17 +2262,18 @@ const actions={
  newwall:()=>{const w=freshWall('Untitled wall','event');w.config.logo='';w.history[0].config.logo='';S.walls.unshift(w);S.cur=w.id;dash.cat='draft';dash.view='walls';save();ed.area='content';ed.page='';ed.editId=null;ed.tab='panel';ed.focusName=true;go('editor')},
  closedlg:()=>closeDialog(),
  createwall:()=>{const name=($('#nw-name').value||'').trim()||'Untitled wall';const tpl=($('input[name=tpl]:checked')||{}).value||'event';const w=freshWall(name,tpl);S.walls.unshift(w);S.cur=w.id;dash.cat='draft';dash.view='walls';save();closeDialog(true);ed.area='content';ed.page='';ed.editId=null;go('editor')},
- edit:el=>{S.cur=el.dataset.val;save();ed.area='content';ed.page='';ed.editId=null;ed.tab='panel';go('editor')},
+ edit:el=>{S.cur=el.dataset.val;save();ed.area=(S.walls.find(x=>x.id===el.dataset.val)||{}).status==='live'?'live':'content';ed.page='';ed.editId=null;ed.tab='panel';go('editor')},
  show:el=>{S.cur=el.dataset.val;save();go('display')},
  dup:el=>{const w=S.walls.find(x=>x.id===el.dataset.val);const n=clone(w);n.id=uid();n.name=w.name+' copy';n.status='draft';n.published=null;n.updated=Date.now();n.feed=false;S.walls.unshift(n);dash.cat='draft';dash.view='walls';save();renderDash();toast('Wall duplicated')},
- del:el=>{const w=S.walls.find(x=>x.id===el.dataset.val);openDialog(`<h2 id="dlgtitle">Delete “${esc(w.name)}”?</h2><p>This removes the wall and its ${w.posts.length} collected posts from this browser. It can’t be undone.</p><div class="dact"><button class="btn" data-act="closedlg">Keep wall</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="delok" data-val="${w.id}">Delete wall</button></div>`)},
- delok:el=>{S.walls=S.walls.filter(w=>w.id!==el.dataset.val);if(S.cur===el.dataset.val)S.cur=null;save();closeDialog(true);renderDash();toast('Wall deleted')},
+ del:el=>{const w=S.walls.find(x=>x.id===el.dataset.val);openDialog(`<div class="del-head"><span class="del-ico">${ico('alert')}</span><h2 id="dlgtitle">Delete this wall?</h2></div><p class="del-sub">You’re about to permanently delete <strong>${esc(w.name)}</strong>.</p><ul class="del-list"><li>${ico('alert','sm')}<span>All collected content, configurations and associated reports will be deleted.</span></li><li>${ico('qr','sm')}<span>Previously shared QR codes will no longer accept submissions.</span></li></ul><label class="del-ack"><input type="checkbox" class="upd-cb" id="del-ack"><span class="upd-ring" aria-hidden="true"></span><span>I understand this wall cannot be recovered.</span></label><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="del-go" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="delok" data-val="${w.id}" disabled>Delete wall</button></div>`)},
+  delok:el=>{const ck=$('#del-ack');if(ck&&!ck.checked)return;S.walls=S.walls.filter(w=>w.id!==el.dataset.val);if(S.cur===el.dataset.val)S.cur=null;save();closeDialog(true);renderDash();toast('Wall deleted')},
  reset:()=>openDialog(`<h2 id="dlgtitle">Reset the prototype?</h2><p>This removes every wall and post in this browser and returns to the first screen.</p><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="resetok">Reset</button></div>`),
  resetok:()=>{S.walls=[];S.cur=null;dash.view='walls';dash.cat=null;dash.mw='all';save();closeDialog(true);renderDash();toast('Prototype reset')},
  samples:()=>{S.walls=sampleWalls();S.cur=null;dash.cat=null;dash.view='walls';dash.mw='all';save();renderDash();toast('Sample walls loaded')},
  dnav:el=>{dash.view=el.dataset.val;renderDash()},
  dcat:el=>{dash.cat=el.dataset.val;renderDash()},
  dmtab:el=>{dash.mtab=el.dataset.val;dash.msel=new Set();renderDash()},
+ dmsub:el=>{dash.onSub=el.dataset.val;dash.msel=new Set();renderDash()},
  dmselone:el=>{const id=el.dataset.val;el.checked?dash.msel.add(id):dash.msel.delete(id);renderDash()},
  dmselall:el=>{const l=dmList();dash.msel=el.checked?new Set(l.map(x=>x.p.id)):new Set();renderDash()},
  dmmod:el=>{const h=dmFind(el.dataset.val);if(!h)return;dmSet(h.p,h.w,el.dataset.st);save();renderDash()},
@@ -1889,7 +2286,7 @@ const actions={
  tab:el=>{ed.tab=el.dataset.val;$('#editor').dataset.tab=ed.tab;renderRail()},
  toggle:el=>{const p=el.dataset.path;  if(p==='moderation.profanity'){let r;mutate(w=>{w.config.moderation.profanity=!w.config.moderation.profanity;r=rescan(w)});if(r.hid)toast(`${r.hid} ${r.hid===1?'post':'posts'} moved to Hidden`);else if(r.back)toast(`${r.back} ${r.back===1?'post':'posts'} moved back to review`);return}
   mutate(w=>setPath(w.config,p,!getPath(w.config,p)),p)},
- set:el=>mutate(w=>{const v=el.dataset.val;setPath(w.config,el.dataset.path,v);if(el.dataset.path==='layout.type'&&v==='slideshow'&&w.config.layout.movement==='scroll')w.config.layout.movement='rotate'},el.dataset.path),
+ set:el=>mutate(w=>{const v=el.dataset.val;setPath(w.config,el.dataset.path,v);if(el.dataset.path==='layout.type'&&v==='slideshow'&&w.config.layout.movement==='scroll')w.config.layout.movement='static'},el.dataset.path),
  arr:el=>{if(el.dataset.path==='types'){const t=W().config.types;if(t.length===1&&t.includes(el.dataset.val)){toast('Keep at least one post type selected.');return}}mutate(w=>{const a=getPath(w.config,el.dataset.path),v=el.dataset.val;setPath(w.config,el.dataset.path,a.includes(v)?a.filter(x=>x!==v):[...a,v])})},
  connect:el=>{authCtx={net:el.dataset.val,user:''};openDialog(authHTML(authCtx.net,'login'),'oauth')},
  authallow:()=>{openDialog(authHTML(authCtx.net,'busy'),'oauth');const n=authCtx.net,u=authCtx.user,back=manageCtx;setTimeout(()=>{if(!$('#dialog.oauth'))return;closeDialog(true);S.channels[n]={connected:true,account:u};if(view==='editor'&&W()){const k=W().config.connections;k[n]=k[n]||{on:false};k[n].on=true}save();toast(n+' connected');if(view==='settings')renderSettingsTab();else if(view==='editor'){renderPanel();stage&&stage.refresh()}if(back)openManage()},900)},
@@ -1912,10 +2309,11 @@ const actions={
  rmgword:el=>{let r;mutate(w=>{w.config.audience.moderation.words.splice(Number(el.dataset.val),1);r=rescan(w)});if(r.back)toast(`${r.back} ${r.back===1?'post':'posts'} moved back to review`)},
  rmword:el=>{let r;mutate(w=>{w.config.moderation.words.splice(Number(el.dataset.val),1);r=rescan(w)});if(r.back)toast(`${r.back} ${r.back===1?'post':'posts'} moved back to review`)},
  cols:el=>mutate(w=>w.config.layout.columns=Math.max(2,Math.min(4,w.config.layout.columns+Number(el.dataset.val)))),
- clearimg:el=>mutate(w=>setPath(w.config,el.dataset.path,'')),
- addfeat:()=>{const f=mkFeat('','','cycle');mutate(w=>w.config.featured.push(f));ed.editId=f.id;renderPanel(true);const n=$('[id="f-featured.'+(W().config.featured.length-1)+'.name"]');n&&n.focus()},
+ clearimg:el=>mutate(w=>{const p=el.dataset.path;setPath(w.config,p,'');if(/^featured\.\d+\.image$/.test(p))setPath(w.config,p.replace(/\.image$/,'.mediaType'),'')}),
+ addfeat:()=>{ed.featAdd=true;ed.editId=null;renderPanel(true)},
+ addfeatkind:el=>{const f=mkFeat('','','cycle',el.dataset.val);ed.featAdd=false;mutate(w=>w.config.featured.push(f));ed.editId=f.id;renderPanel(true);const n=$('[id="f-featured.'+(W().config.featured.length-1)+'.name"]');n&&n.focus()},
  editfeat:el=>{ed.editId=el.dataset.val;renderPanel(true)},
- delfeat:el=>{mutate(w=>w.config.featured=w.config.featured.filter(f=>f.id!==el.dataset.val));ed.editId=null;renderPanel(true);toast('Featured post deleted')},
+ delfeat:el=>{mutate(w=>w.config.featured=w.config.featured.filter(f=>f.id!==el.dataset.val));ed.editId=null;renderPanel(true);toast('Featured content deleted')},
  addann:()=>{const a=mkAnn('banner','New announcement','','');mutate(w=>w.config.announcements.push(a));ed.editId=a.id;renderPanel(true)},
  editann:el=>{ed.editId=el.dataset.val;renderPanel(true)},
  setmode:el=>mutate(w=>{w.config.moderation.mode=el.dataset.val},'mod-mode'),
@@ -1934,14 +2332,29 @@ const actions={
  savever:()=>{const w=W();checkpoint(w,'Saved checkpoint');save();renderPanel();toast('Checkpoint saved')},
  restore:el=>{const w=W();const h=w.history[Number(el.dataset.val)];U.undo.push(snap(w));U.redo=[];applySnap(w,h);U.key=null;changed();toast('Version restored')},
  modtab:el=>{ed.modTab=el.dataset.val;ed.sel=new Set();renderPanel(true)},
+ onsub:el=>{ed.onSub=el.dataset.val;ed.sel=new Set();renderPanel(true)},
+ smartapprove:()=>{sa.words=[];openDialog(smartHTML(),'smartdlg');syncSa();setTimeout(()=>{const i=$('#sa-in');i&&i.focus()},60)},
+ sarm:el=>{sa.words.splice(Number(el.dataset.val),1);saBox()},
+ sago:()=>{const st=saStats();if(!st.ok)return;const words=sa.words.slice();let added=0,hid=0;mutate(w=>{words.forEach(x=>{if(!w.config.moderation.words.some(y=>y.toLowerCase()===x.toLowerCase())){w.config.moderation.words.push(x);added++}});w.posts.forEach(p=>{if(st.ids.includes(p.id)){p.status='approved';p.approvedAt=Date.now();p.reason=''}});hid=rescan(w).hid});ed.sel=new Set();closeDialog(true);renderPanel(true);toast(`Approved ${st.ok} ${st.ok===1?'post':'posts'}`+(added?` · ${added} ${added===1?'word':'words'} added to the hide list`:'')+(hid?` · ${hid} hidden`:''))},
  selone:el=>{const id=el.dataset.val;el.checked?ed.sel.add(id):ed.sel.delete(id);renderPanel()},
  selall:el=>{const l=modList(W());ed.sel=el.checked?new Set(l.map(p=>p.id)):new Set();renderPanel()},
  mod:el=>{const st=el.dataset.st;mutate(w=>{const p=w.posts.find(x=>x.id===el.dataset.val);if(st==='approved'){if(p.status==='blocked')p.override=true;p.approvedAt=Date.now();p.reason=''}p.status=st})},
  bulk:el=>{const st=el.dataset.val;const ids=el.dataset.all?modList(W()).map(p=>p.id):[...ed.sel];if(!ids.length)return;mutate(w=>{w.posts.forEach(p=>{if(ids.includes(p.id)){if(st==='approved'){if(p.status==='blocked')p.override=true;p.approvedAt=Date.now();p.reason=''}p.status=st}})});ed.sel=new Set();renderPanel(true);toast(`${ids.length} ${ids.length===1?'post':'posts'} ${st==='approved'?'approved':'hidden'}`)},
  golive:()=>{if(W().status==='past'){mutate(w=>{w.status='draft';w.liveAt=0;w.endedAt=0;checkpoint(w,'Reopened')});toast('Wall reopened as a draft');return}openGoLive()},
- livectl:()=>openLiveDone(false),
- updatewall:()=>{const w=W();if(!pendingUpdate(w))return;w.published=clone(w.config);w.updated=Date.now();checkpoint(w,'Updated live wall');save();pushPublic(w);renderChrome();toast('Wall updated')},
- gostart:()=>{mutate(w=>{w.status='live';w.published=clone(w.config);w.liveAt=Date.now();w.endedAt=0;checkpoint(w,'Went live')});closeDialog(true);openLiveDone(true)},
+ updatewall:()=>openUpdateDialog(),
+ annshow:el=>{const id=el.dataset.val;let turnedOn=false;mutate(w=>{const act=activeAnn(w);const was=!!act&&act.id===id;turnedOn=!was;w.config.announcements.forEach(a=>{if(a.id===id){if(was){delete a.force;if(annActive(a)&&hasText(a))a.force='off'}else a.force='on'}else if(a.force==='on')delete a.force})});toast(turnedOn?'Announcement will show after you update the wall':'Announcement will be hidden after you update the wall')},
+ patmenu:el=>togglePop('pat',el),
+ patpick:el=>{const v=el.dataset.val;closePop(true);mutate(w=>{if(v.indexOf('lib:')===0){const it=(S.patterns||[]).find(x=>x.id===v.slice(4));if(it){w.config.bgpattern='custom';w.config.bgcustom={id:it.id,name:it.name,svg:it.svg}}}else w.config.bgpattern=v})},
+ pataimake:()=>{closePop();pa.prompt='';pa.tile=null;pa.by='';pa.attempt=0;pa.busy=false;openDialog(patDlgHTML(),'patdlg');setTimeout(()=>{const i=$('#pa-prompt');i&&i.focus()},60)},
+ patprompt:el=>{const t=PATTPL[Number(el.dataset.val)];if(!t)return;pa.prompt=t[1];const i=$('#pa-prompt');if(i){i.value=t[1];i.focus()}const e=$('#pa-err');if(e)e.textContent=''},
+ pagen:async()=>{const i=$('#pa-prompt');const v=(i?i.value:pa.prompt).trim();pa.prompt=v;const e=$('#pa-err');if(v.length<3){if(e)e.textContent='Describe the pattern first, or pick a template.';i&&i.focus();return}if(e)e.textContent='';if(pa.busy)return;pa.busy=true;pa.attempt++;paRender();const r=await aiTile(v,pa.attempt);pa.busy=false;pa.tile=r.inner;pa.by=r.by;pa.noAI=!!r.noAI;paRender()},
+ patuse:()=>{if(!pa.tile)return;const id=uid();const name=(pa.prompt.split(/[\s,.:;]+/).filter(Boolean).slice(0,3).join(' ')||'AI pattern').replace(/^./,x=>x.toUpperCase());S.patterns=[{id,name,prompt:pa.prompt,svg:pa.tile},...(S.patterns||[])].slice(0,12);const svg=pa.tile;closeDialog(true);mutate(w=>{w.config.bgpattern='custom';w.config.bgcustom={id,name,svg}});toast('Pattern added to your wall')},
+ featshow:el=>{let on=false;mutate(w=>{const f=w.config.featured.find(x=>x.id===el.dataset.val);if(f){f.on=!f.on;on=f.on}});toast(on?'Featured content will show after you update the wall':'Featured content will be hidden after you update the wall')},
+ liveqr:()=>{let v=false;mutate(w=>{w.config.audience.enabled=!w.config.audience.enabled;v=w.config.audience.enabled});toast(v?'Guest QR will show after you update the wall':'Guest QR will be hidden after you update the wall')},
+ upddetail:()=>{ud.detail=!ud.detail;const d=$('#dialog');if(d){d.innerHTML=updateHTML();syncUpd()}},
+ updgo:()=>{const w=W();const ids=[...ud.sel];if(!ids.length)return;closeDialog(true);publishGroups(w,ids)},
+ endwallask:()=>openDialog(`<h2 id="dlgtitle">End this wall?</h2><p>The live display stops and the wall moves to Past. You can reopen it later as a draft.</p><div class="dact"><button class="btn" data-act="closedlg">Keep it live</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="endwall">End wall</button></div>`),
+ gostart:()=>{mutate(w=>{w.status='live';w.published=clone(w.config);w.liveAt=Date.now();w.endedAt=0;checkpoint(w,'Went live')});setPage('live','');closeDialog(true);openLiveDone(true)},
  gostop:()=>{mutate(w=>{w.status='draft';w.published=null});closeDialog(true);toast('Wall returned to draft')},
  copydisp:()=>copy(displayURL(),'Display link copied'),
  livefull:()=>{const w=W();S.cur=w.id;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>toast('Full screen isn’t available here. Open the page in its own tab.'))}catch(e){toast('Full screen isn’t available here.')}closeDialog(true);go('display')},
@@ -1953,6 +2366,9 @@ const actions={
  dfull:()=>{const e=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else e.requestFullscreen().catch(()=>toast('Full screen isn’t available in this view. Open the page in its own tab.'))}catch(x){toast('Full screen isn’t available here.')}},
  again:()=>renderSubmit(),
  reprefresh:()=>{renderPanel(true);toast('Report refreshed')},
+ repexport:el=>openExport(el.dataset.val),
+ expgo:()=>{if(Object.values(expState).some(Boolean))runExport()},
+ repposts:()=>{ed.modSrc='social';ed.modTab='approved';ed.onSub='now';ed.sel=new Set();setPage('content','moderation')},
  repguests:()=>{ed.repView='guests';renderPanel(true);const m=$('#reportview');m&&(m.scrollTop=0)},
  repview:el=>{ed.repView=el.dataset.val;renderPanel(true);const m=$('#reportview');m&&(m.scrollTop=0)},
  repcsv:()=>{const w=W();saveFile(`${slug(w.name)}-guest-submissions-${ed.repPeriod}.csv`,new Blob([guestCSV(w,ed.repPeriod)],{type:'text/csv'}),'Guest submissions exported')},
@@ -1980,6 +2396,7 @@ document.addEventListener('keydown',e=>{
  if(view==='display'){if(e.key===' '&&!typing){e.preventDefault();const b=$('[data-act=dplay]');if(b)b.click();else if(stage)stage.setPlaying(!stage.playing)}if((e.key==='f'||e.key==='F')&&!typing)actions.dfull();if(e.key==='Escape'&&!document.fullscreenElement)actions.exitdisp()}
  if(view==='editor'&&e.key==='/'&&!typing){e.preventDefault();const i=$('#psearch');i&&i.focus()}
  if(e.key==='Escape'&&e.target.id==='psearch'){actions.sclear()}
+ if(e.target.id==='sa-in'){if(e.key==='Enter'||e.key===','){e.preventDefault();saAdd();return}if(e.key==='Backspace'&&!e.target.value&&sa.words.length){sa.words.pop();saBox();return}}
  if(e.key==='Enter'){if(e.target.id==='newword'){e.preventDefault();actions.addword()}else if(e.target.id==='newword2'){e.preventDefault();actions.addword({dataset:{in:'newword2'}})}else if(e.target.id==='newgword'){e.preventDefault();actions.addgword()}else if(e.target.id==='newterm'){e.preventDefault();actions.addterm()}else if(e.target.id==='nw-name'){e.preventDefault();actions.createwall()}}});
 document.addEventListener('change',e=>{if(e.target.id==='wname'){const v=e.target.value.trim();const w=W();if(!v){e.target.value=w.name;return}const old=w.name;if(v===old)return;if(w.config.title===old){mutate(x=>{x.name=v;x.config.title=v})}else{w.name=v;w.updated=Date.now();save()}}});
 
@@ -1994,7 +2411,7 @@ function goRows(w){const c=w.config,n=counts(w),v=visible(w).length;
   ['antenna','Social sources',bad.length?`Reconnect ${bad.join(', ')}`:sel?`${sel} selected · Connections healthy`:'No channels selected',bad.length||(!sel&&!c.audience.enabled)?'warn':sel?'ok':'none'],
   ['qr','Guest submissions',c.audience.enabled?'Enabled · QR visible on wall':'Off · No QR on the wall',c.audience.enabled?'ok':'none'],
   ['shield','Approval mode',`Social: ${sm(c.moderation.mode)} · Guests: ${sm(c.audience.moderation.mode)}`,'ok'],
-  ['star','Featured posts',nf?`${nf} enabled`:'None enabled','none'],
+  ['star','Featured content',nf?`${nf} enabled`:'None enabled','none'],
   ['megaphone','Announcements',onA.length?(sch?`${sch} scheduled`:`${onA.length} on the wall`):'None on','none']]}
 function openGoLive(){const w=W();if(w.status==='live'){openLiveDone(false);return}
  const st={ok:ico('checkc'),warn:ico('alert'),none:ico('minus')};
@@ -2016,7 +2433,7 @@ function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.s
 const firstName=()=>String(S.profile.name||'').trim().split(/\s+/)[0]||'You';
 const dockHTML=()=>`<div class="dock"><button class="dockbtn profilebtn" data-act="profile" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" title="${esc(S.profile.name)}">${uav(S.profile.name,'sm')}<span>${esc(firstName())}</span></button></div>`;
 const helpFab=()=>`<button class="helpfab" data-act="help" aria-haspopup="dialog" aria-expanded="false" aria-label="Help">${ico('help')}<span>Help</span></button>`;
-const railFootHTML=()=>`<div class="railfoot"><button class="ri profilebtn" data-act="profile" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" title="${esc(S.profile.name)}">${uav(S.profile.name,'sm')}<span class="pname">${esc(firstName())}</span></button></div>`;
+const railFootHTML=()=>`<div class="railfoot"><button class="ri" data-act="page" data-area="customize" data-val="history" aria-label="Version history" title="Version history">${ico('history')}<span>History</span></button><button class="ri profilebtn" data-act="profile" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu" title="${esc(S.profile.name)}">${uav(S.profile.name,'sm')}<span class="pname">${esc(firstName())}</span></button></div>`;
 /* popovers */
 let popEl=null,popAnchor=null,popKind='',popPos='below';
 function placePop(){if(!popEl||!popAnchor||!popAnchor.isConnected)return;const r=popAnchor.getBoundingClientRect(),pw=popEl.offsetWidth,ph=popEl.offsetHeight;let left,top;
@@ -2027,7 +2444,8 @@ function closePop(back){if(!popEl)return;const a=popAnchor;popEl.remove();popEl=
 function openPop(kind,anchor,html,o){closePop();const el=document.createElement('div');el.className='pop '+(o.cls||'');el.setAttribute('role','dialog');el.setAttribute('aria-label',o.label||'');el.innerHTML=html;document.body.appendChild(el);popEl=el;popKind=kind;popAnchor=anchor;popPos=o.pos||'below';anchor.setAttribute('aria-expanded','true');placePop();const f=el.querySelector('input:not([type=hidden]),select,button.pmitem,summary,button');f&&f.focus({preventScroll:true})}
 function togglePop(kind,el){if(popKind===kind){closePop();return}
  if(kind==='share')openPop('share',el,shareHTML(),{pos:'below',label:'Invite people'});
- else if(kind==='profile')openPop('profile',el,profileHTML(),{pos:'above',label:'Account menu',cls:'menu'})}
+ else if(kind==='profile')openPop('profile',el,profileHTML(),{pos:'above',label:'Account menu',cls:'menu'});
+ else if(kind==='pat'){openPop('pat',el,patMenuHTML(),{pos:'below',label:'Pattern',cls:'patmenu'});if(popEl){popEl.style.width=Math.max(220,el.offsetWidth)+'px';placePop()}}}
 /* profile menu */
 function profileHTML(){const p=S.profile,t=curTheme();
  return `<div class="pmhead">${uav(p.name,'lg')}<div><strong>${esc(p.name)}</strong><small>${esc(p.email)}</small></div></div>
@@ -2035,7 +2453,8 @@ function profileHTML(){const p=S.profile,t=curTheme();
  <button class="pmitem" data-act="settings" data-val="channels">${ico('rss')}<span>Channels</span></button>
  <button class="pmitem" data-act="settings" data-val="subscription">${ico('card')}<span>Subscription</span></button>
  <button class="pmitem" data-act="settings" data-val="users">${ico('users')}<span>Manage users</span></button>
- <div class="pmrow"><span>${ico('sun')} Theme</span><div class="seg" role="group" aria-label="Theme"><button data-act="settheme" data-val="light" aria-pressed="${t==='light'}">Light</button><button data-act="settheme" data-val="dark" aria-pressed="${t==='dark'}">Dark</button></div></div>`}
+ <div class="pmrow"><span>${ico('sun')} Theme</span><div class="seg" role="group" aria-label="Theme"><button data-act="settheme" data-val="light" aria-pressed="${t==='light'}">Light</button><button data-act="settheme" data-val="dark" aria-pressed="${t==='dark'}">Dark</button></div></div>
+ <div class="pmrow"><span>${ico('user')} Edit as</span><select id="actorsel" aria-label="Edit as (demo)">${S.users.map(u=>`<option value="${u.id}" ${u.id===actorId()?'selected':''}>${esc(firstOf(u.name))}${u.owner?' (you)':''}</option>`).join('')}</select></div><p class="hint" style="margin:0 6px 4px;font-size:12px">Prototype only: switch to simulate a teammate’s edits.</p>`}
 /* share */
 const roleDesc=r=>(ROLES.find(x=>x[0]===r)||[0,''])[1];
 function peopleHTML(){return S.users.map(u=>`<li class="person">${uav(u.name,'sm')}<div class="pi"><strong>${esc(u.name)}${u.owner?' <span class="tag">You</span>':''}${u.status==='Invited'?' <span class="tag warn">Invited</span>':''}</strong><small>${esc(u.email)}</small></div>${u.owner?'<span class="rolefix">Owner</span>':`<select data-roleuid="${u.id}" aria-label="Role for ${esc(u.name)}">${ROLES.map(([r])=>`<option ${u.role===r?'selected':''}>${r}</option>`).join('')}</select>`}</li>`).join('')}
@@ -2076,8 +2495,8 @@ function deskOpen(){if(window.ZohoDeskAsapReady)window.ZohoDeskAsapReady(()=>win
 function syncDeskTheme(){if(deskState==='ready'&&window.ZohoDeskAsapReady)window.ZohoDeskAsapReady(()=>window.ZohoDeskAsap.set('app.colorMode',curTheme()))}
 const HELP=[
  ['How do I connect Instagram, X or LinkedIn?','Open Content, then Social sources, and press Connect next to a network. Sign in and approve access, then add the hashtags and @mentions to collect.'],
- ['How do I approve or hide posts?','Open Moderation from Content. Approve posts to put them on the wall, or hide them. Turn on Manual only to review everything first.'],
- ['How do guests send photos and messages?','Turn on Display QR in wall under Guest submissions. Guests scan the code, fill in the form and their post goes to Moderation.'],
+ ['How do I approve or hide posts?','Open Posts from Content. Approve posts to put them on the wall, or hide them. Turn on Manual only to review everything first.'],
+ ['How do guests send photos and messages?','Turn on Display QR in wall under Guest submissions. Guests scan the code, fill in the form and their post goes to Posts.'],
  ['What is the difference between Admin and Moderator?','Admins can edit everything. Moderators can only moderate posts. Invite people from the Share button.'],
  ['How do I put a wall on a venue screen?','Press Go live, then Open display on the screen you want to use. Press F for full screen and Esc to leave.'],
  ['Can I download a report?','Open Reports, pick a time period, then choose Download PDF or Email report. Guest submissions can be exported as a CSV.']];
@@ -2187,7 +2606,7 @@ function showDone(h,p){const f=$('.phone .gform');if(!f)return;f.outerHTML=`<div
 document.addEventListener('keydown',e=>{const id=e.target.id;const map={newterm:['addterm','rmterm',()=>W().config.collect.terms.length],newword:['addword','rmword',()=>W().config.moderation.words.length],newgword:['addgword','rmgword',()=>W().config.audience.moderation.words.length]};const m=map[id];if(!m||view!=='editor')return;
  if(e.key===','){e.preventDefault();actions[m[0]]()}
  else if(e.key==='Backspace'&&!e.target.value){const n=m[2]();if(n){e.preventDefault();actions[m[1]]({dataset:{val:String(n-1)}});const f=$('#'+id);f&&f.focus()}}});
-setInterval(()=>{if(view==='editor')renderHealth()},10000);
+setInterval(()=>{let ch=false;S.walls.forEach(w=>{if(w.status==='live'&&syncShown(w))ch=true});if(ch)save();if(view==='editor'&&ed.area==='live'&&(!ed.page||ed.page==='display')&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))renderPanel()},10000);
 document.addEventListener('mousedown',e=>{if(popEl&&!popEl.contains(e.target)&&!(popAnchor&&popAnchor.contains(e.target)))closePop()});
 addEventListener('resize',()=>{if(popEl)placePop()});
 loadQR();
