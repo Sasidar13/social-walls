@@ -1151,6 +1151,125 @@ video.preimg{display:block;width:100%;max-height:170px;border-radius:10px;margin
 
 /* the guest QR only shows with the feed, never over featured content */
 .wall.onspot .wfoot,.wall.onspot .wfloat{display:none}
+
+/* Posts: filters and AI moderation */
+.mfilters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 12px}
+.mflt select{width:auto;min-height:36px;padding:5px 30px 5px 12px;font-size:14px;border-radius:99px;background-color:var(--s1)}
+.mflt select.on{border-color:var(--acc);background-color:var(--acc-wash);color:var(--acc);font-weight:600}
+.aifocus{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--ink);font-size:14px}
+.aifocus .ico{color:var(--warn)}
+.pop.aipop{width:min(440px,calc(100vw - 24px))}
+.aires{display:grid;gap:12px;margin:4px 0 8px}
+.aigrp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--s1)}
+.aigh{display:flex;align-items:center;gap:10px}
+.aigh .cnt{margin-left:auto;font-weight:700}
+.aidot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+.aigrp.review .aidot{background:var(--warn)}.aigrp.hide .aidot{background:var(--danger)}
+.aiitems{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.aiitems small{display:block;color:var(--mut)}
+.aimore{color:var(--mut)}
+.aigrp .btn{justify-self:start}
+.aifoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.aifoot small{color:var(--mut)}
+.aitag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font-size:12.5px;font-weight:600}
+.aitag i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.aitag.review i{background:var(--warn)}.aitag.hide i{background:var(--danger)}
+.aitag small{flex-basis:100%;font-weight:400;color:var(--mut)}
+
+/* pause / stop wall, report-ready pulse */
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-left:8px;position:relative;vertical-align:middle;flex:none}
+.pulse::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--acc);animation:pingr 1.6s ease-out infinite}
+.pulse.big{width:18px;height:18px;margin:0 0 14px}
+@keyframes pingr{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+.rpulse{display:none;position:absolute;top:6px;right:16px;width:9px;height:9px;border-radius:50%;background:var(--live)}
+.rpulse::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--live);animation:pingr 1.6s ease-out infinite}
+.ri.pulsing .rpulse{display:block}
+@media(prefers-reduced-motion:reduce){.pulse::after,.rpulse::after{animation:none}}
+#dialog.stopdlg{width:min(100%,560px)}
+.stop-head{display:flex;align-items:center;justify-content:space-between}
+.stop-head h2{margin:0}
+.stop-sub{margin:6px 0 16px!important;color:var(--mut)}
+.stopopts{display:grid;gap:12px;margin-bottom:6px}
+.stopopt{display:flex;align-items:flex-start;gap:16px;text-align:left;border:2px solid var(--line);background:var(--s1);border-radius:16px;padding:16px 18px;position:relative;width:100%}
+.stopopt:hover{border-color:var(--mut)}
+.stopopt[aria-checked="true"]{border-color:var(--acc);background:var(--acc-wash)}
+.stopico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--acc);color:#fff;margin-top:2px}
+.stopico.end{background:var(--mut)}
+.stopico .ico{width:18px;height:18px}
+.stoptxt{flex:1;min-width:0;display:grid;gap:4px}
+.stoptxt strong{font-size:18px}
+.stoptxt small{color:var(--mut);font-size:15px}
+.stopchips{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:14px;color:var(--mut)}
+.stopchips span{display:inline-flex;align-items:center;gap:7px}
+.stopchips .on{color:var(--ok)}
+.stopmark{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:transparent;margin-top:2px}
+.stopmark .ico{width:26px;height:26px;stroke:none}
+.stopopt[aria-checked="true"] .stopmark{border:0;color:var(--acc)}
+.stopopt[aria-checked="true"] .stopmark .ico{stroke:currentColor}
+#stop-go.endmode{background:var(--danger);border-color:var(--danger);color:#fff}
+.display.paused{display:grid;place-items:center;text-align:center}
+.display.paused .pausedmsg h1{font-size:clamp(28px,6vw,64px);margin:0 0 12px}
+.display.paused .pausedmsg p{font-size:clamp(16px,2.4vw,28px);opacity:.85;margin:0}
+.display.paused .dctl{opacity:1!important;pointer-events:auto}
+
+/* events */
+.evhead{align-items:flex-end;justify-content:space-between}
+.evtitle{display:grid;gap:4px;min-width:0;flex:1}
+.evtitle h1{margin:0}
+.crumbs{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.crumbs .linkbtn{font-size:14px;padding:0}
+.evdate{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}
+.dright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+.evcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.evmain{display:grid;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:20px;color:inherit}
+.evmain:hover{background:var(--s3)}
+.evtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.evtop h3{margin:0;font-size:20px;line-height:1.2}
+.evmeta{display:grid;gap:2px;margin-top:4px}
+.evmeta span{color:var(--mut);font-size:14px}
+.evempty{display:grid;justify-items:center;text-align:center;gap:10px;padding:56px 20px;border:1px dashed var(--line);border-radius:18px;margin-top:22px}
+.evempty h2{margin:0}.evempty p{margin:0;color:var(--mut);max-width:48ch}
+.repwait{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;min-width:min(100%,360px)}
+.repwait li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+.dashrep{margin:14px 0 6px;justify-content:flex-start}
+.dashrep select{width:auto;min-width:180px}
+.ebar .evbk{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dialog.evdlg{width:min(100%,460px)}
+.optl{color:var(--mut);font-weight:400;margin-left:4px}
+.evnamerow{display:flex;align-items:center;gap:8px}
+.evnamerow h1{flex:0 1 auto}
+.evedit{opacity:0;transition:opacity .12s}
+.evnamerow:hover .evedit,.evedit:focus-visible{opacity:1}
+@media(hover:none){.evedit{opacity:1}}
+
+/* richer Events page */
+.evstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.evstat{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.evstat b{display:block;font:700 28px/1.1 var(--fd);letter-spacing:-.02em}
+.evstat small{color:var(--mut);font-size:13.5px}
+.evsico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--s3);color:var(--mut);flex:none}
+.evsico.live{background:color-mix(in srgb,var(--live) 14%,transparent);color:var(--live)}
+.evsico.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.evsico.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.evtools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:24px}
+.evchips{display:flex;gap:8px;flex-wrap:wrap}
+.evchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:99px;padding:7px 14px;font:500 14px var(--fb)}
+.evchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.evchip .cnt{font-size:12.5px;opacity:.7}
+.evsearch input{min-width:240px;border-radius:99px}
+.evgrid{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.evmain{padding:0}
+.evcover{display:flex;gap:8px;padding:14px 14px 0;min-height:108px}
+.evcover .wthumb.mini{flex:1;min-width:0;border-radius:8px;border:1px solid var(--line);overflow:hidden;pointer-events:none}
+.evcover.none{background:linear-gradient(135deg,var(--acc-wash),var(--s3));padding:0;align-items:center;justify-content:center;margin:14px 14px 0;border-radius:10px;min-height:96px}
+.evcnone{display:grid;justify-items:center;gap:6px;color:var(--mut)}
+.evbody{display:grid;gap:10px;padding:16px 20px 20px}
+.evpend{font-style:normal;font-weight:600;color:var(--live);font-size:13.5px}
+.evnew{border:2px dashed var(--line);background:transparent;border-radius:16px;min-height:230px;display:grid;place-items:center;font-weight:600;color:var(--mut)}
+.evnew:hover{border-color:var(--acc);color:var(--acc)}
+.evchip .cnt{background:var(--s3);color:var(--ink);border-radius:99px;padding:1px 8px;opacity:1}
+.evchip[aria-pressed="true"] .cnt{background:rgba(255,255,255,.22);color:inherit}
 </style>
 </head>
 <body>
@@ -1225,6 +1344,11 @@ power:'<path d="M12 3v8M6.4 6.4a8 8 0 1 0 11.2 0"/>',
 sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/>',
 facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
 posts:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12.5h5"/>',
+pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+play:'<path d="M7 5v14l12-7z"/>',
+sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+monitoroff:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M3 3l18 18"/>',
 lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 alignl:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',alignc:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',alignr:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>'};
 const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -1341,20 +1465,20 @@ const baseConfig=(title)=>({title,logo:'',bg:'#14213d',bgimg:'',bgpattern:'none'
  connections:{Instagram:{on:false},X:{on:false},Threads:{on:false},LinkedIn:{on:false},'Google Reviews':{on:false}},
  collect:{terms:[]},
  sentiments:['Positive','Neutral','Negative'],language:'All languages',types:['image','text','video'],
- moderation:{mode:'manual',words:['spam','scam'],profanity:true},
+ moderation:{mode:'manual',words:['spam','scam'],profanity:true,context:''},
  featured:[],announcements:[],
  audience:{enabled:true,moderation:{mode:'manual',words:['spam','scam']},placement:'banner',cta:'Scan to share your moments',cooldown:30,fields:{name:{on:true,required:false,label:'Name'},email:{on:false,required:false,label:'Email'},phone:{on:false,required:false,label:'Phone number'},photo:{on:true,required:false,label:'Media'},description:{on:true,required:false,label:'Message'},cta:{on:true,required:false,label:'Send to the wall'}},consent:'I agree to my submission being shown on the event wall.'},
  post:{style:'photo',avatar:true,name:true,username:true,source:true,likes:true,date:true,size:14,color:'#1a1f2b',bg:'#ffffff'}});
 function seedWall(kind){
  const id=uid(),now=Date.now();
  if(kind==='past'){const b=seedWall('reviews');b.name='Summer reviews 2025';b.config.title='Summer reviews 2025';b.config.bg='#f4efe9';b.status='past';b.updated=now-86400000*34;b.liveAt=now-86400000*38;b.endedAt=now-86400000*34;b.history=[{label:'Ended',date:'Last summer',config:clone(b.config),st:{}}];return b}
- if(kind==='event'){const c=baseConfig('Tech Summit 2026');c.connections={Instagram:{on:true},X:{on:true},Threads:{on:false},LinkedIn:{on:true},'Google Reviews':{on:false}};c.collect.terms=[T1,T2];
+ if(kind==='event'){const c=baseConfig('Tech Summit 2026');c.connections={Instagram:{on:true},X:{on:true},Threads:{on:false},LinkedIn:{on:true},'Google Reviews':{on:false}};c.moderation.context='Tech Summit 2026, a developer conference. Keep it friendly and professional. Avoid politics and competitor mentions.';c.collect.terms=[T1,T2];
   const ft=mkFeat('Northwind Labs','Official innovation partner of Tech Summit 2026','cycle');ft.image='@rocket';c.featured=[ft];c.logo=LOGO_TS;
   c.announcements=[mkAnn('banner','Lunch is served','Level 4, Dining Hall',''),mkAnn('half','Workshops start at 2 pm','Rooms 2.1 to 2.6','Pick up your badge sticker at the door to join a workshop.')];
   const ap=[0,1,2,3,4,5,7,8,9,10,11,13,17,18,19,20,21,22,23,24,25],pe=[6,12,14,26,27];ap.push(29,30,31);
   const posts=POOL.map((t,i)=>{const s=ap.includes(i)?'approved':pe.includes(i)?'pending':'blocked';const p=mkPost(t,i,s);{const yd=[3,5,15,16,18,19,20,21,22].includes(i);const t0=new Date();t0.setHours(0,0,0,0);p.time=yd?t0.getTime()-(90+((i*37)%600))*60000:now-OFFS[i%OFFS.length]*60000;p.approvedAt=s==='approved'?p.time+90000:0}if(!['Audience','Google Reviews'].includes(t.source))p.tags=i%3===0?[T1]:i%3===1?[T2]:[T1,T2];if(s==='blocked')p.reason=i===15?'Blocked word: spam':i===28?'Blocked word: scam':'Profanity';return p});
   return {id,name:'Tech Summit 2026',status:'draft',updated:now,visitLog:visitSeed(now),visitIds:{},config:c,posts,history:[],feed:false,feedIdx:0}}
- if(kind==='reviews'){const c=baseConfig('What visitors say');c.bg='#eef1f6';c.layout={type:'masonry',columns:3,movement:'scroll',interval:8};c.connections['Google Reviews']={on:true};c.logo=LOGO_CAFE;c.moderation.mode='auto';c.audience.enabled=false;c.post.style='photo';
+ if(kind==='reviews'){const c=baseConfig('What visitors say');c.bg='#eef1f6';c.layout={type:'masonry',columns:3,movement:'scroll',interval:8};c.connections['Google Reviews']={on:true};c.logo=LOGO_CAFE;c.moderation.mode='ai';c.moderation.context='A neighbourhood coffee shop. Keep it friendly and about the food, drinks and service.';c.audience.enabled=false;c.post.style='photo';
   return {id,name:'Lobby reviews',status:'live',liveAt:now-86400000*3-4*3600000,updated:now-86400000,config:c,posts:REVIEWS.map((t,i)=>mkPost(t,i,'approved')),history:[],feed:false,feedIdx:0}}
  const c=baseConfig('Community meetup');c.bg='#3b2a56';
  return {id,name:'Community meetup',status:'draft',updated:now-3600000*5,config:c,posts:[],history:[],feed:false,feedIdx:0};
@@ -1370,11 +1494,17 @@ let S=(()=>{try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if
 S.profile=S.profile||{name:'Alex Morgan',email:'alex.morgan@example.com',title:'Event producer',org:'',phone:'',tz:'Automatic (browser)'};
 S.users=S.users||[{id:uid(),name:S.profile.name,email:S.profile.email,role:'Admin',owner:true,status:'Active'},{id:uid(),name:'Priya Shah',email:'priya.shah@example.com',role:'Moderator',status:'Active',walls:[]},{id:uid(),name:'Marcus Webb',email:'marcus.webb@example.com',role:'Admin',status:'Active',walls:[]},{id:uid(),name:'Elena Rossi',email:'elena.rossi@example.com',role:'Moderator',status:'Invited',walls:[]}];
 S.tickets=S.tickets||[];
+S.events=Array.isArray(S.events)?S.events:[];
+if(S.walls.length&&!S.events.length)S.events.push({id:uid(),name:'My first event',date:'',created:Date.now()});
+S.walls.forEach(w=>{if(!w.event||!S.events.some(e=>e.id===w.event))w.event=S.events[0].id});
+if(!S.ev||!S.events.some(e=>e.id===S.ev))S.ev=S.events[0]?S.events[0].id:null;
+S.walls.forEach(w=>[w.config,w.published].forEach(c=>{if(!c)return;if(c.moderation){if(c.moderation.mode==='auto')c.moderation.mode='ai';if(c.moderation.context==null)c.moderation.context=''}if(c.audience&&c.audience.moderation&&c.audience.moderation.mode==='auto')c.audience.moderation.mode='ai'}));
+S.walls.forEach(w=>[w.config,w.published].forEach(c=>{if(c&&c.featured)c.featured.forEach(f=>{if(f.rule==='cycle')f.rule='repeat'})}));
 S.walls.forEach(w=>[w.config,w.published].forEach(c=>{if(c&&c.featured)c.featured.forEach(f=>{if(!f.ruleSet){if(f.kind==='half')f.rule='pinned';f.ruleSet=true}})}));
 S.walls.forEach(w=>{w.history=(w.history||[]).filter(h=>h.label!=='Initial draft'&&h.label!=='Saved checkpoint'&&!(w.status==='draft'));if(w.status==='draft')w.history=[]});
 S.users.forEach(u=>{if(!u.owner&&!Array.isArray(u.walls))u.walls=[]});S.patterns=S.patterns||[];
 S.walls.forEach(w=>{[w.config,w.published].forEach(c=>{if(c&&c.layout&&c.layout.movement==='rotate')c.layout.movement='static'})});
-S.walls.forEach(w=>{if(w.status==='live'&&!w.published)w.published=JSON.parse(JSON.stringify(w.config))});
+S.walls.forEach(w=>{if((w.status==='live'||w.status==='paused')&&!w.published)w.published=JSON.parse(JSON.stringify(w.config))});
 S.walls.forEach(w=>{const f=w.config.audience&&w.config.audience.fields;if(!f)return;if(f.photo&&f.photo.label==='Photo')f.photo.label='Media';if(!f.cta)f.cta={on:true,required:false,label:'Send to the wall'}});
 (()=>{const had=!!S.channels;const first={};S.walls.forEach(w=>{const cn=(w.config&&w.config.connections)||{};NETWORKS.forEach(n=>{const k=cn[n];if(k&&k.connected&&first[n]===undefined)first[n]=k.account||''})});
  S.channels=S.channels||{};NETWORKS.forEach(n=>{if(!S.channels[n])S.channels[n]=(!had&&first[n]!==undefined)?{connected:true,account:first[n]}:{...DEFCH[n]}});
@@ -1393,7 +1523,7 @@ const localDT=ts=>new Date(ts-new Date().getTimezoneOffset()*60000).toISOString(
 function wordHit(text,words,actual){const t=String(text||'');for(const w of words){const ww=w.trim();if(!ww)continue;const re=new RegExp('(^|[^\\p{L}\\p{N}])('+ww.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')($|[^\\p{L}\\p{N}])','iu');const m=re.exec(t);if(m)return actual?m[2]:w}return ''}
 function moderate(text,c,src){const m=c.moderation;const h=wordHit(text,src==='Audience'?c.audience.moderation.words:m.words);if(h)return 'Blocked word: '+h;if(m.profanity&&wordHit(text,PROF))return 'Profanity';return ''}
 function rescan(w){let hid=0,back=0;w.posts.forEach(p=>{const r=moderate(p.text+' '+p.author,w.config,p.source);if((p.status==='pending'||p.status==='approved')&&r&&!p.override){p.status='blocked';p.reason=r;hid++}else if(p.status==='blocked'&&!r&&/^(Blocked word|Profanity)/.test(p.reason||'')){p.status='pending';p.reason='';back++}});return {hid,back}}
-const incomingStatus=(c,r,src)=>r?'blocked':((src==='Audience'?c.audience.moderation.mode:c.moderation.mode)==='auto')?'approved':'pending';
+const incomingStatus=(c,r,src)=>r?'blocked':'pending';
 
 /* geometry helpers */
 const ratioOf=c=>Math.min(6,Math.max(.2,(Number(c.screen.w)||16)/(Number(c.screen.h)||9)));
@@ -1408,8 +1538,11 @@ const activeAnn=w=>w.config.announcements.find(a=>a.force==='on'&&hasText(a))||w
 let U={undo:[],redo:[],key:null,t:0,id:null};
 const snap=w=>({config:clone(w.config),st:Object.fromEntries(w.posts.map(p=>[p.id,p.status]))});
 function applySnap(w,s){w.config=clone(s.config);w.posts.forEach(p=>{if(s.st[p.id]){p.status=s.st[p.id];if(p.status==='approved'&&!p.approvedAt)p.approvedAt=Date.now()}})}
-const liveCfg=w=>(w.status==='live'&&w.published)?w.published:w.config;
-const liveWall=w=>(w&&w.status==='live'&&w.published)?{...w,config:w.published}:w;
+const isLive=w=>!!w&&(w.status==='live'||w.status==='paused');
+const statusName=w=>({live:'Live',paused:'Paused',past:'Past'})[w.status]||'Draft';
+const statusTag=w=>w.status==='live'?'<span class="tag live"><i class="dot"></i>Live</span>':w.status==='paused'?'<span class="tag warn">Paused</span>':w.status==='past'?`<span class="tag">Past</span>${w.reportSeen?'':'<span class="pulse" title="Report ready"></span>'}`:'<span class="tag">Draft</span>';
+const liveCfg=w=>(isLive(w)&&w.published)?w.published:w.config;
+const liveWall=w=>(isLive(w)&&w.published)?{...w,config:w.published}:w;
 /* ---------- Live tab ---------- */
 const fmtClock=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
 function liveHead(w){return `<div class="livehead"><h2>Live</h2>${pendingUpdate(w)?'<span class="tag warn">Unpublished changes</span>':'<span class="tag ok"><i class="dot"></i>Published</span>'}</div>`}
@@ -1418,7 +1551,7 @@ function liveHome(w){const lw=liveWall(w),c=lw.config,wc=w.config;
  const sess=sessionList(w.id),online=sess.filter(x=>x.state==='ok').length,late=sess.filter(x=>x.state==='late').length;
  const pend=counts(w).pending,avail=visible(lw).length,an=activeAnn(w),nf=wc.featured.filter(f=>f.on&&featOk(f)).length;
  const srcBad=sel.length&&good<sel.length;
- const st=(srcBad||late)?{cls:'warn',ic:'alert',t:'Needs attention'}:online?{cls:'ok',ic:'checkc',t:'Running smoothly'}:{cls:'mut',ic:'monitor',t:'Waiting for a display'};
+ const st=w.status==='paused'?{cls:'warn',ic:'pause',t:'Paused'}:(srcBad||late)?{cls:'warn',ic:'alert',t:'Needs attention'}:online?{cls:'ok',ic:'checkc',t:'Running smoothly'}:{cls:'mut',ic:'monitor',t:'Waiting for a display'};
  const qrNow=!!wc.audience.enabled,qrLive=!!c.audience.enabled;
  return `<button class="lrow livestat" data-act="page" data-val="display"><span class="lstico ${st.cls}">${ico(st.ic)}</span><span class="lmain"><strong>Wall status</strong><small class="${st.cls}">${st.t}</small></span>${ico('arrow','sm')}</button>
  <div class="lgrid">
@@ -1433,7 +1566,7 @@ function liveHome(w){const lw=liveWall(w),c=lw.config,wc=w.config;
  <div class="qgrid"><button class="qcard" data-act="page" data-val="showann">${ico('megaphone')}<strong>Announcement</strong><small>${an?esc(annTitle(an)):'Show announcement…'}</small></button><button class="qcard" data-act="page" data-val="featlive">${ico('star')}<strong>Featured content</strong><small>${nf} enabled</small></button></div>
  <div class="qrrow"><span class="lico">${ico('qr')}</span><span class="lmain"><strong>Guest QR</strong><small class="${qrNow!==qrLive?'pend':''}">${qrNow?'Visible on wall':'Hidden'}${qrNow!==qrLive?' · after update':''}</small></span><button type="button" class="switch" role="switch" aria-checked="${qrNow}" aria-label="Show the guest QR on the wall" data-act="liveqr"></button></div>
  <div class="hdiv"></div>
- <button class="btn danger-outline" data-act="endwallask" style="width:100%;margin-top:6px">${ico('power','sm')} End wall</button>`}
+ ${w.status==='paused'?`<button class="btn primary" data-act="resumewall" style="width:100%;margin-top:6px">${ico('play','sm')} Resume wall</button>`:`<button class="btn" data-act="stopask" style="width:100%;margin-top:6px">${ico('sliders','sm')} Stop wall</button>`}`}
 function displaySub(w){const on=sessionList(w.id).filter(x=>x.state==='ok').length;return `${on} active ${on===1?'session':'sessions'} · ${pendingUpdate(w)?'Changes not published yet':'Published version up to date'}`}
 function displayUI(w){const sess=sessionList(w.id);
  return `<ul class="sesslist">${sess.length?sess.map(x=>`<li class="sess"><span class="sico ${x.state}">${ico(x.state==='ok'?'monitorok':x.state==='late'?'monitorwarn':'monitorx')}</span><div><strong>${esc(x.name)}</strong><small>Last seen ${ago(x.last)}</small></div><span class="sst ${x.state}">${x.state==='ok'?'Healthy':x.state==='late'?'Update delayed':'Offline'}</span></li>`).join(''):'<li class="sess none">No displays opened yet. Use Full screen to start one.</li>'}</ul><p class="sessnote">Sessions are tracked in this browser only.</p>`}
@@ -1497,12 +1630,24 @@ function paRender(){const r=$('#pa-result'),go=$('#pa-go'),ag=$('#pa-again');if(
  else r.innerHTML='';
  if(go){go.disabled=pa.busy;go.dataset.act=pa.tile&&!pa.busy?'patuse':'pagen';go.textContent=pa.tile?'Use this pattern':'Generate'}if(ag){ag.hidden=!pa.tile;ag.disabled=pa.busy}}
 
+/* ---------- stop wall: pause or end ---------- */
+let stopSel='pause';
+const stopOpts=[['pause','pause','Pause for now','Take the wall offline. Resume anytime.',[['monitoroff','Display off',0],['rss','Social on',1],['qr','Guests off',0]]],['end','power','End permanently','Finish the wall. It cannot be resumed.',[['monitoroff','Display off',0],['rss','Social off',0],['chart','Final reports',0]]]];
+function stopHTML(){return `<div class="stop-head"><h2 id="dlgtitle">Stop wall</h2><button class="iconbtn" data-act="closedlg" aria-label="Close">${ico('x')}</button></div><p class="stop-sub">Would you like to resume this wall later?</p>
+ <div class="stopopts" role="radiogroup" aria-label="What should happen to the wall">${stopOpts.map(([k,ic,t,d,chips])=>`<button type="button" role="radio" class="stopopt" data-act="stopsel" data-val="${k}" aria-checked="${stopSel===k}"><span class="stopico ${k}">${ico(k==='pause'?'pause':'chart')}</span><span class="stoptxt"><strong>${t}</strong><small>${d}</small><span class="stopchips">${chips.map(([i,l,on])=>`<span class="${on?'on':''}">${ico(i,'sm')} ${l}</span>`).join('')}</span></span><span class="stopmark" aria-hidden="true">${ico('checkc')}</span></button>`).join('')}</div>
+ <div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="stop-go" data-act="stopgo"></button></div>`}
+function syncStop(){$$('.stopopt').forEach(b=>b.setAttribute('aria-checked',b.dataset.val===stopSel));const g=$('#stop-go');if(g){g.textContent=stopSel==='pause'?'Pause wall':'End wall';g.classList.toggle('endmode',stopSel==='end')}}
+function openStop(){stopSel='pause';openDialog(stopHTML(),'stopdlg');syncStop()}
+function pauseNow(){mutate(w=>{w.status='paused';w.pausedAt=Date.now();checkpoint(w,'Paused')});closeDialog(true);toast('Wall paused. Resume it anytime.')}
+function resumeNow(){mutate(w=>{if(w.pausedAt)w.pausedMs=(w.pausedMs||0)+(Date.now()-w.pausedAt);w.pausedAt=0;w.status='live';checkpoint(w,'Resumed')});toast('Wall resumed')}
+function endNow(){mutate(w=>{if(w.status==='paused'&&w.pausedAt){w.pausedMs=(w.pausedMs||0)+(Date.now()-w.pausedAt);w.pausedAt=0}w.status='past';w.endedAt=Date.now();w.reportSeen=false;checkpoint(w,'Ended')});closeDialog(true);toast('Wall ended. Its report is ready.')}
+function renderPausedDisplay(w){const c=liveCfg(w);app.innerHTML=`<div class="display paused" id="dsp" style="background:${esc(c.bg)};color:${lum(c.bg)>.5?'#12151c':'#fff'}"><div class="pausedmsg"><h1>${esc(c.title)}</h1><p>We’re taking a short break. We’ll be right back.</p></div><div class="dctl" role="toolbar" aria-label="Display controls"><button class="btn sm" data-act="exitdisp">${ico('back','sm')} Back to editor</button></div></div>`}
 /* ---------- staged updates for a live wall ---------- */
 const GROUPS=[['announcements','Announcements',['announcements']],['featured','Featured content',['featured']],['sources','Social sources',['connections','collect','sentiments','language','types']],['guests','Guest submissions',['audience']],['post','Post appearance',['post']],['layout','Layout',['layout','screen']],['brand','Branding and background',['title','logo','bg','bgimg','bgpattern','bgcustom','bgopacity']]];
 const groupDefs=cfg=>{const used=new Set(GROUPS.flatMap(g=>g[2]).concat('moderation'));const rest=Object.keys(cfg).filter(k=>!used.has(k));return rest.length?GROUPS.concat([['other','Other settings',rest]]):GROUPS};
 const gSig=(cfg,keys)=>JSON.stringify(keys.map(k=>k==='audience'&&cfg.audience?{...cfg.audience,moderation:null}:k==='announcements'?(()=>{const act=activeAnn({config:cfg});return (cfg.announcements||[]).map(a=>({...a,force:0,_on:!!act&&act.id===a.id}))})():cfg[k]));
 const pendingCount=w=>groupDefs(w.config).filter(([id,l,k])=>gSig(w.config,k)!==gSig(w.published,k)).length;
-const pendingUpdate=w=>!!w&&w.status==='live'&&!!w.published&&pendingCount(w)>0;
+const pendingUpdate=w=>isLive(w)&&!!w.published&&pendingCount(w)>0;
 const actorId=()=>{const o=S.users.find(u=>u.owner);return (S.actor&&S.users.some(u=>u.id===S.actor))?S.actor:(o?o.id:'me')};
 const firstOf=n=>String(n||'').trim().split(/\s+/)[0]||'Someone';
 const editorName=id=>id===actorId()?'You':firstOf((S.users.find(u=>u.id===id)||{}).name);
@@ -1545,24 +1690,26 @@ function openUpdateDialog(){const w=W();if(!pendingUpdate(w))return;const list=p
  ud.list=list;ud.sel=new Set(list.filter(g=>g.mine).map(g=>g.id));ud.detail=false;openDialog(updateHTML(),'updlg');syncUpd()}
 
 function mutate(fn,key,o={}){const w=W();const now=Date.now();if(!(key&&U.key===key&&now-U.t<900)){U.undo.push(snap(w));if(U.undo.length>60)U.undo.shift();U.redo=[]}U.key=key||null;U.t=now;
- const defs=(w.status==='live'&&w.published)?groupDefs(w.config):null;const before=defs?defs.map(([id,l,k])=>gSig(w.config,k)):null;
+ const defs=(isLive(w)&&w.published)?groupDefs(w.config):null;const before=defs?defs.map(([id,l,k])=>gSig(w.config,k)):null;
  fn(w);
  if(before)defs.forEach(([id,l,k],i)=>{if(gSig(w.config,k)!==before[i]){(w.edits=w.edits||{})[id]={by:actorId(),at:now}}});
  w.updated=now;changed(o)}
 function undo(){const w=W();if(!U.undo.length)return;U.redo.push(snap(w));applySnap(w,U.undo.pop());U.key=null;changed();toast('Change undone')}
 function redo(){const w=W();if(!U.redo.length)return;U.undo.push(snap(w));applySnap(w,U.redo.pop());U.key=null;changed();toast('Change redone')}
-function checkpoint(w,label){if(w.status!=='live'&&label!=='Ended')return;w.history.unshift({label,date:new Date().toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),...snap(w)});w.history=w.history.slice(0,30)}
+function checkpoint(w,label){if(!isLive(w)&&label!=='Ended')return;w.history.unshift({label,date:new Date().toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),...snap(w)});w.history=w.history.slice(0,30)}
 
 /* ---------- routing ---------- */
-const VIEWS=['walls','editor','display','submit','settings'];
+const VIEWS=['walls','editor','display','submit','settings','events','home'];
 let view='walls',prevView='walls',stage=null;
 const app=$('#app');
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
-function route(){manageCtx=false;const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'walls';if(v!==view)prevView=view;view=v;
- if(view==='editor'&&!W())view='walls';
- if(view==='display'&&!S.walls.length)view='walls';
+function route(){manageCtx=false;const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:(S.events.length?'events':'home');if(v!==view)prevView=view;view=v;
+ if(view==='walls'&&!curEvent())view=S.events.length?'events':'home';
+ if(view==='editor'&&!W())view=S.events.length?'events':'home';
+ if(view==='display'&&!S.walls.length)view=S.events.length?'events':'home';
+ if(view==='editor'&&W()&&W().event)S.ev=W().event;
  killStage();document.body.dataset.view=view;closeDialog(true);closePop();
- if(view==='walls')renderDash();else if(view==='editor')renderEditor();else if(view==='display')renderDisplay();else if(view==='settings')renderSettings();else renderSubmit();
+ if(view==='walls')renderDash();else if(view==='events')renderEvents();else if(view==='home')renderEmpty();else if(view==='editor')renderEditor();else if(view==='display')renderDisplay();else if(view==='settings')renderSettings();else renderSubmit();
  if((view==='editor'||view==='display')&&W())pushPublic(W())}
 window.addEventListener('hashchange',route);
 
@@ -1589,7 +1736,7 @@ const typeOK=(p,T)=>(T.includes('image')&&hasImgP(p))||(T.includes('video')&&p.t
 const shufKey=(id,salt)=>{let h=2166136261;const t=id+':'+salt;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);h^=h>>>15;return h>>>0};
 function visible(w,salt){const c=w.config;const p=w.posts.filter(x=>x.status==='approved'&&isConn(c,x.source)&&termsOK(x,c)&&c.sentiments.includes(x.sentiment)&&(c.language==='All languages'||x.lang===c.language)&&typeOK(x,c.types));
  return c.layout.movement==='shuffle'?p.sort((a,b)=>shufKey(a.id,salt||0)-shufKey(b.id,salt||0)):p.sort((a,b)=>(b.approvedAt||0)-(a.approvedAt||0))}
-const featPost=f=>({id:'feat'+f.id,isFeat:true,author:f.name,source:'Featured',type:'image',text:f.description,img:f.image,hue:42,vid:f.mediaType==='video',rule:f.rule,src:f,minutes:f.minutes,kind:f.kind||'post',half:f.half});
+const featPost=f=>({id:'feat'+f.id,isFeat:true,author:f.name,source:'Featured',type:'image',text:f.description,img:f.image,hue:42,vid:f.mediaType==='video',rule:ruleOf(f),src:f,minutes:f.minutes,kind:f.kind||'post',half:f.half});
 function packMasonry(items,cols,rows){const pages=[];let cur=[],h=Array(cols).fill(0);
  for(const it of items){const sp=it.type==='text'?1:Math.min(2,rows);let ci=h.indexOf(Math.min(...h));if(h[ci]+sp>rows){ci=h.findIndex(x=>x+sp<=rows);if(ci<0){pages.push(cur);cur=[];h=Array(cols).fill(0);ci=0}}
   cur.push({it,col:ci+1,row:h[ci]+1,sp});h[ci]+=sp}
@@ -1608,7 +1755,7 @@ function buildPlan(w,o){const c=w.config,L=c.layout;const g=geom(w,o);
  const pinFull=all.find(f=>f.kind==='full'&&f.rule==='pinned');
  if(pinFull)return {pages:[{k:'spot',f:pinFull,dur}],g,mv,items,cycleSec:dur};
  const pinnedF=L.type==='grid'?feats.find(f=>f.rule==='pinned'&&(f.kind||'post')==='post'):null;
- const spots=feats.filter(f=>f!==pinnedF&&f.rule!=='pinned');const cycleS=spots.filter(f=>f.rule!=='repeat'),repS=spots.filter(f=>f.rule==='repeat');let pages=[];
+ const spots=feats.filter(f=>f!==pinnedF&&!(f.rule==='pinned'&&(f.kind==='half'||f.kind==='full')));const cycleS=spots.filter(f=>f.rule!=='repeat'),repS=spots.filter(f=>f.rule==='repeat');let pages=[];
  if(!items.length&&!feats.length)return {pages:[{k:'empty'}],g,mv,items,cycleSec:0};
  const mkContent=(gx,pin)=>{const {cols,rows}=gx;let content=null;
   if(L.type==='masonry'){const spec=masSpec(rows);const mp=packMasonryFull(items,cols,spec)[0];if(mp)content={k:'mas',cells:mp,mrows:spec.mr,tall:spec.tall}}
@@ -1719,7 +1866,7 @@ let dispHB=0;
 function killStage(){clearInterval(dispHB);stages.forEach(s=>{clearTimeout(s.t);clearInterval(s.wt)});stages.length=0;stage=null}
 function Stage(box,opts){const st={page:0,cycle:0,t:null,wt:null,playing:true,box,annKey:''};stages.push(st);
  const getW=()=>opts.wall?opts.wall():W();
- const mk=()=>{const w=getW();if(!w)return {};const o={...opts(),salt:st.cycle};const a=o.annId?w.config.announcements.find(x=>x.id===o.annId):activeAnn(w);o.ann=a&&hasText(a)?a:null;const hl=w.config.featured.filter(f=>f.kind==='half'&&f.rule==='pinned'&&featOk(f)&&(o.featId?f.id===o.featId:f.on));o.hf=(!o.ann||o.ann.type==='banner')&&hl.length?hl[0]:null;return {w,o}};
+ const mk=()=>{const w=getW();if(!w)return {};const o={...opts(),salt:st.cycle};const a=o.annId?w.config.announcements.find(x=>x.id===o.annId):activeAnn(w);o.ann=a&&hasText(a)?a:null;const hl=w.config.featured.filter(f=>f.kind==='half'&&ruleOf(f)==='pinned'&&featOk(f)&&(o.featId?f.id===o.featId:f.on));o.hf=(!o.ann||o.ann.type==='banner')&&hl.length?hl[0]:null;return {w,o}};
  const key=o=>(o.ann?o.ann.id+o.ann.type+(o.ann.half||''):'')+(o.hf?'|hf'+o.hf.id+o.hf.half:'');
  st.refresh=()=>{clearTimeout(st.t);const {w,o}=mk();if(!w)return;st.plan=buildPlan(w,o);if(st.page>=st.plan.pages.length)st.page=0;st.annKey=key(o);box.innerHTML=wallHTML(w,o,st.plan,st.page);armVideos(box);st.sched();opts.after&&opts.after(st)};
  st.sched=()=>{clearTimeout(st.t);const w=getW();if(!w||!st.playing||!st.plan)return;const pl=st.plan;if(pl.pages.length>1&&pl.mv!=='scroll'){const d=((pl.pages[st.page]||{}).dur||Math.max(3,w.config.layout.interval))*1000;st.t=setTimeout(()=>st.tick(),d)}};
@@ -1729,33 +1876,41 @@ function Stage(box,opts){const st={page:0,cycle:0,t:null,wt:null,playing:true,bo
  return st}
 
 /* ---------- dashboard ---------- */
-const dash={msrc:'all',view:'walls',cat:null,mw:'all',mtab:'pending',mq:'',msel:new Set()};
+const dash={msrc:'all',view:'walls',cat:null,mw:'all',mtab:'pending',mq:'',msel:new Set(),rp:'all',rw:'all'};
+const evById=id=>S.events.find(e=>e.id===id);
+const curEvent=()=>evById(S.ev)||null;
+const eventWalls=e=>S.walls.filter(w=>w.event===(e?e.id:S.ev));
+const fmtEvDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+function eventStatus(e){const ws=S.walls.filter(w=>w.event===e.id);if(!ws.length)return 'Draft';if(ws.some(w=>w.status==='live'))return 'Live';if(ws.every(w=>w.status==='past'))return 'Past';if(ws.some(w=>w.status==='paused'))return 'Paused';return 'Draft'}
+function eventSummary(e){const c={live:0,paused:0,draft:0,past:0};S.walls.filter(w=>w.event===e.id).forEach(w=>{c[w.status==='live'?'live':w.status==='paused'?'paused':w.status==='past'?'past':'draft']++});return ['live','paused','draft','past'].filter(k=>c[k]).map(k=>c[k]+' '+k).join(' · ')||'No walls yet'}
+const evLabel=()=>{const w=W(),e=w&&evById(w.event);return e?e.name:'Events'};
 const CATS=[['draft','Draft'],['live','Live'],['past','Past']];
-const pendingAll=()=>S.walls.reduce((n,w)=>n+counts(w).pending,0);
+const pendingAll=()=>eventWalls().reduce((n,w)=>n+counts(w).pending,0);
 let SAMPLE=null;
 function sampleWall(){if(SAMPLE)return SAMPLE;const w=seedWall('event');w.posts.forEach(p=>{if(p.status==='pending'){p.status='approved';p.approvedAt=Date.now()-86400000}});w.config.featured=[];w.config.announcements=[];w.config.layout.interval=6;w.status='live';SAMPLE=w;return w}
 function renderEmpty(){
  app.innerHTML=`<div class="dash"><div class="dhead"><h1 class="brand">Walls</h1></div>
  <section class="hero"><h2>Put your event’s best moments on a live wall</h2><p>Collect posts from social networks and guests, approve the ones you like, and show them on a venue screen.</p>
- <div class="herocta"><button class="btn primary big" data-act="newwall">Build your wall</button></div>
+ <div class="herocta"><button class="btn primary big" data-act="gocreate">Create walls</button></div>
  <div class="supp logos" role="img" aria-label="Works with Facebook, Instagram, LinkedIn and X">${[['facebook','#1877f2','Facebook'],['instagram','#e1306c','Instagram'],['linkedin','#0a66c2','LinkedIn'],['xlogo','var(--ink)','X']].map(([i,c,n])=>`<span class="logo" style="color:${c}" title="${n}">${ico(i)}</span>`).join('')}</div>
  <div class="herowall"><span class="tag samplechip">Sample wall</span><div class="herostage" id="herostage" aria-label="Sample wall preview" role="img"></div></div></section></div>${dockHTML()}${helpFab()}`;
  const o=()=>({preview:true,hideChrome:true});o.wall=sampleWall;stage=Stage($('#herostage'),o);stage.refresh()}
-function dmScope(){return dash.mw==='all'?S.walls:S.walls.filter(w=>w.id===dash.mw)}
-function dmList(){const t=dash.mtab,q=dash.mq.trim().toLowerCase();const out=[];dmScope().forEach(w=>{const phase=t==='approved'?postPhase(w):null;w.posts.forEach(p=>{const ok=t==='pending'?p.status==='pending':t==='approved'?(p.status==='approved'&&phase[p.id]===(dash.onSub||'now')):(p.status==='hidden'||p.status==='blocked');if(ok&&(msrcOk(dash.msrc,p))&&(!q||((p.author||'')+' '+(p.text||'')+' '+p.source).toLowerCase().includes(q)))out.push({p,w})})});return out.sort((a,b)=>b.p.time-a.p.time)}
+function dmScope(){const ws=eventWalls();return dash.mw==='all'?ws:ws.filter(w=>w.id===dash.mw)}
+function dmList(){const t=dash.mtab,q=dash.mq.trim().toLowerCase(),f=dashF();const out=[];dmScope().forEach(w=>w.posts.forEach(p=>{const ok=t==='pending'?p.status==='pending':t==='approved'?p.status==='approved':(p.status==='hidden'||p.status==='blocked');if(ok&&postFilterOk(p,f)&&(!q||((p.author||'')+' '+(p.text||'')+' '+p.source).toLowerCase().includes(q)))out.push({p,w})}));return out.sort((a,b)=>b.p.time-a.p.time)}
 function dmFind(id){for(const w of S.walls){const p=w.posts.find(x=>x.id===id);if(p)return {p,w}}return null}
 function dmSet(p,w,st){if(st==='approved'){if(p.status==='blocked')p.override=true;p.approvedAt=Date.now();p.reason=''}p.status=st;w.updated=Date.now()}
-function dashModHTML(){const n={pending:0,approved:0,hidden:0};const dpc={now:0,ready:0,done:0};dmScope().forEach(w=>{const ph=postPhase(w);w.posts.forEach(p=>{if(ph[p.id]&&(msrcOk(dash.msrc,p)))dpc[ph[p.id]]++})});dmScope().forEach(w=>{const c=counts({posts:w.posts.filter(p=>msrcOk(dash.msrc,p))});n.pending+=c.pending;n.approved+=c.approved;n.hidden+=c.hidden});
+function dashModHTML(){const n={pending:0,approved:0,hidden:0};const f=dashF();dmScope().forEach(w=>{const c=counts({posts:w.posts.filter(p=>postFilterOk(p,f))});n.pending+=c.pending;n.approved+=c.approved;n.hidden+=c.hidden});
  const list=dmList();dash.msel=new Set([...dash.msel].filter(id=>list.some(x=>x.p.id===id)));const sel=[...dash.msel];
  const tab=(k,l,v)=>`<button role="tab" data-act="dmtab" data-val="${k}" aria-selected="${dash.mtab===k}">${l}<span class="cnt">${v}</span></button>`;
- return `<div class="mtools dmtools"><div><label class="sr" for="dmwall">Wall</label><select id="dmwall"><option value="all" ${dash.mw==='all'?'selected':''}>All walls</option>${S.walls.map(w=>`<option value="${w.id}" ${dash.mw===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select></div>
-  <div class="msrc"><label class="sr" for="dmsrc">Source</label><select id="dmsrc">${srcOptions(dash.msrc,dmScope().flatMap(w=>w.posts))}</select></div>
-  <div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','On the wall',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>${dash.mtab==='approved'?subtabsHTML(dpc,dash.onSub||'now','dmsub'):''}
+ return `<div class="mtools dmtools"><div><label class="sr" for="dmwall">Wall</label><select id="dmwall"><option value="all" ${dash.mw==='all'?'selected':''}>All walls</option>${eventWalls().map(w=>`<option value="${w.id}" ${dash.mw===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select></div>
+  <div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','Approved',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>
   <div class="msearch"><label class="sr" for="dmq">Search posts</label><input type="search" id="dmq" placeholder="Search by name, text or network" value="${esc(dash.mq)}"></div>
-  ${list.length?`<label class="selall"><input type="checkbox" data-act="dmselall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${dash.mtab==='pending'&&!sel.length?`<button class="btn sm primary" data-act="dmbulk" data-val="approved" data-all="1">Approve all ${list.length}</button>`:''}${sel.length?`${dash.mtab!=='approved'?'<button class="btn sm primary" data-act="dmbulk" data-val="approved">Approve selected</button>':''}${dash.mtab!=='hidden'?'<button class="btn sm" data-act="dmbulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
- ${list.length?`<div class="mgrid">${list.map(x=>modCardHTML(x.p,{sel:dash.msel,pre:'dm',wall:dash.mw==='all'?x.w.name:''})).join('')}</div>`:`<div class="note" style="max-width:520px">${dash.mq?'No posts match your search.':dash.mtab==='pending'?'You’re all caught up. New posts from every wall will appear here for review.':dash.mtab==='approved'?'No approved posts yet.':'Nothing hidden.'}</div>`}`}
+  ${list.length?`<label class="selall"><input type="checkbox" data-act="dmselall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${sel.length?`${dash.mtab!=='approved'?'<button class="btn sm primary" data-act="dmbulk" data-val="approved">Approve selected</button>':''}${dash.mtab!=='hidden'?'<button class="btn sm" data-act="dmbulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
+ ${filterBarHTML(f,'dash',dmScope().flatMap(w=>w.posts))}
+ ${list.length?`<div class="mgrid">${list.map(x=>modCardHTML(x.p,{sel:dash.msel,pre:'dm',wall:dash.mw==='all'?x.w.name:''})).join('')}</div>`:`<div class="note" style="max-width:520px">${dash.mq||fltActive(f)?'No posts match your search or filters.':dash.mtab==='pending'?'You’re all caught up. New posts from every wall will appear here for review.':dash.mtab==='approved'?'No approved posts yet.':'Nothing hidden.'}</div>`}`}
 const longAgo=ts=>{const m=Math.floor((Date.now()-ts)/60000);if(m<1)return 'just now';if(m<60)return `${m} ${m===1?'minute':'minutes'} ago`;const h=Math.floor(m/60);if(h<24)return `${h} ${h===1?'hour':'hours'} ago`;const d=Math.floor(h/24);if(d<7)return `${d} ${d===1?'day':'days'} ago`;return 'on '+new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
-function wallMeta(w){if(w.status==='past')return `Ended on ${new Date(w.endedAt||w.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
+function wallMeta(w){if(w.status==='paused'){const t=new Date(w.pausedAt||w.updated),same=t.toDateString()===new Date().toDateString(),clock=t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});const p=counts(w).pending;return `Paused since ${same?clock:t.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+clock} · ${p?`<b style="color:var(--live)">${p} ${p===1?'post':'posts'} to review</b>`:'No posts to review'}`}
+ if(w.status==='past')return `Ended on ${new Date(w.endedAt||w.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
  if(w.status==='live'){const t=new Date(w.liveAt||w.updated),same=t.toDateString()===new Date().toDateString(),clock=t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});const p=counts(w).pending;
   return `Live since ${same?clock:t.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+clock} · ${p?`<b style="color:var(--live)">${p} ${p===1?'post':'posts'} to review</b>`:'No posts to review'}`}
  return `Last edited ${longAgo(w.updated)}`}
@@ -1763,11 +1918,39 @@ function dashWallsHTML(cats){
  const tabs=`<div class="tabs dtabs" role="tablist">${CATS.map(([k,l])=>`<button role="tab" data-act="dcat" data-val="${k}" aria-selected="${dash.cat===k}">${l}<span class="cnt">${cats[k].length}</span></button>`).join('')}</div>`;
  const list=cats[dash.cat].slice().sort((a,b)=>b.updated-a.updated);
  const msg={draft:'No draft walls. Build one to start collecting posts.',live:'No live walls right now. Open a draft and press Go live.',past:'No past walls yet. Walls you end show up here.'}[dash.cat];
- const card=w=>{const c=counts(w);const tag=w.status==='live'?'<span class="tag live"><i class="dot"></i>Live</span>':w.status==='past'?'<span class="tag">Past</span>':'<span class="tag">Draft</span>';
-  return `<article class="wcard"><div class="wthumb" data-thumb="${w.id}"></div><div class="wbody"><h2>${esc(w.name)} ${tag}</h2><small>${wallMeta(w)}</small><div class="wact"><button class="btn primary" data-act="edit" data-val="${w.id}">Manage wall</button>${w.status==='live'?'':`<button class="btn iconbtn" style="width:38px" data-act="dup" data-val="${w.id}" aria-label="Duplicate ${esc(w.name)}" title="Duplicate">${ico('copy')}</button><button class="btn iconbtn danger" style="width:38px" data-act="del" data-val="${w.id}" aria-label="Delete ${esc(w.name)}" title="Delete">${ico('trash')}</button>`}</div></div></article>`};
+ const card=w=>{const c=counts(w);const tag=statusTag(w);
+  return `<article class="wcard"><div class="wthumb" data-thumb="${w.id}"></div><div class="wbody"><h2>${esc(w.name)} ${tag}</h2><small>${wallMeta(w)}</small><div class="wact"><button class="btn primary" data-act="edit" data-val="${w.id}">Manage wall</button>${isLive(w)?'':`<button class="btn iconbtn" style="width:38px" data-act="dup" data-val="${w.id}" aria-label="Duplicate ${esc(w.name)}" title="Duplicate">${ico('copy')}</button><button class="btn iconbtn danger" style="width:38px" data-act="del" data-val="${w.id}" aria-label="Delete ${esc(w.name)}" title="Delete">${ico('trash')}</button>`}</div></div></article>`};
  return `${tabs}${list.length?`<div class="wgrid">${list.map(card).join('')}${dash.cat==='draft'?`<button class="newcard" data-act="newwall"><span>${ico('plus','lg')}<br>Build a wall</span></button>`:''}</div>`:`<div class="empty-list" style="max-width:560px">${msg}</div>`}
  <p class="hint" style="margin-top:28px">Prototype data lives in this browser. <button class="btn ghost sm" data-act="reset">Reset prototype</button></p>`}
-function renderDash(){killStage();
+const evUI={q:'',st:'all'};
+function renderEvents(){killStage();
+ const prio={Live:0,Paused:1,Draft:2,Past:3};const all=S.events.slice().sort((a,b)=>(prio[eventStatus(a)]-prio[eventStatus(b)])||((b.created||0)-(a.created||0)));
+ const cnt=k=>k==='all'?all.length:all.filter(e=>eventStatus(e)===k).length;
+ const list=all;
+ const ws=S.walls,liveN=ws.filter(w=>w.status==='live').length,pendN=ws.reduce((n,w)=>n+counts(w).pending,0),onN=ws.reduce((n,w)=>n+counts(w).approved,0);
+ const stat=(ic,l,v,sub,cls)=>`<div class="evstat"><span class="evsico ${cls||''}">${ico(ic)}</span><div><b>${v}</b><small>${l}${sub?` · ${sub}`:''}</small></div></div>`;
+ const chips=['all','Live','Paused','Draft','Past'].filter(k=>k==='all'||cnt(k)||evUI.st===k).map(k=>`<button type="button" class="evchip" data-act="evfilter" data-val="${k}" aria-pressed="${evUI.st===k}">${k==='all'?'All events':k}<span class="cnt">${cnt(k)}</span></button>`).join('');
+ const card=e=>{const mine=S.walls.filter(w=>w.event===e.id),st=eventStatus(e),pend=mine.reduce((n,w)=>n+counts(w).pending,0);
+  return `<article class="evcard"><button class="evmain" data-act="openevent" data-val="${e.id}" aria-label="Open ${esc(e.name)}"><span class="evcover ${mine.length?'':'none'}">${mine.length?mine.slice(0,3).map(w=>`<span class="wthumb mini" data-thumb="${w.id}" aria-hidden="true"></span>`).join(''):`<span class="evcnone">${ico('layers')}<small>No walls yet</small></span>`}</span><span class="evbody"><span class="evtop"><h3>${esc(e.name)}</h3><span class="tag ${st==='Live'?'live':st==='Paused'?'warn':''}">${st==='Live'?'<i class="dot"></i>':''}${st}</span></span>${e.date?`<span class="evdate">${ico('calendar','sm')} ${fmtEvDate(e.date)}</span>`:''}<span class="evmeta"><b>${mine.length} ${mine.length===1?'wall':'walls'}</b><span>${esc(eventSummary(e))}</span>${pend?`<em class="evpend">${pend} ${pend===1?'post':'posts'} to review</em>`:''}</span></span></button></article>`};
+ app.innerHTML=`<div class="dash"><div class="dhead"><h1>Events</h1><button class="btn primary" data-act="newevent">${ico('plus','sm')} Create event</button></div>
+ <p class="dsub">An event holds the walls you run for it. Open an event to build and manage its walls.</p>
+ ${all.length?`<div class="evgrid">${list.map(card).join('')}<button class="evnew" data-act="newevent"><span>${ico('plus','lg')}<br>Create event</span></button></div>`:`<div class="evempty"><h2>No events yet</h2><p>Create an event first, then add the walls for it.</p><button class="btn primary big" data-act="newevent">${ico('plus','sm')} Create event</button></div>`}</div>${dockHTML()}${helpFab()}`;
+ $$('[data-thumb]').forEach(el=>{const w=S.walls.find(x=>x.id===el.dataset.thumb);if(!w)return;const a=activeAnn(w);const o={ann:a,preview:true};const plan=buildPlan(w,o);el.innerHTML=wallHTML(w,o,plan,0);$$('.scroller',el).forEach(x=>x.style.animation='none')})}
+function eventDialog(e){openDialog(`<h2 id="dlgtitle">${e?'Edit event':'Create event'}</h2><form id="evform" novalidate data-id="${e?e.id:''}"><div class="field"><label for="ev-name">Event name</label><input id="ev-name" type="text" maxlength="80" value="${esc(e?e.name:'')}" placeholder="e.g. Tech Summit 2026" autocomplete="off"><p class="err" id="ev-err" role="alert"></p></div><div class="field"><label for="ev-date">Date <small class="optl">optional</small></label><input id="ev-date" type="date" value="${esc(e?e.date:'')}"></div><div class="dact"><button type="button" class="btn" data-act="closedlg">Cancel</button><button type="submit" class="btn primary">${e?'Save':'Create event'}</button></div></form>`,'evdlg')}
+function renderDash(){killStage();const ev=curEvent();if(!ev){setTimeout(()=>go('events'),0);return}
+ const ws=eventWalls(ev);if(!ws.length&&dash.view!=='walls')dash.view='walls';
+ const cats={draft:[],live:[],past:[]};ws.forEach(w=>(cats[w.status==='paused'?'live':w.status]||cats.draft).push(w));
+ if(!dash.cat||!cats[dash.cat])dash.cat=cats.draft.length?'draft':cats.live.length?'live':cats.past.length?'past':'draft';
+ const keep=app.querySelector('.dash')?app.querySelector('.dash').scrollTop:0;const pa=pendingAll();
+ const content=dash.view==='moderation'?`<p class="dsub">Posts from the walls in this event in one place. Pick a wall to focus on it.</p>${dashModHTML()}`:dash.view==='reports'?`<p class="dsub">Combined results for the walls in this event that have ended.</p>${dashReportsHTML()}`:ws.length?dashWallsHTML(cats):`<div class="evempty"><h2>No walls in this event yet</h2><p>Create a wall to start collecting posts for ${esc(ev.name)}.</p><button class="btn primary big" data-act="newwall">${ico('plus','sm')} Create wall</button></div>`;
+ const unseen=ws.some(w=>w.status==='past'&&!w.reportSeen);
+ const vlabel=dash.view==='moderation'?'Posts':dash.view==='reports'?'Reports':'';
+ app.innerHTML=`<div class="dash"><div class="dhead evhead"><div class="evtitle"><nav class="crumbs" aria-label="Breadcrumb"><button class="linkbtn" data-act="nav" data-val="events">Events</button><span aria-hidden="true">›</span>${vlabel?`<button class="linkbtn" data-act="dwalls">${esc(ev.name)}</button><span aria-hidden="true">›</span><span>${vlabel}</span>`:`<span>${esc(ev.name)}</span>`}</nav><div class="evnamerow"><h1>${esc(ev.name)}</h1><button class="iconbtn evedit" data-act="editevent" aria-label="Edit event" title="Edit event">${ico('edit','sm')}</button></div>${ev.date?`<small class="evdate">${ico('calendar','sm')} ${fmtEvDate(ev.date)}</small>`:''}</div>
+  <div class="dright">${ws.length?`<div class="seg dnav" role="group" aria-label="Section"><button data-act="dnav" data-val="moderation" aria-pressed="${dash.view==='moderation'}">Posts${pa?`<span class="cnt hot">${pa}</span>`:''}</button><button data-act="dnav" data-val="reports" aria-pressed="${dash.view==='reports'}">Reports${unseen?'<span class="pulse" title="A finished wall has a report"></span>':''}</button></div>`:''}<button class="btn primary" data-act="newwall">${ico('plus','sm')} New wall</button></div></div>
+  ${content}</div>${dockHTML()}${helpFab()}`;
+ const d=$('.dash');if(d)d.scrollTop=keep;
+ $$('[data-thumb]').forEach(el=>{const w=S.walls.find(x=>x.id===el.dataset.thumb);const a=activeAnn(w);const o={ann:a,preview:true};const plan=buildPlan(w,o);el.innerHTML=wallHTML(w,o,plan,0);$$('.scroller',el).forEach(s=>s.style.animation='none')})}
+function renderDashOld(){killStage();
  if(!S.walls.length){renderEmpty();return}
  const cats={draft:[],live:[],past:[]};S.walls.forEach(w=>(cats[w.status]||cats.draft).push(w));
  if(!dash.cat)dash.cat=cats.draft.length?'draft':cats.live.length?'live':'past';
@@ -1779,13 +1962,49 @@ function renderDash(){killStage();
  const d=$('.dash');if(d)d.scrollTop=keep;
  $$('[data-thumb]').forEach(el=>{const w=S.walls.find(x=>x.id===el.dataset.thumb);const a=activeAnn(w);const o={ann:a,preview:true};const plan=buildPlan(w,o);el.innerHTML=wallHTML(w,o,plan,0);$$('.scroller',el).forEach(s=>s.style.animation='none')})}
 
+/* ---------- event reports (finished walls only) ---------- */
+function aggStats(ws,period){const parts=ws.map(w=>reportStats(w,period));const r=periodRange(period);const social=parts.flatMap(x=>x.social),guest=parts.flatMap(x=>x.guest),posts=social.concat(guest);
+ const cnt=counts({posts});const hidMan=posts.filter(p=>p.status==='hidden').length,hidAuto=posts.filter(p=>p.status==='blocked').length;const decided=cnt.approved+hidMan+hidAuto,rate=decided?Math.round(cnt.approved/decided*100):0;const on=a=>a.filter(p=>p.status==='approved').length;
+ const ms=parts.reduce((a,x)=>a+(x.liveMs||0),0);
+ return {r,parts,posts,social,guest,cnt,hidMan,hidAuto,decided,rate,socialOn:on(social),guestOn:on(guest),dur:ms>0?fmtDur(ms):'Not live',durSub:`${ws.length} ${ws.length===1?'wall':'walls'} combined`,sources:[...NETWORKS,'Audience'].map(n=>({n,c:posts.filter(p=>p.source===n).length})),trend:trendFor(social,r,period)}}
+function dashReportsHTML(){const ev=curEvent(),all=eventWalls(ev),done=all.filter(w=>w.status==='past'),wait=all.filter(w=>w.status!=='past');
+ if(!done.length)return `<div class="evempty rep0"><span class="pulse big" aria-hidden="true"></span><h2>Reports appear once a wall has ended</h2><p>When you stop a wall for good, its report shows up here and the Reports button lights up.</p>${wait.length?`<ul class="repwait">${wait.map(w=>`<li><b>${esc(w.name)}</b>${statusTag(w)}</li>`).join('')}</ul>`:''}</div>`;
+ const sel=dash.rw!=='all'&&done.some(w=>w.id===dash.rw)?dash.rw:'all';dash.rw=sel;const scope=sel==='all'?done:done.filter(w=>w.id===sel);const per=dash.rp||'all';const st=aggStats(scope,per);
+ let seen=false;scope.forEach(w=>{if(!w.reportSeen){w.reportSeen=true;seen=true}});if(seen)save();
+ const decidedAll=st.decided+st.cnt.pending;const seg=(v,col)=>decidedAll?`<i style="width:${v/decidedAll*100}%;background:${col}"></i>`:'';const tr=st.trend&&st.trend.vals.some(v=>v>0)?trendSVG(st.trend):'';
+ return `<div class="repctl dashrep"><label class="sr" for="dashrw">Wall</label><select id="dashrw"><option value="all" ${sel==='all'?'selected':''}>All finished walls (${done.length})</option>${done.map(w=>`<option value="${w.id}" ${sel===w.id?'selected':''}>${esc(w.name)}</option>`).join('')}</select><label class="sr" for="dashrp">Time period</label><select id="dashrp">${PERIODS.map(([k,l])=>`<option value="${k}" ${per===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn sm" data-act="dashexport">${ico('download','sm')} Export</button></div>
+ <div class="repgrid">
+  <div class="rcard"><h3>Social posts</h3><div class="kpi">${st.social.length}</div><div class="ksub">${st.socialOn} on the wall</div></div>
+  <div class="rcard"><h3>Guest submissions</h3><div class="kpi">${st.guest.length}</div><div class="ksub">${st.guestOn} on the wall</div></div>
+  <div class="rcard"><h3>Wall duration</h3><div class="kpi">${esc(st.dur)}</div><div class="ksub">${esc(st.durSub)}</div></div>
+  <div class="rcard w3"><h3>Post review</h3><div class="mrows"><div class="mrow2"><span>Approved</span><b>${st.cnt.approved}</b></div><div class="mrow2"><span>Hidden by you</span><b>${st.hidMan}</b></div><div class="mrow2"><span>Hidden by filters</span><b>${st.hidAuto}</b></div><div class="mrow2"><span>Waiting for review</span><b>${st.cnt.pending}</b></div></div><div class="mstack" aria-hidden="true">${seg(st.cnt.approved,'var(--ok)')}${seg(st.hidMan,'var(--danger)')}${seg(st.hidAuto,'var(--warn)')}${seg(st.cnt.pending,'var(--live)')}</div><div class="ksub">Approval rate ${st.rate}% of reviewed posts</div></div>
+  <div class="rcard w3"><h3>Source content</h3>${pieHTML(st.sources)}</div>
+  <div class="rcard w3"><h3>Social post volume</h3>${tr||`<div class="ksub">No social posts ${per==='all'?'yet':'in this period'}.</div>`}</div>
+  <div class="rcard w3 tcardwrap"><h3>Walls</h3><div class="tblwrap"><table class="gtable"><thead><tr><th>Wall</th><th>Social posts</th><th>Guest submissions</th><th>On the wall</th><th>Live time</th><th></th></tr></thead><tbody>${scope.map((w,i)=>{const x=st.parts[i];return `<tr><td><b>${esc(w.name)}</b></td><td>${x.social.length}</td><td>${x.guest.length}</td><td>${x.socialOn+x.guestOn}</td><td>${esc(x.dur)}</td><td><button class="btn sm" data-act="edit" data-val="${w.id}">Open report</button></td></tr>`}).join('')}</tbody></table></div></div>
+ </div>${wait.length?`<p class="fn" style="margin-top:14px">${wait.length} ${wait.length===1?'wall isn’t':'walls aren’t'} included yet. A wall’s report is ready once it has ended: ${wait.map(w=>esc(w.name)).join(', ')}.</p>`:''}`}
+const dexp={summary:true,posts:false,guests:false,pdf:false};
+const DEXROWS=[['summary','Walls summary','CSV · one row per wall with its totals'],['posts','Posts','CSV · every post from these walls with its status'],['guests','Guest submissions','CSV · every submission from these walls'],['pdf','Wall reports','PDF · one report per wall']];
+function dashScope(){const done=eventWalls().filter(w=>w.status==='past');return dash.rw!=='all'&&done.some(w=>w.id===dash.rw)?done.filter(w=>w.id===dash.rw):done}
+function dashExportHTML(){const ws=dashScope();return `<h2 id="dlgtitle">Export</h2><p class="exp-sub">${esc(curEvent().name)} · ${ws.length} ${ws.length===1?'wall':'walls'} · ${esc(periodLabel(dash.rp||'all'))}. Choose what to include.</p><ul class="upd-list">${DEXROWS.map(([k,t,d])=>`<li><label class="upd-row"><input type="checkbox" class="upd-cb" data-dexpsel="${k}" ${dexp[k]?'checked':''}><span class="upd-ring" aria-hidden="true"></span><span class="upd-txt"><strong>${t}</strong><span class="sum">${d}</span></span></label></li>`).join('')}</ul><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="dexp-go" data-act="dexpgo"></button></div>`}
+function syncDexp(){const n=Object.values(dexp).filter(Boolean).length;const g=$('#dexp-go');if(g){g.textContent=n?`Export (${n})`:'Export';g.disabled=!n}}
+const csvQ=v=>{v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csvOut=(head,rows)=>'\ufeff'+[head,...rows].map(r=>r.map(csvQ).join(',')).join('\r\n');
+function summaryCSV(ws,per){return csvOut(['Wall','Status','Social posts','Guest submissions','Approved','Hidden by you','Hidden by filters','Waiting for review','Live time'],ws.map(w=>{const x=reportStats(w,per);return [w.name,statusName(w),x.social.length,x.guest.length,x.cnt.approved,x.hidMan,x.hidAuto,x.cnt.pending,x.dur]}))}
+function postsCSVMulti(ws,per){const rows=[];ws.forEach(w=>{const x=reportStats(w,per);x.social.concat(x.guest).forEach(p=>rows.push([w.name,isoDT(p.time),SRCNAME(p.source),p.author||'',p.handle||'',p.text||'',stLabel(p),p.status==='blocked'||p.status==='hidden'?(p.reason||''):'',p.likes||'',p.rating||'',(p.contact&&p.contact.email)||'',(p.contact&&p.contact.phone)||'']))});return csvOut(['Wall','Submitted','Source','Author','Username','Post','Status','Reason','Likes','Rating','Email','Phone'],rows)}
+function guestCSVMulti(ws,per){const rows=[];ws.forEach(w=>{reportStats(w,per).guest.forEach(p=>rows.push([w.name,isoDT(p.time),gCell('name',p),gCell('email',p),gCell('phone',p),gCell('description',p),gType(p),gStatus(p),p.status==='blocked'?(p.reason||''):'']))});return csvOut(['Wall','Submitted','Name','Email','Contact','Message','Content type','Status','Reason'],rows)}
+async function runDashExport(){const ws=dashScope(),per=dash.rp||'all',ev=slug(curEvent().name),files=[];
+ if(dexp.summary)files.push([`${ev}-walls-summary-${per}.csv`,new Blob([summaryCSV(ws,per)],{type:'text/csv'})]);
+ if(dexp.posts)files.push([`${ev}-posts-${per}.csv`,new Blob([postsCSVMulti(ws,per)],{type:'text/csv'})]);
+ if(dexp.guests)files.push([`${ev}-guest-submissions-${per}.csv`,new Blob([guestCSVMulti(ws,per)],{type:'text/csv'})]);
+ if(dexp.pdf)ws.forEach(w=>{try{files.push([`${slug(w.name)}-report-${per}.pdf`,buildReportPDF(w,per)])}catch(e){}});
+ closeDialog(true);for(let i=0;i<files.length;i++){await saveFile(files[i][0],files[i][1],files.length>1?`Exported ${i+1} of ${files.length}`:'Export saved');if(i<files.length-1)await new Promise(r=>setTimeout(r,400))}}
 /* ---------- editor ---------- */
 const ed={repPeriod:'all',repView:'overview',q:'',modSrc:'all',formPrev:false,area:'content',page:'',editId:null,tab:'panel',modTab:'pending',modQ:'',sel:new Set(),annPrev:null,ptKey:''};
 function renderEditor(){const w=W();
- if(U.id!==w.id){U={undo:[],redo:[],key:null,t:0,id:w.id};ed.area=w.status==='live'?'live':w.status==='past'?'reports':'content';ed.page='';ed.editId=null;ed.sel=new Set();ed.modTab='pending'}
+ if(U.id!==w.id){U={undo:[],redo:[],key:null,t:0,id:w.id};ed.area=isLive(w)?'live':w.status==='past'?'reports':'content';ed.page='';ed.editId=null;ed.sel=new Set();ed.modTab='pending'}
  ed.annPrev=null;ed.featPrev=null;ed.formPrev=false;ed.ptKey='';ed.q='';
  app.innerHTML=`<div class="editor" id="editor" data-tab="${ed.tab}">
- <header class="ebar"><button class="btn ghost" data-act="nav" data-val="walls" aria-label="Back to your walls">${ico('back')}<span class="hide-s">Your walls</span></button>
+ <header class="ebar"><button class="btn ghost" data-act="nav" data-val="walls" aria-label="Back to the event">${ico('back')}<span class="hide-s evbk">${esc(evLabel())}</span></button>
   <div class="ename"><input type="text" id="wname" class="nameinput" aria-label="Wall name" value="${esc(w.name)}"><span id="wstatus"></span></div>
   <div class="eright"><button class="iconbtn" id="undo" data-act="undo" aria-label="Undo" title="Undo (Ctrl+Z)">${ico('undo')}</button><button class="iconbtn" id="redo" data-act="redo" aria-label="Redo" title="Redo">${ico('redo')}</button><span class="sep"></span><button class="btn" id="histbtn" data-act="page" data-area="live" data-val="history" aria-label="Version history" title="Version history" hidden>${ico('history','sm')}<span class="hide-s">History</span></button><button class="btn primary" id="golive" data-act="golive">Go live</button></div></header>
  <div class="ebody">
@@ -1793,7 +2012,7 @@ function renderEditor(){const w=W();
    <button class="ri" id="railLive" data-act="area" data-val="live" hidden>${ico('antenna')}<span>Live</span></button>
    <button class="ri" data-act="area" data-val="content">${ico('layers')}<span>Content</span></button>
    <button class="ri" data-act="area" data-val="customize">${ico('palette')}<span>Customize</span></button>
-   <button class="ri" id="railReports" data-act="area" data-val="reports" hidden>${ico('chart')}<span>Reports</span></button>
+   <button class="ri" id="railReports" data-act="area" data-val="reports" hidden><span class="rpulse" aria-hidden="true"></span>${ico('chart')}<span>Reports</span></button>
    <button class="ri mobonly" data-act="tab" data-val="preview">${ico('monitor')}<span>Preview</span></button>
    ${railFootHTML()}
   </nav>
@@ -1809,13 +2028,17 @@ function renderEditor(){const w=W();
  if(ed.focusName){ed.focusName=false;const n=$('#wname');if(n){n.focus();n.select()}}}
 function renderPtool(){const w=W();if(!w||view!=='editor')return;const s=w.config.screen;const key=s.preset+'|'+((ed.annPrev||ed.featPrev||ed.formPrev)?'p':'')+'|'+w.status;const box=$('#ptool');
  if(key!==ed.ptKey){ed.ptKey=key;const a=(ed.annPrev||ed.featPrev||ed.formPrev)||null;
-  box.innerHTML=`<span class="ptitle"><h2>Wall</h2>${w.status==='live'?'<span class="tag live"><i class="dot"></i>Live</span>':''}</span><button class="btn sm backpanel" data-act="tab" data-val="panel">${ico('back','sm')} Settings</button>
+  box.innerHTML=`<span class="ptitle"><h2>Wall</h2>${w.status==='live'?'<span class="tag live"><i class="dot"></i>Live</span>':w.status==='paused'?'<span class="tag warn">Paused</span>':''}</span><button class="btn sm backpanel" data-act="tab" data-val="panel">${ico('back','sm')} Settings</button>
   <label class="sr" for="screen">Screen shape</label><select id="screen" class="screensel">${Object.entries(SCREENS).map(([k,v])=>`<option value="${k}" ${s.preset===k?'selected':''}>${v[0]}</option>`).join('')}</select>
   ${s.preset==='custom'?`<span class="dims"><label class="sr" for="cw">Width</label><input type="number" id="cw" min="1" max="64" value="${s.w}"><span aria-hidden="true">:</span><label class="sr" for="ch">Height</label><input type="number" id="ch" min="1" max="64" value="${s.h}"></span>`:''}
   ${a?`<button class="btn sm primary" data-act="stopprev">${ico('x','sm')} Stop preview</button>`:''}
   <button class="btn sm icononly" data-act="livefull" aria-label="Full screen" title="Full screen">${ico('expand','sm')}</button>`}
  else{const sel=$('#screen');if(sel)sel.value=s.preset;const cw=$('#cw'),ch=$('#ch');if(cw&&document.activeElement!==cw)cw.value=s.w;if(ch&&document.activeElement!==ch)ch.value=s.h}}
-function renderChrome(){const w=W();if(!w||view!=='editor')return;$('#wstatus').innerHTML=w.status==='live'?'':w.status==='past'?'<span class="tag">Past</span>':'<span class="tag">Draft</span>';{const g=$('#golive'),live=w.status==='live',pend=pendingUpdate(w);g.dataset.act=live?'updatewall':'golive';g.textContent=live?(pend&&pendingCount(w)>1?'Update wall ('+pendingCount(w)+')':'Update wall'):w.status==='past'?'Reopen wall':'Go live';g.disabled=live&&!pend;g.title=live?(pend?'Publish your changes to the live wall':'No changes to publish'):''}$('#undo').disabled=!U.undo.length;$('#redo').disabled=!U.redo.length;{const lv=w.status==='live',pa=w.status==='past';const rl=$('#railLive');if(rl)rl.hidden=!lv;const rr=$('#railReports');if(rr)rr.hidden=!pa;const hb=$('#histbtn');if(hb)hb.hidden=!lv;const pb=$('#railPostsBadge');if(pb){const pn=counts(w).pending;pb.textContent=pn;pb.hidden=!pn}if(!lv&&ed.area==='live'){ed.area=pa?'reports':'content';ed.page=''}if(!pa&&ed.area==='reports'){ed.area=lv?'live':'content';ed.page=''}}renderRail();renderPtool()}
+function renderChrome(){const w=W();if(!w||view!=='editor')return;
+ $('#wstatus').innerHTML=(w.status==='live'||w.status==='paused')?'':w.status==='past'?'<span class="tag">Past</span>':'<span class="tag">Draft</span>';
+ {const g=$('#golive'),act=isLive(w),pend=pendingUpdate(w),pz=w.status==='paused';g.dataset.act=act?'updatewall':'golive';g.textContent=act?(pend&&pendingCount(w)>1?'Update wall ('+pendingCount(w)+')':'Update wall'):w.status==='past'?'Reopen wall':'Go live';g.disabled=act&&!pend;g.title=act?(pend?'Publish your changes to the live wall':'No changes to publish'):'';g.classList.add('primary')}
+ $('#undo').disabled=!U.undo.length;$('#redo').disabled=!U.redo.length;
+ {const act=isLive(w),pa=w.status==='past';const rl=$('#railLive');if(rl)rl.hidden=!act;const rr=$('#railReports');if(rr){rr.hidden=!pa;rr.classList.toggle('pulsing',pa&&!w.reportSeen)}const hb=$('#histbtn');if(hb)hb.hidden=!act;const pb=$('#railPostsBadge');if(pb){const pn=counts(w).pending;pb.textContent=pn;pb.hidden=!pn}if(!act&&ed.area==='live'){ed.area='content';ed.page=''}if(!pa&&ed.area==='reports'){ed.area=act?'live':'content';ed.page=''}}renderRail();renderPtool()}
 /* ---------- export ---------- */
 const expState={wall:true,guests:false,posts:false};
 const EXPROWS=[['wall','Wall report','PDF · posts, review outcomes and featured timing'],['guests','Guest submissions','CSV · every submission with contact details'],['posts','Posts','CSV · all collected social and guest posts with their status']];
@@ -1894,12 +2117,12 @@ function reportStats(w,period){const r=periodRange(period),c=w.config;const post
  const gHidden=guest.filter(p=>p.status==='hidden'||p.status==='blocked').length,gPending=guest.filter(p=>p.status==='pending').length;
  let dur,durSub,liveMs=0;const now=Date.now();
  if(!w.liveAt||w.status==='draft'){dur='Not live yet';durSub='Go live to start the clock'}
- else{const end=w.endedAt||now;const ov=period==='all'?end-w.liveAt:Math.max(0,Math.min(end,r[1])-Math.max(w.liveAt,r[0]));liveMs=ov;dur=ov>0?fmtDur(ov):'Not live';durSub=period==='all'?(w.status==='live'?'Live now':'Ended '+rel(w.endedAt||w.updated)):(ov>0?'Live during this period':'Wasn’t live in this period')}
+ else{const end=w.endedAt||now;const pauseMs=(w.pausedMs||0)+(w.status==='paused'&&w.pausedAt?now-w.pausedAt:0);const ov=period==='all'?Math.max(0,end-w.liveAt-pauseMs):Math.max(0,Math.min(end,r[1])-Math.max(w.liveAt,r[0]));liveMs=ov;dur=ov>0?fmtDur(ov):'Not live';durSub=period==='all'?(w.status==='live'?'Live now':'Ended '+rel(w.endedAt||w.updated)):(ov>0?'Live during this period':'Wasn’t live in this period')}
  const nets=NETWORKS.map(n=>({n,c:social.filter(p=>p.source===n).length}));
  const sources=[...NETWORKS,'Audience'].map(n=>({n,c:posts.filter(p=>p.source===n).length}));
  const trend=trendFor(social,r,period);
  const plan=buildPlan(w,{});const rot=plan.pages.length*c.layout.interval;const grid=c.layout.type==='grid';
- const feats=c.featured.filter(f=>featOk(f)).map(f=>{let timing,appear='';const pinG=f.rule==='pinned'&&(f.kind==='half'||f.kind==='full'||grid);
+ const feats=c.featured.filter(f=>featOk(f)).map(f=>{let timing,appear='';const pinG=ruleOf(f)==='pinned'&&(f.kind==='half'||f.kind==='full'||grid);
   if(!f.on)timing='Off';
   else if(!liveMs)timing=(w.status==='draft'||!w.liveAt)?'Not live yet':'Not live';
   else if(plan.mv==='static'&&!pinG)timing='Not shown while held still';
@@ -1907,7 +2130,7 @@ function reportStats(w,period){const r=periodRange(period),c=w.config;const post
   else{const liveSec=liveMs/1000;let secs,n=0;if(pinG){secs=liveSec}else if(f.rule==='repeat'){n=Math.floor(liveSec/(f.minutes*60));secs=n*c.layout.interval}else{n=Math.floor(liveSec/Math.max(1,plan.cycleSec));secs=n*c.layout.interval}
    timing=secs<1?'None yet':fmtDur(secs*1000);appear=pinG?'Always on screen':`${n} ${n===1?'appearance':'appearances'}`}
   return {name:featName(f),on:!!f.on,timing,appear}});
- return {r,posts,social,guest,cnt,hidMan,hidAuto,decided,rate,socialOn:on(social),guestOn:on(guest),visits,subRate,unique,gHidden,gPending,dur,durSub,nets,sources,trend,feats}}
+ return {r,posts,social,guest,cnt,hidMan,hidAuto,decided,rate,socialOn:on(social),guestOn:on(guest),visits,subRate,unique,gHidden,gPending,dur,durSub,nets,sources,trend,feats,liveMs}}
 const fmtDT=ts=>{const d=new Date(ts);return d.toLocaleDateString([],{month:'short',day:'numeric'})+', '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};
 const isoDT=ts=>{const d=new Date(ts),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
 const gType=p=>p.type==='video'?'Video':imgSrc(p.img)&&(p.text||'').trim()?'Photo + text':imgSrc(p.img)?'Photo':'Text';
@@ -1928,7 +2151,7 @@ function pieHTML(items){const tot=items.reduce((a,x)=>a+x.c,0);if(!tot)return '<
  const R=82,C=90,live=items.filter(x=>x.c);let a=-Math.PI/2;const pt=ang=>[C+R*Math.cos(ang),C+R*Math.sin(ang)];
  const slices=live.map(x=>{const lbl=`${SRCLBL(x.n)}: ${x.c} (${Math.round(x.c/tot*100)}%)`;if(live.length===1)return `<circle cx="${C}" cy="${C}" r="${R}" fill="${SRC[x.n].c}"><title>${esc(lbl)}</title></circle>`;const sw=x.c/tot*2*Math.PI;const p0=pt(a),p1=pt(a+sw);a+=sw;return `<path class="pieslice" d="M${C} ${C} L${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${R} ${R} 0 ${sw>Math.PI?1:0} 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} Z" fill="${SRC[x.n].c}"><title>${esc(lbl)}</title></path>`});
  return `<div class="pieWrap"><svg class="pie" viewBox="0 0 180 180" role="img" aria-label="Source content: ${esc(items.map(x=>SRCLBL(x.n)+' '+x.c).join(', '))}">${slices.join('')}</svg><div class="pleg">${items.map(x=>`<div class="prow"><i class="pdot" style="background:${SRC[x.n].c}"></i><span>${SRCLBL(x.n)}</span><b>${x.c}</b><small>${Math.round(x.c/tot*100)}%</small></div>`).join('')}</div></div>`}
-function renderReport(w){return ed.repView==='guests'?renderGuests(w):renderOverview(w)}
+function renderReport(w){if(w.status==='past'&&!w.reportSeen){w.reportSeen=true;save();renderChrome()}return ed.repView==='guests'?renderGuests(w):renderOverview(w)}
 /*unused*/const repLive=()=>W().status==='live'?`<small class="upd">Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small><button class="btn sm" data-act="reprefresh">${ico('refresh','sm')} Refresh</button>`:'';
 const repCtl=(extra)=>`<div class="repctl"><label class="sr" for="reppd">Time period</label><select id="reppd">${PERIODS.map(([k,l])=>`<option value="${k}" ${ed.repPeriod===k?'selected':''}>${l}</option>`).join('')}</select>${extra}</div>`;
 function renderOverview(w){const st=reportStats(w,ed.repPeriod);const decidedAll=st.decided+st.cnt.pending;
@@ -1980,7 +2203,7 @@ function buildReportPDF(w,period){const st=reportStats(w,period),F=w.config.audi
  const page=()=>{P.add();y=M};const ensure=h=>{if(y+h>PH-M)page()};const fit=(t,wd,sz)=>{t=String(t==null?'':t).replace(/\s+/g,' ');const mx=Math.max(3,Math.floor(wd/(sz*0.5)));return t.length>mx?t.slice(0,mx-3)+'...':t};
  const h2=t=>{ensure(40);P.text(M,y+13,t,13,true,INK);y+=26};
  page();P.text(M,y+16,'Walls report',22,true,INK);y+=32;
- P.text(M,y+4,`${w.name}  |  ${w.status==='live'?'Live':w.status==='past'?'Past':'Draft'}`,11,false,MUT);y+=16;
+ P.text(M,y+4,`${w.name}  |  ${statusName(w)}`,11,false,MUT);y+=16;
  P.text(M,y+4,`Time period: ${periodLabel(period)}   |   Generated ${new Date().toLocaleString()}`,9.5,false,MUT);y+=24;
  const kw=(PW-2*M-24)/3;[['Social posts',st.social.length,`${st.socialOn} on the wall`],['Guest submissions',st.guest.length,`${st.guestOn} on the wall`],['Wall duration',st.dur,st.durSub]].forEach((k,i)=>{const x=M+i*(kw+12);P.rect(x,y,kw,66,CARD);P.text(x+12,y+19,k[0],9.5,false,MUT);P.text(x+12,y+44,fit(k[1],kw-24,String(k[1]).length>10?15:22),String(k[1]).length>10?15:22,true,INK);P.text(x+12,y+59,fit(k[2],kw-24,8.5),8.5,false,MUT)});y+=86;
  h2('Post review');[['Approved',st.cnt.approved],['Hidden by you',st.hidMan],['Hidden by filters',st.hidAuto],['Waiting for review',st.cnt.pending]].forEach(([l,v])=>{P.text(M,y+9,l,10,false,INK);P.text(M+160,y+9,String(v),10,true,INK);y+=15});
@@ -2070,7 +2293,7 @@ function sourcesUI(w){const c=w.config;const m=c.moderation;
  ${c.collect.terms.length?'':'<div class="note warn">Add at least one hashtag or mention. Until then, no posts are collected from Instagram, X or LinkedIn.</div>'}
  <p class="hint">Google Reviews collects from your business location, so hashtags and mentions don’t apply to it.</p>
  ${H('modmode','sect','Social post moderation')}
- ${optRadio('moderation.mode','manual','Manual only','Every new post waits for your approval.',m.mode)}${optRadio('moderation.mode','auto','Automatic','New posts go straight to the wall. Hidden words and profanity are still filtered out.',m.mode)}
+ ${optRadio('moderation.mode','manual','Manual only','Every new post waits for your approval.',m.mode)}${optRadio('moderation.mode','ai','AI moderation','Checks each new post against your event context. Clear posts go to the wall, risky ones are hidden and the rest wait for you.',m.mode)}${m.mode==='ai'?ctxField():''}
  ${H('filters','sect','Collection filters')}
  ${H('words','sub','Hide social posts using these words'+tip('Applies to social posts. Matching posts are moved to Hidden with the reason shown.'))}
  ${tagField('newword','Add a word to hide','Type a word or phrase, then press Enter',m.words,'rmword',()=>'')}
@@ -2081,11 +2304,12 @@ const FKIND_L={post:'Post in wall',half:'Half featured screen',full:'Full featur
 const FKINDS=[['post','Post in wall','A featured card that shows with your posts.'],['half','Half featured screen','Takes one half of the wall while posts stay in the other half.'],['full','Full featured screen','Takes over the whole screen.']];
 const KDIAG={post:'<svg viewBox="0 0 84 47"><rect width="84" height="47" rx="5" fill="#1b2440"/><rect x="6" y="6" width="22" height="16" rx="2" fill="#4a557d"/><rect x="31" y="6" width="22" height="16" rx="2" fill="#f3b63f"/><rect x="56" y="6" width="22" height="16" rx="2" fill="#4a557d"/><rect x="6" y="25" width="22" height="16" rx="2" fill="#4a557d"/><rect x="31" y="25" width="22" height="16" rx="2" fill="#4a557d"/><rect x="56" y="25" width="22" height="16" rx="2" fill="#4a557d"/></svg>',half:'<svg viewBox="0 0 84 47"><rect width="84" height="47" rx="5" fill="#1b2440"/><rect x="42" y="0" width="42" height="47" fill="#f3b63f"/><rect x="5" y="6" width="15" height="14" rx="2" fill="#4a557d"/><rect x="22" y="6" width="15" height="14" rx="2" fill="#4a557d"/><rect x="5" y="24" width="15" height="14" rx="2" fill="#4a557d"/><rect x="22" y="24" width="15" height="14" rx="2" fill="#4a557d"/></svg>',full:'<svg viewBox="0 0 84 47"><rect width="84" height="47" rx="5" fill="#f3b63f"/><rect x="10" y="30" width="40" height="5" rx="2" fill="#1b2440" opacity=".75"/><rect x="10" y="20" width="26" height="7" rx="2" fill="#1b2440"/></svg>'};
 const featKindPanel=()=>`<div class="fklist">${FKINDS.map(([k,t,d])=>`<button type="button" class="fkopt" data-act="addfeatkind" data-val="${k}"><span class="kdiag" aria-hidden="true">${KDIAG[k]}</span><span class="fktxt"><strong>${t}</strong><small>${d}</small></span></button>`).join('')}</div>`;
-const WHEN={post:[['cycle','Once per rotation','Takes over the screen once after all posts have shown.'],['pinned','Pinned card','A fixed card in every grid screen. Only one card can be pinned. Other layouts show it as a spotlight.'],['repeat','Repeat every few minutes','Returns as a spotlight on a schedule.']],
- half:[['pinned','Pinned','Keeps this half screen on the wall next to your posts.'],['cycle','Rotation','Rotates between your feed screens and this half screen.'],['repeat','Repeat','Loops back to this half screen every few minutes.']],
- full:[['pinned','Pinned','Keeps this full screen on the wall. Posts are hidden while it is pinned.'],['cycle','Rotation','Rotates between your feed screens and this full screen.'],['repeat','Repeat','Loops back to this full screen every few minutes.']]};
-const ruleLabel=f=>(f.kind||'post')==='post'?(f.rule==='repeat'?'Every '+f.minutes+' min':({cycle:'Once per rotation',pinned:'Pinned',repeat:'Repeats'})[f.rule]):f.rule==='repeat'?'Repeat · every '+f.minutes+' min':f.rule==='pinned'?'Pinned':'Rotation';
-function whenBlock(b,f,kind){return `<div class="sect">When it appears</div>${WHEN[kind].map(([v,t,d])=>optRadio(b+'.rule',v,t,d,f.rule)).join('')}${f.rule==='repeat'?`<div class="field"><label for="f-${b}.minutes">Minutes between appearances</label><select id="f-${b}.minutes" data-path="${b}.minutes" data-kind="num">${[1,2,5,10,15].map(x=>`<option ${x===f.minutes?'selected':''}>${x}</option>`).join('')}</select><p class="hint">The preview shortens long gaps so you can see it.</p></div>`:''}`}
+const WHEN={post:[['pinned','Pinned card','A fixed card in every grid screen. Only one card can be pinned. Other layouts show it as a spotlight.'],['repeat','Repeat every few minutes','Returns as a spotlight on a schedule.']],
+ half:[['pinned','Pinned','Keeps this half screen on the wall next to your posts.'],['repeat','Repeat','Loops between your feed screens and this half screen, returning every few minutes.']],
+ full:[['pinned','Pinned','Keeps this full screen on the wall. Posts are hidden while it is pinned.'],['repeat','Repeat','Loops between your feed screens and this full screen, returning every few minutes.']]};
+const ruleOf=f=>f.rule==='cycle'?'repeat':f.rule;
+const ruleLabel=f=>ruleOf(f)==='repeat'?'Repeat · every '+f.minutes+' min':'Pinned';
+function whenBlock(b,f,kind){return `<div class="sect">When it appears</div>${WHEN[kind].map(([v,t,d])=>optRadio(b+'.rule',v,t,d,ruleOf(f))).join('')}${ruleOf(f)==='repeat'?`<div class="field"><label for="f-${b}.minutes">Minutes between appearances</label><select id="f-${b}.minutes" data-path="${b}.minutes" data-kind="num">${[1,2,5,10,15].map(x=>`<option ${x===f.minutes?'selected':''}>${x}</option>`).join('')}</select><p class="hint">The preview shortens long gaps so you can see it.</p></div>`:''}`}
 function halfPicker(path,cur,c){const horiz=ratioOf(c)>=1.2;const opt=(v,l,sub)=>`<button type="button" class="hopt" data-act="set" data-path="${path}" data-val="${v}" aria-pressed="${cur===v}"><span class="hdiag ${horiz?'h':'v'} ${v}" aria-hidden="true"><i></i></span><strong>${l}</strong><small>${sub}</small></button>`;
  return `<div class="sect">How it appears</div><div class="hchoices">${opt('first','First half',horiz?'Left side':'Top')}${opt('rear','Rear half',horiz?'Right side':'Bottom')}</div>`}
 function featuredUI(w){const c=w.config,list=c.featured;if(ed.featAdd)return featKindPanel();
@@ -2123,7 +2347,7 @@ function audienceUI(w){const a=w.config.audience;const q=qrSVG(guestURL());
  ${H('link','sect','QR code and guest link')}
  <div class="qrmini"><div class="qrthumb">${q||'<div class="note" style="margin:0">Loading…</div>'}</div><div class="qrside"><div class="urlrow"><input type="text" readonly value="${esc(guestURL())}" aria-label="Guest form link" onfocus="this.select()"><button class="btn sm" data-act="copylink">${ico('copy','sm')} Copy</button></div><button class="btn sm" data-act="dlqr">${ico('download','sm')} Download QR code</button></div></div>
  ${H('gmod','sect','Guest post moderation')}
- ${optRadio('audience.moderation.mode','manual','Manual only','Every guest post waits for your approval.',a.moderation.mode)}${optRadio('audience.moderation.mode','auto','Automatic','Guest posts go straight to the wall unless they contain a blocked word. Words are checked, photos are not.',a.moderation.mode)}
+ ${optRadio('audience.moderation.mode','manual','Manual only','Every guest post waits for your approval.',a.moderation.mode)}${optRadio('audience.moderation.mode','ai','AI moderation','Checks each guest post against your event context. Clear posts go to the wall, risky ones are hidden and the rest wait for you.',a.moderation.mode)}${a.moderation.mode==='ai'?ctxField():''}
  ${H('gwords','sub','Don’t allow posts with these words'+tip('Guest posts with these words go to Hidden with the reason shown. Profanity follows the switch in Social sources.'))}
  ${tagField('newgword','Add a word guests can’t use','Type a word or phrase, then press Enter',a.moderation.words,'rmgword',()=>'')}
  ${H('fields','sect','Form fields')}<p class="hint" style="margin-top:0">Turn fields on or off and rename them. Guests see these names.</p><button class="btn" data-act="formprev" style="width:100%;margin-bottom:8px">${ico('eye','sm')} ${ed.formPrev?'Stop previewing':'Preview form'}</button>
@@ -2191,21 +2415,70 @@ function searchUI(q,w){const ql=q.toLowerCase(),toks=ql.split(/\s+/).filter(Bool
  return html}
 
 /* moderation */
-const modCounts=w=>counts({posts:w.posts.filter(p=>msrcOk(ed.modSrc,p))});
-const ph0=()=>ed.onSub||'now';
-function modList(w){const t=ed.modTab,q=ed.modQ.trim().toLowerCase();const phase=t==='approved'?postPhase(w):null;const out=w.posts.filter(p=>(t==='pending'?p.status==='pending':t==='approved'?(p.status==='approved'&&phase[p.id]===ph0()):(p.status==='hidden'||p.status==='blocked'))&&(msrcOk(ed.modSrc,p))&&(!q||(p.author+' '+p.text+' '+p.source).toLowerCase().includes(q)));return out.sort((a,b)=>ph0()==='done'&&t==='approved'?((w.shown||{})[b.id]||0)-((w.shown||{})[a.id]||0):b.time-a.time)}
+/* ---------- Posts: filters and AI moderation ---------- */
+const engLevel=p=>p.rating?(p.rating>=4?'high':p.rating>=3?'medium':'low'):((p.likes||0)>=100?'high':(p.likes||0)>=20?'medium':'low');
+const dateOk=(p,k)=>{if(!k||k==='any')return true;const n=Date.now(),t=p.time||0,d=new Date(),st=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();if(k==='hour')return n-t<36e5;if(k==='today')return t>=st;if(k==='yesterday')return t>=st-864e5&&t<st;if(k==='week')return n-t<6048e5;if(k==='month')return n-t<2592e6;return true};
+const postFilterOk=(p,f)=>msrcOk(f.src,p)&&dateOk(p,f.date)&&(f.eng==='any'||engLevel(p)===f.eng)&&(f.lang==='any'||(p.lang||'English')===f.lang)&&(f.sent==='any'||(p.sentiment||'Neutral')===f.sent);
+const edF=()=>({src:ed.modSrc,date:ed.modDate||'any',eng:ed.modEng||'any',lang:ed.modLang||'any',sent:ed.modSent||'any'});
+const dashF=()=>({src:dash.msrc,date:dash.mdate||'any',eng:dash.meng||'any',lang:dash.mlang||'any',sent:dash.msent||'any'});
+const fltActive=f=>f.src!=='all'||f.date!=='any'||f.eng!=='any'||f.lang!=='any'||f.sent!=='any';
+function filterBarHTML(f,ctx,posts){const one=(key,opts,cur,label)=>`<div class="mflt"><label class="sr" for="flt-${ctx}-${key}">${label}</label><select id="flt-${ctx}-${key}" data-flt="${key}" data-ctx="${ctx}" class="${cur!==opts[0][0]?'on':''}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+ const langs=[...new Set(posts.map(p=>p.lang||'English'))].sort();
+ return `<div class="mfilters" role="group" aria-label="Filters"><div class="mflt"><label class="sr" for="flt-${ctx}-src">Source</label><select id="flt-${ctx}-src" data-flt="src" data-ctx="${ctx}" class="${f.src!=='all'?'on':''}">${srcOptions(f.src,posts)}</select></div>${one('date',[['any','Any time'],['hour','Last hour'],['today','Today'],['yesterday','Yesterday'],['week','Last 7 days'],['month','Last 30 days']],f.date,'Date')}${one('eng',[['any','Any engagement'],['high','High engagement'],['medium','Medium engagement'],['low','Low engagement']],f.eng,'Engagement level')}${one('lang',[['any','Any language'],...langs.map(l=>[l,l])],f.lang,'Language')}${one('sent',[['any','Any sentiment'],['Positive','Positive'],['Neutral','Neutral'],['Negative','Negative']],f.sent,'Sentiment')}${fltActive(f)?`<button type="button" class="linkbtn" data-act="clrflt" data-ctx="${ctx}">Clear filters</button>`:''}</div>`}
+const modCounts=w=>counts({posts:w.posts.filter(p=>postFilterOk(p,edF()))});
+function modList(w){const t=ed.modTab,q=ed.modQ.trim().toLowerCase(),f=edF();return w.posts.filter(p=>(t==='pending'?p.status==='pending'&&(!ed.aiFocus||ed.aiFocus.has(p.id)):t==='approved'?p.status==='approved':(p.status==='hidden'||p.status==='blocked'))&&postFilterOk(p,f)&&(!q||(p.author+' '+p.text+' '+p.source).toLowerCase().includes(q))).sort((a,b)=>b.time-a.time)}
+/* the judge: Claude when it is available, built-in checks otherwise */
+const AIL={approve:'Recommended to approve',review:'Needs review',hide:'Suggested to hide'};
+const SPAMRX=/(https?:\/\/|www\.|bit\.ly|buy now|click here|dm me|giveaway|promo code|follow (for|4) follow|earn \$|free (gift|iphone|crypto|followers)|crypto|\b\d{2,}% off)/i;
+const NEGRX=/\b(terrible|awful|worst|refund|disgusting|rude|scam|waste of|unsafe|boring|disappoint\w*|complain\w*|horrible|hate)\b/i;
+const STOPW=new Set('the and for with that this from your you are our will about into have has more than they them what when where which while after before just over under very also been were was its not no never avoid exclude hide without keep show posts post mentions mention please'.split(' '));
+function ctxTerms(ctx){const want=[],avoid=[];String(ctx||'').split(/[.\n;]+/).forEach(seg=>{const s=seg.trim().toLowerCase();if(!s)return;const neg=/\b(avoid|exclude|hide|without|no|not|never|don't|dont)\b/.test(s);const ws=(s.match(/[a-z0-9#@][a-z0-9#@'-]{3,}/g)||[]).filter(x=>!STOPW.has(x));(neg?avoid:want).push(...ws)});return {want:[...new Set(want)],avoid:[...new Set(avoid)]}}
+function localJudge(p,ctx,c){const txt=String(p.text||''),t=txt+' '+String(p.author||''),low=t.toLowerCase();const mw=((p.source==='Audience'?c.audience.moderation.words:c.moderation.words)||[]);
+ const h=wordHit(t,mw);if(h)return {v:'hide',r:'Contains a hidden word ('+h+')',hard:true};
+ if(wordHit(t,PROF))return {v:'hide',r:'Profanity',hard:true};
+ if(SPAMRX.test(low))return {v:'hide',r:'Looks like spam or an advert'};
+ const T=ctxTerms(ctx);const av=T.avoid.find(x=>low.includes(x));if(av)return {v:'review',r:'Mentions “'+av+'”, which you asked to avoid'};
+ if(p.rating&&p.rating<=2)return {v:'review',r:'Low review rating'};
+ if((p.sentiment||'')==='Negative'||NEGRX.test(low))return {v:'review',r:'Negative tone. Check it before it goes on screen'};
+ const letters=txt.replace(/[^A-Za-z]/g,'');if(letters.length>14&&letters.replace(/[^A-Z]/g,'').length/letters.length>.75)return {v:'review',r:'Written in capitals'};
+ if(/\?/.test(txt)&&p.source==='Audience')return {v:'review',r:'Looks like a question for your team'};
+ if(T.want.length&&!T.want.some(x=>low.includes(x))&&!/[#@]\w/.test(txt)&&(p.likes||0)<20&&txt.trim().length<24)return {v:'review',r:'Short and not clearly about your event'};
+ return {v:'approve',r:p.sentiment==='Positive'?'Positive and on topic':'On topic and safe to show'}}
+async function aiJudge(posts,ctx,c){const local=()=>{const m={};posts.forEach(p=>{m[p.id]=localJudge(p,ctx,c)});return m};
+ let sample=null;try{if(window.claude&&claude.use)sample=await claude.use('sample')}catch(e){}
+ if(!sample)return {map:local(),by:'local',noAI:true};const out={};let ok=false;
+ for(let i=0;i<posts.length;i+=25){const chunk=posts.slice(i,i+25).map(p=>({id:p.id,source:p.source,author:p.author,text:String(p.text||'').slice(0,280),language:p.lang||'English',sentiment:p.sentiment||'Neutral',likes:p.likes||0,rating:p.rating||null}));
+  const ask=`You moderate a live social wall shown on a big screen at an event.\nEvent context: ${ctx||'(none given)'}\n\nFor every post decide one verdict:\n- approve: on topic, friendly and safe to show on a big screen\n- review: ambiguous, negative, a question, a complaint, or possibly off topic\n- hide: spam, an advert, abuse, profanity or clearly inappropriate\n\nReturn ONLY a JSON array with one object per post, no markdown: [{"id":"...","verdict":"approve|review|hide","reason":"at most 10 words"}]\n\nPosts:\n${JSON.stringify(chunk)}`;
+  try{const r=await sample(ask,{modelTier:'quick',cache:false});const m=/\[[\s\S]*\]/.exec(r.text||'');if(m){JSON.parse(m[0]).forEach(x=>{if(x&&x.id!=null&&['approve','review','hide'].includes(x.verdict))out[String(x.id)]={v:x.verdict,r:String(x.reason||'').slice(0,120)}});ok=true}}catch(e){}}
+ const map={};posts.forEach(p=>{const lj=localJudge(p,ctx,c);map[p.id]=lj.hard?lj:(out[p.id]||lj)});return {map,by:ok?'ai':'local',noAI:false}}
+const aiBadge=p=>p.ai&&p.status==='pending'?`<div class="aitag ${p.ai.v}" title="${esc(p.ai.r)}"><i></i><span>${AIL[p.ai.v]}</span>${p.ai.r?`<small>${esc(p.ai.r)}</small>`:''}</div>`:'';
+const ai={step:'ctx',ctx:'',map:{},ids:[],by:'',noAI:false,n:0};
+function aiHTML(){const w=W();const head=`<div class="pophead"><strong>AI moderation</strong><button class="iconbtn" data-act="closepop" aria-label="Close">${ico('x','sm')}</button></div>`;
+ if(ai.step==='busy')return head+`<div class="pa-busy"><span class="spin"></span> Reading ${ai.n} ${ai.n===1?'post':'posts'}…</div>`;
+ if(ai.step==='res'){const rows=ai.ids.map(id=>w.posts.find(p=>p.id===id)).filter(p=>p&&p.status==='pending'&&ai.map[p.id]);
+  const grp=(v,cta,cls)=>{const g=rows.filter(p=>ai.map[p.id].v===v);return `<section class="aigrp ${v}"><div class="aigh"><span class="aidot"></span><strong>${AIL[v]}</strong><span class="cnt">${g.length}</span></div>${g.length?`<ul class="aiitems">${g.slice(0,3).map(p=>`<li><b>${esc(p.author)}</b> ${esc(String(p.text||'').slice(0,70))}<small>${esc(ai.map[p.id].r)}</small></li>`).join('')}</ul>${g.length>3?`<small class="aimore">+${g.length-3} more</small>`:''}<button class="btn sm ${v==='approve'?'primary':''}" data-act="${cls}">${cta} ${g.length} ${g.length===1?'post':'posts'}</button>`:'<small class="aimore">None</small>'}</section>`};
+  return head+(rows.length?`<div class="aires">${grp('approve','Approve','aiapprove')}${grp('review','Review','aireview')}${grp('hide','Hide','aihide')}</div>`:`<p class="hint" style="margin:6px 0 10px">All done. Nothing from this run is waiting for review.</p>`)+`<div class="aifoot"><small>${ai.by==='ai'?'Reviewed by Claude.':ai.noAI?'Claude isn’t available here, so built-in checks were used.':'Claude couldn’t answer, so built-in checks were used.'}</small><button type="button" class="linkbtn" data-act="aictx">Change context</button></div>`}
+ const n=modList(w).length;
+ return head+`<p class="hint" style="margin:0 0 10px">Tell AI about your event so it can judge which posts fit. It sorts the ${n} ${n===1?'post':'posts'} in your list into approve, review and hide.</p><div class="field"><label for="ai-ctx">Event context</label><textarea id="ai-ctx" maxlength="400" placeholder="e.g. Tech Summit 2026, a developer conference in Berlin. Keep it friendly and professional. Avoid politics and competitor mentions.">${esc(ai.ctx)}</textarea></div><button class="btn primary" data-act="aigo" style="width:100%" ${n?'':'disabled'}>${ico('sparkle','sm')} Review ${n} ${n===1?'post':'posts'}</button>`}
+function refreshAi(){if(popKind!=='ai'||!popEl)return;const b=$('#aibtn');if(b){popAnchor=b;b.setAttribute('aria-expanded','true')}popEl.innerHTML=aiHTML();placePop()}
+function ctxField(){return `<div class="field"><label for="f-moderation.context">Event context</label><textarea id="f-moderation.context" data-path="moderation.context" maxlength="400" placeholder="e.g. Tech Summit 2026, a developer conference. Keep it friendly. Avoid politics.">${esc((W().config.moderation||{}).context||'')}</textarea><p class="hint">AI moderation uses this to decide what fits your event. Your hidden words still apply.</p></div>`}
+function aiArrival(c,r,src,text,author){if(r)return {st:'blocked',reason:r};const mode=src==='Audience'?c.audience.moderation.mode:c.moderation.mode;if(mode==='ai'||mode==='auto'){const j=localJudge({text:text||'',author:author||'',source:src,lang:'English',sentiment:'Neutral'},c.moderation.context||'',c);return j.v==='approve'?{st:'approved',reason:''}:j.v==='hide'?{st:'blocked',reason:'AI moderation: '+j.r}:{st:'pending',reason:''}}return {st:'pending',reason:''}}
+
 function modCardHTML(p,o){const sel=o.sel,pre=o.pre||'';const im=imgSrc(p.img);const S0=SRC[p.source]||{c:'#888'};const parts=[p.rating?stars(p.rating):p.likes?'<span class="likes">♥ '+p.likes+'</span>':'',rel(p.time)].filter(Boolean);
   return `<article class="mcard ${sel.has(p.id)?'sel':''}"><label class="mchk"><input type="checkbox" data-act="${pre}selone" data-val="${p.id}" aria-label="Select post by ${esc(p.author)}" ${sel.has(p.id)?'checked':''}></label>${p.status==='blocked'?`<span class="mflag">${esc(p.reason||'Blocked')}</span>`:''}
   ${im?`<div class="mmedia ${p.type==='video'?'vid':''}" style="background-image:url('${im}')">${p.type==='video'?'<span class="play"></span>':''}</div>`:`<div class="mmedia quote" style="background:hsl(${p.hue||200} 70% 90%)"><span>${rich(p.text||'')}</span></div>`}
-  <div class="mbody2">${o.wall?`<span class="wtag">${esc(o.wall)}</span>`:''}<div class="cauth"><span class="avatar" style="background:linear-gradient(135deg,hsl(${p.hue||200} 55% 48%),hsl(${((p.hue||200)+40)%360} 60% 36%))">${esc((p.author||'G')[0])}</span><span class="cname"><b>${esc(p.author)}</b>${p.handle?`<span class="hdl">@${esc(p.handle)}</span>`:''}</span><span class="csrc" style="--c:${S0.c}"><i></i>${esc(p.source)}</span></div>${im&&p.text?`<p class="ctext2">${rich(p.text)}</p>`:''}<div class="cdate">${parts.join(' · ')}</div></div>
+  <div class="mbody2">${o.wall?`<span class="wtag">${esc(o.wall)}</span>`:''}<div class="cauth"><span class="avatar" style="background:linear-gradient(135deg,hsl(${p.hue||200} 55% 48%),hsl(${((p.hue||200)+40)%360} 60% 36%))">${esc((p.author||'G')[0])}</span><span class="cname"><b>${esc(p.author)}</b>${p.handle?`<span class="hdl">@${esc(p.handle)}</span>`:''}</span><span class="csrc" style="--c:${S0.c}"><i></i>${esc(p.source)}</span></div>${im&&p.text?`<p class="ctext2">${rich(p.text)}</p>`:''}<div class="cdate">${parts.join(' · ')}</div>${aiBadge(p)}</div>
   <div class="mact">${p.status!=='approved'?`<button class="btn primary" data-act="${pre}mod" data-val="${p.id}" data-st="approved">${p.status==='blocked'?'Approve anyway':'Approve'}</button>`:''}${p.status==='pending'||p.status==='approved'?`<button class="btn" data-act="${pre}mod" data-val="${p.id}" data-st="hidden">Hide</button>`:''}</div></article>`}
-function renderMod(w){if(w.status==='live'&&syncShown(w))save();const c=w.config,n=modCounts(w),list=modList(w);const phs=postPhase(w),pc={now:0,ready:0,done:0};w.posts.forEach(p=>{if(phs[p.id]&&(msrcOk(ed.modSrc,p)))pc[phs[p.id]]++});const sel=[...ed.sel].filter(id=>list.some(p=>p.id===id));ed.sel=new Set(sel);
- const tab=(k,l,v)=>`<button role="tab" data-act="modtab" data-val="${k}" aria-selected="${ed.modTab===k}">${l}<span class="cnt">${v}</span></button>`;
- const card=p=>modCardHTML(p,{sel:ed.sel});
+function renderMod(w){const n=modCounts(w),list=modList(w);const sel=[...ed.sel].filter(id=>list.some(p=>p.id===id));ed.sel=new Set(sel);const f=edF();
+ const tab=(k,l,v)=>`<button role="tab" data-act="modtab" data-val="${k}" aria-selected="${ed.modTab===k}">${l}<span class="cnt">${v}</span></button>`;const card=p=>modCardHTML(p,{sel:ed.sel});
  $('#modview').innerHTML=`<div class="mhead"><h2>Posts</h2></div>
- <div class="mtools"><div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','On the wall',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>${ed.modTab==='approved'?subtabsHTML(pc,ph0(),'onsub'):''}<div class="msrc"><label class="sr" for="modsrc">Source</label><select id="modsrc">${srcOptions(ed.modSrc,w.posts)}</select></div><div class="msearch"><label class="sr" for="modq">Search posts</label><input type="search" id="modq" placeholder="Search by name, text or network" value="${esc(ed.modQ)}"></div>
-  ${list.length?`<label class="selall"><input type="checkbox" data-act="selall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${ed.modTab==='pending'&&!sel.length?`<button class="btn sm primary" data-act="bulk" data-val="approved" data-all="1">Approve all ${list.length}</button>`:''}${ed.modTab==='pending'&&list.length?`<button class="btn sm" data-act="smartapprove">${ico('sparkle','sm')} Smart approve</button>`:''}${sel.length?`${ed.modTab!=='approved'?'<button class="btn sm primary" data-act="bulk" data-val="approved">Approve selected</button>':''}${ed.modTab!=='hidden'?'<button class="btn sm" data-act="bulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
- <div class="mscroll">${list.length?`<div class="mgrid">${list.map(card).join('')}</div>`:`<div class="note" style="max-width:520px">${ed.modQ?'No posts match your search.':ed.modTab==='pending'?'You’re all caught up. New posts will appear here for review.':ed.modTab==='approved'?(ph0()==='now'?'Nothing is posting on the wall right now.':ph0()==='ready'?'No approved posts are waiting to be posted.':'No posts have finished posting yet.'):'Nothing hidden.'}</div>`}</div>`}
+ <div class="mtools"><div class="tabs" role="tablist">${tab('pending','To review',n.pending)}${tab('approved','Approved',n.approved)}${tab('hidden','Hidden',n.hidden)}</div>
+  <div class="msearch"><label class="sr" for="modq">Search posts</label><input type="search" id="modq" placeholder="Search by name, text or network" value="${esc(ed.modQ)}"></div>
+  ${ed.modTab==='pending'&&n.pending?`<button class="btn sm" id="aibtn" data-act="aimod" aria-haspopup="dialog" aria-expanded="false">${ico('sparkle','sm')} AI moderation</button>`:''}
+  ${list.length?`<label class="selall"><input type="checkbox" data-act="selall" ${sel.length&&sel.length===list.length?'checked':''}> ${sel.length?sel.length+' selected':'Select all'}</label>${sel.length?`${ed.modTab!=='approved'?'<button class="btn sm primary" data-act="bulk" data-val="approved">Approve selected</button>':''}${ed.modTab!=='hidden'?'<button class="btn sm" data-act="bulk" data-val="hidden">Hide selected</button>':''}`:''}`:''}</div>
+ ${filterBarHTML(f,'ed',w.posts)}
+ ${ed.aiFocus&&ed.modTab==='pending'?`<div class="aifocus">${ico('sparkle','sm')} Showing the ${list.length} ${list.length===1?'post':'posts'} AI marked as needing review <button type="button" class="linkbtn" data-act="aiclear">Show all</button></div>`:''}
+ <div class="mscroll">${list.length?`<div class="mgrid">${list.map(card).join('')}</div>`:`<div class="note" style="max-width:520px">${ed.modQ||fltActive(f)?'No posts match your search or filters.':ed.modTab==='pending'?'You’re all caught up. New posts will appear here for review.':ed.modTab==='approved'?'No approved posts yet.':'Nothing hidden.'}</div>`}</div>`}
 /* ---------- moderation: what is posting, what is waiting, what has finished ---------- */
 function contentIds(w){const pl=buildPlan(liveWall(w),{});const pg=pl.pages.find(p=>['grid','bento','mas','scroll','slide'].includes(p.k));const ids=new Set();if(!pg)return ids;
  if(pg.k==='mas')pg.cells.forEach(x=>{if(x.it&&!x.it.isFeat)ids.add(x.it.id)});else(pg.items||[]).forEach(p=>{if(p&&!p.isFeat)ids.add(p.id)});return ids}
@@ -2233,6 +2506,9 @@ function authHTML(net,step){const A=AUTH[net];const bar=`<div class="obar">${ico
  return bar+`<div class="obody">${brand}<div class="spin" role="status" aria-label="Connecting"></div></div>`}
 function handleOf(net,u){const t=u.trim();if(net==='Google Reviews')return t;if(net==='LinkedIn')return t;const h=t.includes('@')&&!t.startsWith('@')?t.split('@')[0]:t.replace(/^@/,'');return '@'+h.replace(/\s+/g,'').toLowerCase()}
 document.addEventListener('submit',e=>{const id=e.target.id;
+ if(id==='evform'){e.preventDefault();const nm=$('#ev-name').value.trim(),dt=$('#ev-date').value,eid=e.target.dataset.id;if(!nm){$('#ev-err').textContent='Give the event a name.';$('#ev-name').focus();return}
+  if(eid){const ev=evById(eid);if(ev){ev.name=nm;ev.date=dt}save();closeDialog(true);route();return}
+  const ev={id:uid(),name:nm,date:dt,created:Date.now()};S.events.push(ev);S.ev=ev.id;dash.view='walls';dash.cat=null;dash.mw='all';dash.rw='all';save();closeDialog(true);toast('Event created');go('walls');return}
  if(id==='shareform'){e.preventDefault();const em=($('#sh-email').value||'').trim().toLowerCase(),role=$('#sh-role').value,er=$('#sh-err');
   if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(em)){er.textContent='Enter an email like name@example.com.';$('#sh-email').setAttribute('aria-invalid','true');$('#sh-email').focus();return}
   if(S.users.some(u=>u.email.toLowerCase()===em)){er.textContent='That person already has access.';$('#sh-email').focus();return}
@@ -2247,7 +2523,10 @@ document.addEventListener('submit',e=>{const id=e.target.id;
 
 /* panel events */
 document.addEventListener('click',e=>{const tb=e.target.closest('.tagbox');if(tb&&!e.target.closest('button')){const i=tb.querySelector('input');i&&i.focus()}const el=e.target.closest('[data-act]');if(!el||el.matches('input[type=checkbox]'))return;act(el,e)});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='uwall'){settingsUI.wall=t.value;renderSettingsTab();return}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='dashrw'){dash.rw=t.value;renderDash();return}
+ if(t.id==='dashrp'){dash.rp=t.value;renderDash();return}
+ if(t.dataset&&t.dataset.dexpsel){dexp[t.dataset.dexpsel]=t.checked;syncDexp();return}
+if(t.id==='uwall'){settingsUI.wall=t.value;renderSettingsTab();return}
  if(t.dataset&&t.dataset.invw){if(t.checked)inv.walls.add(t.dataset.invw);else inv.walls.delete(t.dataset.invw);refreshShare();return}
  if(t.dataset&&t.dataset.accw){const u=S.users.find(x=>x.id===t.dataset.accu);if(u&&!u.owner){u.walls=u.walls||[];const id=t.dataset.accw;if(t.checked){if(!u.walls.includes(id))u.walls.push(id)}else u.walls=u.walls.filter(x=>x!==id);save();renderSettingsTab();const b=$('[data-act=accessedit][data-val="'+u.id+'"]');if(b&&popEl){popAnchor=b;b.setAttribute('aria-expanded','true');placePop()}}return}
  if(t.dataset&&t.dataset.expsel){expState[t.dataset.expsel]=t.checked;syncExp();return}
@@ -2261,14 +2540,16 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='uwall'){setti
  if(t.matches('input[data-act=selall],input[data-act=selone],input[data-act=dmselall],input[data-act=dmselone]')){act(t,e);return}
  if(t.id==='reppd'){ed.repPeriod=t.value;renderPanel(true);const n=$('#reppd');n&&n.focus();return}
  if(t.id==='dmwall'){dash.mw=t.value;dash.msel=new Set();renderDash();return}
- if(t.id==='dmsrc'){dash.msrc=t.value;dash.msel=new Set();renderDash();return}
- if(t.id==='modsrc'){ed.modSrc=t.value;ed.sel=new Set();renderPanel(true);return}
+ if(t.dataset&&t.dataset.flt){const k=t.dataset.flt;if(t.dataset.ctx==='dash'){dash[{src:'msrc',date:'mdate',eng:'meng',lang:'mlang',sent:'msent'}[k]]=t.value;dash.msel=new Set();renderDash()}else{ed[{src:'modSrc',date:'modDate',eng:'modEng',lang:'modLang',sent:'modSent'}[k]]=t.value;ed.sel=new Set();renderPanel(true)}return}
+ 
  if(t.dataset.file){fileIn(t);return}
  if(t.dataset.share!==undefined){S.shareBase=t.value.trim().replace(/#.*$/,'');if(S.shareBase===SHARE_DEFAULT)S.shareBase='';qrCache={};save();renderPanel();stage&&stage.refresh();pushPublic(W());return}
  if(t.id==='screen'){const k=t.value;mutate(w=>{const s=w.config.screen;s.preset=k;if(k!=='custom'){s.w=SCREENS[k][1];s.h=SCREENS[k][2]}});const n=$('#screen');n&&n.focus();return}
  if(t.id==='cw'||t.id==='ch'){const v=Math.max(1,Math.min(64,Math.round(Number(t.value))||1));mutate(w=>{w.config.screen[t.id==='cw'?'w':'h']=v},'screen-dim');t.value=v;return}
  if(t.dataset.path&&!t.closest('#gform')){const txt=t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&['text','email','tel','search','url','datetime-local'].includes(t.type));commit(t,false,txt)}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='pa-prompt'){pa.prompt=t.value;return}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='evq'){evUI.q=t.value;const pos=t.selectionStart;renderEvents();const n=$('#evq');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+ if(t.id==='ai-ctx'){ai.ctx=t.value;return}
+ if(t.id==='pa-prompt'){pa.prompt=t.value;return}
  if(t.dataset&&t.dataset.liveQ){ed.liveQ=t.value;const l=$('#shlist');if(l)l.innerHTML=t.dataset.liveQ==='ann'?annRowsHTML(W()):featRowsHTML(W());return}
  if(t.id==='fp-description'){const cn=$('#fp-count');if(cn)cn.textContent=t.value.length+' of 280 characters'}if(t.id==='hl-q'){const l=$('#hl-list');if(l)l.innerHTML=helpListHTML(t.value);placePop();return}if(t.dataset.path&&(t.type==='range'||t.type==='color')&&!t.closest('#gform'))commit(t,true);if(t.id==='psearch'){ed.q=t.value;const b=$('#psclear');if(b)b.hidden=!t.value;renderPanel(true);return}if(t.id==='dmq'){dash.mq=t.value;const pos=t.selectionStart;renderDash();const n=$('#dmq');if(n){n.focus();n.setSelectionRange(pos,pos)}return}if(t.id==='modq'){ed.modQ=t.value;const pos=t.selectionStart;renderPanel(true);const n=$('#modq');if(n){n.focus();n.setSelectionRange(pos,pos)}}});
 function commit(t,live,quiet){const path=t.dataset.path;if(path==='__feed')return;if(t.type==='radio'&&!t.checked)return;const kind=t.dataset.kind||(t.type==='checkbox'?'bool':t.type==='range'||t.type==='number'?'num':'str');let v=kind==='bool'?t.checked:kind==='num'?Number(t.value):t.value;
@@ -2295,7 +2576,7 @@ function clearSearch(){ed.q='';const i=$('#psearch');if(i)i.value='';const b=$('
 function setPage(area,page){clearSearch();ed.featAdd=false;const wasLive=ed.area==='live';if(page==='featlive')ed.featSel=null;if(page!=='showann'&&page!=='featlive')ed.liveQ='';if(area==='reports'&&ed.area!=='reports')ed.repView='overview';if(ed.formPrev&&page!=='audience'){ed.formPrev=false;renderFormPrev()}if(area)ed.area=area;ed.page=page;ed.editId=null;ed.tab='panel';$('#editor').dataset.tab='panel';if((ed.annPrev&&page!=='announcement')||(ed.featPrev&&page!=='featured')){if(page!=='announcement')ed.annPrev=null;if(page!=='featured')ed.featPrev=null;stage&&stage.refresh()}renderRail();renderPtool();renderPanel(true);if((ed.area==='live')!==wasLive&&stage)stage.refresh()}
 function leaveEdit(){const w=W();if(ed.featAdd){ed.featAdd=false;renderPanel(true);return}if(ed.page==='featured'){const f=w.config.featured.find(x=>x.id===ed.editId);if(f&&!f.name.trim()&&!f.description.trim()&&!f.image){w.config.featured=w.config.featured.filter(x=>x!==f);save();stage&&stage.refresh()}}ed.editId=null;renderPanel(true)}
 const actions={
- nav:el=>{if(el.dataset.val==='walls'&&W())dash.cat=W().status||'draft';go(el.dataset.val)},
+ nav:el=>{if(el.dataset.val==='walls'&&W()){const st=W().status;dash.cat=st==='paused'?'live':(st||'draft');if(W().event)S.ev=W().event}go(el.dataset.val)},
  settheme:el=>{setTheme(el.dataset.val);$$('.pop [data-act=settheme]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.val===curTheme()))},
  share:el=>togglePop('share',el),
  profile:el=>togglePop('profile',el),
@@ -2307,18 +2588,27 @@ const actions={
  helpagain:()=>{const c=$('#hl-contact');if(c)c.innerHTML=helpFormHTML()},
  rmuser:el=>{const u=S.users.find(x=>x.id===el.dataset.val);if(!u)return;openDialog(`<h2 id="dlgtitle">Remove ${esc(u.name)}?</h2><p>${esc(u.email)} will lose access to your walls.</p><div class="dact"><button class="btn" data-act="closedlg">Keep</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="rmuserok" data-val="${u.id}">Remove</button></div>`)},
  rmuserok:el=>{S.users=S.users.filter(x=>x.id!==el.dataset.val);save();closeDialog(true);if(view==='settings')renderSettingsTab();toast('User removed')},
- newwall:()=>{const w=freshWall('Untitled wall','event');w.config.logo='';S.walls.unshift(w);S.cur=w.id;dash.cat='draft';dash.view='walls';save();ed.area='content';ed.page='';ed.editId=null;ed.tab='panel';ed.focusName=true;go('editor')},
+ newwall:()=>{if(!curEvent()){go('events');return}const w=freshWall('Untitled wall','event');w.config.logo='';w.event=S.ev;S.walls.unshift(w);S.cur=w.id;dash.cat='draft';dash.view='walls';save();ed.area='content';ed.page='';ed.editId=null;ed.tab='panel';ed.focusName=true;go('editor')},
  closedlg:()=>closeDialog(),
  createwall:()=>{const name=($('#nw-name').value||'').trim()||'Untitled wall';const tpl=($('input[name=tpl]:checked')||{}).value||'event';const w=freshWall(name,tpl);S.walls.unshift(w);S.cur=w.id;dash.cat='draft';dash.view='walls';save();closeDialog(true);ed.area='content';ed.page='';ed.editId=null;go('editor')},
- edit:el=>{S.cur=el.dataset.val;save();{const st0=(S.walls.find(x=>x.id===el.dataset.val)||{}).status;ed.area=st0==='live'?'live':st0==='past'?'reports':'content'}ed.page='';ed.editId=null;ed.tab='panel';go('editor')},
+ edit:el=>{S.cur=el.dataset.val;{const ww=S.walls.find(x=>x.id===el.dataset.val);if(ww&&ww.event)S.ev=ww.event}save();{const st0=(S.walls.find(x=>x.id===el.dataset.val)||{}).status;ed.area=(st0==='live'||st0==='paused')?'live':st0==='past'?'reports':'content'}ed.page='';ed.editId=null;ed.tab='panel';go('editor')},
  show:el=>{S.cur=el.dataset.val;save();go('display')},
  dup:el=>{const w=S.walls.find(x=>x.id===el.dataset.val);const n=clone(w);n.id=uid();n.name=w.name+' copy';n.status='draft';n.published=null;n.updated=Date.now();n.feed=false;S.walls.unshift(n);dash.cat='draft';dash.view='walls';save();renderDash();toast('Wall duplicated')},
  del:el=>{const w=S.walls.find(x=>x.id===el.dataset.val);openDialog(`<div class="del-head"><span class="del-ico">${ico('alert')}</span><h2 id="dlgtitle">Delete this wall?</h2></div><p class="del-sub">You’re about to permanently delete <strong>${esc(w.name)}</strong>.</p><ul class="del-list"><li>${ico('alert','sm')}<span>All collected content, configurations and associated reports will be deleted.</span></li><li>${ico('qr','sm')}<span>Previously shared QR codes will no longer accept submissions.</span></li></ul><label class="del-ack"><input type="checkbox" class="upd-cb" id="del-ack"><span class="upd-ring" aria-hidden="true"></span><span>I understand this wall cannot be recovered.</span></label><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" id="del-go" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="delok" data-val="${w.id}" disabled>Delete wall</button></div>`)},
   delok:el=>{const ck=$('#del-ack');if(ck&&!ck.checked)return;S.users.forEach(u=>{if(u.walls)u.walls=u.walls.filter(x=>x!==el.dataset.val)});S.walls=S.walls.filter(w=>w.id!==el.dataset.val);if(S.cur===el.dataset.val)S.cur=null;save();closeDialog(true);renderDash();toast('Wall deleted')},
- reset:()=>openDialog(`<h2 id="dlgtitle">Reset the prototype?</h2><p>This removes every wall and post in this browser and returns to the first screen.</p><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="resetok">Reset</button></div>`),
- resetok:()=>{S.walls=[];S.cur=null;dash.view='walls';dash.cat=null;dash.mw='all';save();closeDialog(true);renderDash();toast('Prototype reset')},
+ reset:()=>openDialog(`<h2 id="dlgtitle">Reset the prototype?</h2><p>This removes every event, wall and post in this browser and returns to the first screen.</p><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="resetok">Reset</button></div>`),
+ resetok:()=>{S.walls=[];S.events=[];S.ev=null;S.cur=null;dash.view='walls';dash.cat=null;dash.mw='all';dash.rw='all';save();closeDialog(true);go('home');toast('Prototype reset')},
  samples:()=>{S.walls=sampleWalls();S.cur=null;dash.cat=null;dash.view='walls';dash.mw='all';save();renderDash();toast('Sample walls loaded')},
- dnav:el=>{dash.view=el.dataset.val;renderDash()},
+ dnav:el=>{const v=el.dataset.val;dash.view=dash.view===v?'walls':v;renderDash()},
+ dwalls:()=>{dash.view='walls';renderDash()},
+ gocreate:()=>go('events'),
+ newevent:()=>eventDialog(null),
+ evfilter:el=>{evUI.st=el.dataset.val;renderEvents()},
+ evclear:()=>{evUI.q='';evUI.st='all';renderEvents()},
+ editevent:()=>eventDialog(curEvent()),
+ openevent:el=>{S.ev=el.dataset.val;dash.view='walls';dash.cat=null;dash.mw='all';dash.rw='all';save();go('walls')},
+ dashexport:()=>{dexp.summary=true;dexp.posts=dexp.guests=dexp.pdf=false;openDialog(dashExportHTML(),'expdlg');syncDexp()},
+ dexpgo:()=>{if(Object.values(dexp).some(Boolean))runDashExport()},
  dcat:el=>{dash.cat=el.dataset.val;renderDash()},
  dmtab:el=>{dash.mtab=el.dataset.val;dash.msel=new Set();renderDash()},
  dmsub:el=>{dash.onSub=el.dataset.val;dash.msel=new Set();renderDash()},
@@ -2326,7 +2616,7 @@ const actions={
  dmselall:el=>{const l=dmList();dash.msel=el.checked?new Set(l.map(x=>x.p.id)):new Set();renderDash()},
  dmmod:el=>{const h=dmFind(el.dataset.val);if(!h)return;dmSet(h.p,h.w,el.dataset.st);save();renderDash()},
  dmbulk:el=>{const st=el.dataset.val;const ids=el.dataset.all?dmList().map(x=>x.p.id):[...dash.msel];if(!ids.length)return;ids.forEach(id=>{const h=dmFind(id);if(h)dmSet(h.p,h.w,st)});dash.msel=new Set();save();renderDash();toast(`${ids.length} ${ids.length===1?'post':'posts'} ${st==='approved'?'approved':'hidden'}`)},
- endwall:()=>{mutate(w=>{w.status='past';w.endedAt=Date.now();checkpoint(w,'Ended')});closeDialog(true);toast('Wall ended and moved to Past')},
+ endwall:()=>endNow(),
  undo:()=>undo(),redo:()=>redo(),
  area:el=>{if(el.dataset.val==='reports'&&W().status!=='past')return;setPage(el.dataset.val,'')},
  page:el=>setPage(el.dataset.area||null,el.dataset.val),
@@ -2359,7 +2649,7 @@ const actions={
  cols:el=>mutate(w=>w.config.layout.columns=Math.max(2,Math.min(4,w.config.layout.columns+Number(el.dataset.val)))),
  clearimg:el=>{const old=(()=>{try{return getPath(W().config,el.dataset.path)}catch(e){return ''}})();mutate(w=>{const p=el.dataset.path;setPath(w.config,p,'');if(/^featured\.\d+\.image$/.test(p))setPath(w.config,p.replace(/\.image$/,'.mediaType'),'')});gcMedia(old)},
  addfeat:()=>{ed.featAdd=true;ed.editId=null;renderPanel(true)},
- addfeatkind:el=>{const f=mkFeat('',' ','cycle',el.dataset.val);f.description='';if(el.dataset.val==='half')f.rule='pinned';ed.featAdd=false;mutate(w=>w.config.featured.push(f));ed.editId=f.id;renderPanel(true);const n=$('[id="f-featured.'+(W().config.featured.length-1)+'.name"]');n&&n.focus()},
+ addfeatkind:el=>{const f=mkFeat('',' ','cycle',el.dataset.val);f.description='';f.rule=el.dataset.val==='full'?'repeat':'pinned';ed.featAdd=false;mutate(w=>w.config.featured.push(f));ed.editId=f.id;renderPanel(true);const n=$('[id="f-featured.'+(W().config.featured.length-1)+'.name"]');n&&n.focus()},
  editfeat:el=>{ed.editId=el.dataset.val;renderPanel(true)},
  delfeat:el=>{mutate(w=>w.config.featured=w.config.featured.filter(f=>f.id!==el.dataset.val));ed.editId=null;renderPanel(true);toast('Featured content deleted')},
  addann:()=>{const a=mkAnn('banner','New announcement','','');mutate(w=>w.config.announcements.push(a));ed.editId=a.id;renderPanel(true)},
@@ -2380,6 +2670,14 @@ const actions={
  savever:()=>{const w=W();checkpoint(w,'Saved checkpoint');save();renderPanel();toast('Checkpoint saved')},
  restore:el=>{const w=W();const h=w.history[Number(el.dataset.val)];U.undo.push(snap(w));U.redo=[];applySnap(w,h);U.key=null;changed();toast('Version restored')},
  modtab:el=>{ed.modTab=el.dataset.val;ed.sel=new Set();renderPanel(true)},
+ clrflt:el=>{if(el.dataset.ctx==='dash'){dash.msrc='all';dash.mdate=dash.meng=dash.mlang=dash.msent='any';dash.msel=new Set();renderDash()}else{ed.modSrc='all';ed.modDate=ed.modEng=ed.modLang=ed.modSent='any';ed.sel=new Set();renderPanel(true)}},
+ aimod:el=>togglePop('ai',el),
+ aictx:()=>{ai.step='ctx';refreshAi()},
+ aigo:async()=>{const w=W();const ta=$('#ai-ctx');const ctx=(ta?ta.value:ai.ctx).trim();ai.ctx=ctx;w.config.moderation.context=ctx;if(w.published&&w.published.moderation)w.published.moderation.context=ctx;save();const posts=modList(w).slice(0,60);if(!posts.length)return;ai.step='busy';ai.n=posts.length;refreshAi();const r=await aiJudge(posts,ctx,w.config);ai.map=r.map;ai.by=r.by;ai.noAI=!!r.noAI;ai.ids=posts.map(p=>p.id);posts.forEach(p=>{p.ai={v:r.map[p.id].v,r:r.map[p.id].r}});save();ai.step='res';renderPanel(true);refreshAi()},
+ aiapprove:()=>{const ids=ai.ids.filter(id=>{const p=W().posts.find(x=>x.id===id);return p&&p.status==='pending'&&ai.map[id]&&ai.map[id].v==='approve'});mutate(w=>w.posts.forEach(p=>{if(ids.includes(p.id)){p.status='approved';p.approvedAt=Date.now();p.reason=''}}));refreshAi();toast(`Approved ${ids.length} ${ids.length===1?'post':'posts'}`)},
+ aihide:()=>{const ids=ai.ids.filter(id=>{const p=W().posts.find(x=>x.id===id);return p&&p.status==='pending'&&ai.map[id]&&ai.map[id].v==='hide'});mutate(w=>w.posts.forEach(p=>{if(ids.includes(p.id)){p.status='hidden';p.reason='Hidden by AI moderation'}}));refreshAi();toast(`Hid ${ids.length} ${ids.length===1?'post':'posts'}`)},
+ aireview:()=>{const ids=ai.ids.filter(id=>{const p=W().posts.find(x=>x.id===id);return p&&p.status==='pending'&&ai.map[id]&&ai.map[id].v==='review'});ed.aiFocus=new Set(ids);ed.modTab='pending';ed.sel=new Set();closePop();renderPanel(true)},
+ aiclear:()=>{ed.aiFocus=null;renderPanel(true)},
  onsub:el=>{ed.onSub=el.dataset.val;ed.sel=new Set();renderPanel(true)},
  smartapprove:()=>{sa.words=[];openDialog(smartHTML(),'smartdlg');syncSa();setTimeout(()=>{const i=$('#sa-in');i&&i.focus()},60)},
  sarm:el=>{sa.words.splice(Number(el.dataset.val),1);saBox()},
@@ -2404,7 +2702,12 @@ const actions={
  liveqr:()=>{let v=false;mutate(w=>{w.config.audience.enabled=!w.config.audience.enabled;v=w.config.audience.enabled});toast(v?'Guest QR will show after you update the wall':'Guest QR will be hidden after you update the wall')},
  upddetail:()=>{ud.detail=!ud.detail;const d=$('#dialog');if(d){d.innerHTML=updateHTML();syncUpd()}},
  updgo:()=>{const w=W();const ids=[...ud.sel];if(!ids.length)return;closeDialog(true);publishGroups(w,ids)},
- endwallask:()=>openDialog(`<h2 id="dlgtitle">End this wall?</h2><p>The live display stops and the wall moves to Past. You can reopen it later as a draft.</p><div class="dact"><button class="btn" data-act="closedlg">Keep it live</button><button class="btn primary" style="background:var(--danger);border-color:var(--danger);color:#fff" data-act="endwall">End wall</button></div>`),
+ endwallask:()=>openStop(),
+ stopask:()=>openStop(),
+ stopsel:el=>{stopSel=el.dataset.val;syncStop()},
+ stopgo:()=>{if(stopSel==='end')endNow();else pauseNow()},
+ resumewall:()=>resumeNow(),
+ endask:()=>openDialog(`<h2 id="dlgtitle">End this wall permanently?</h2><p>The wall can’t be resumed afterwards. Its final report will be ready.</p><div class="dact"><button class="btn" data-act="closedlg">Cancel</button><button class="btn primary" data-act="endwall">End wall</button></div>`),
  gostart:()=>{mutate(w=>{w.status='live';w.published=clone(w.config);w.liveAt=Date.now();w.endedAt=0;w.history=[];checkpoint(w,'Went live')});setPage('live','');closeDialog(true);openLiveDone(true)},
  gostop:()=>{mutate(w=>{w.status='draft';w.published=null});closeDialog(true);toast('Wall returned to draft')},
  copydisp:()=>copy(displayURL(),'Display link copied'),
@@ -2454,7 +2757,7 @@ document.addEventListener('change',e=>{if(e.target.id==='wname'){const v=e.targe
 /* go live */
 function goRows(w){const c=w.config,n=counts(w),v=visible(w).length;const untitled=/^untitled wall$/i.test((c.title||'').trim())||/^untitled wall$/i.test((w.name||'').trim());
  const bad=NETWORKS.filter(x=>c.connections[x]&&c.connections[x].on&&!(S.channels[x]&&S.channels[x].connected));const sel=NETWORKS.filter(x=>isConn(c,x)).length;
- const sm=m=>m==='manual'?'Manual':'Automatic';const nf=c.featured.filter(f=>f.on&&featOk(f)).length;
+ const sm=m=>m==='manual'?'Manual':'AI moderation';const nf=c.featured.filter(f=>f.on&&featOk(f)).length;
  const onA=c.announcements.filter(a=>a.status==='on');const sch=onA.filter(a=>a.schedule&&a.schedule.on).length;
  return [
   ['type','Wall title',!c.title.trim()?'Add a wall title in Customize':untitled?'Still called “Untitled wall”. Give it a name before you go live.':c.title,c.title.trim()&&!untitled?'ok':'warn',untitled||!c.title.trim()],
@@ -2500,6 +2803,7 @@ function togglePop(kind,el){if(popKind===kind){closePop();return}
  if(kind==='share'){inv.walls=new Set(view==='settings'&&settingsUI.wall&&settingsUI.wall!=='all'?[settingsUI.wall]:[]);openPop('share',el,shareHTML(),{pos:'below',label:'Invite people'})}
  else if(kind.indexOf('access:')===0)openPop(kind,el,accessHTML(kind.slice(7)),{pos:'below',label:'Wall access'});
  else if(kind==='profile')openPop('profile',el,profileHTML(),{pos:'above',label:'Account menu',cls:'menu'});
+ else if(kind==='ai'){ai.step='ctx';ai.ctx=(W().config.moderation||{}).context||'';openPop('ai',el,aiHTML(),{pos:'below',label:'AI moderation',cls:'aipop'})}
  else if(kind==='pat'){openPop('pat',el,patMenuHTML(),{pos:'below',label:'Pattern',cls:'patmenu'});if(popEl){popEl.style.width=Math.max(220,el.offsetWidth)+'px';placePop()}}}
 /* profile menu */
 function profileHTML(){const p=S.profile,t=curTheme();
@@ -2521,7 +2825,7 @@ function shareHTML(){const ws=[...inv.walls].map(id=>S.walls.find(w=>w.id===id))
  <div class="peoplehd">Wall access</div>${S.walls.length?`<ul class="acclist">${S.walls.map(w=>`<li><label class="accrow"><input type="checkbox" class="upd-cb" data-invw="${w.id}" ${inv.walls.has(w.id)?'checked':''}><span class="upd-ring" aria-hidden="true"></span><span>${esc(w.name)}</span></label></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">Create a wall first to give people access to it.</p>'}
  ${cand.length?`<div class="peoplehd">Give access to existing people</div><ul class="people">${cand.map(u=>`<li class="person">${uav(u.name,'sm')}<div class="pi"><strong>${esc(u.name)}</strong><small>${esc(u.email)}</small></div><button type="button" class="btn sm" data-act="invadd" data-val="${u.id}">Add</button></li>`).join('')}</ul>`:''}
  <div class="peoplehd">${chosen?'People with access':'People in your workspace'}</div><ul class="people" id="people">${peopleHTML(withAccess)}</ul>`}
-function accessHTML(uid){const u=S.users.find(x=>x.id===uid);if(!u)return '';return `<div class="pophead"><strong>Wall access</strong><button class="iconbtn" data-act="closepop" aria-label="Close">${ico('x','sm')}</button></div><p class="hint" style="margin:0 0 8px">Choose the walls ${esc(firstOf(u.name))} can open.</p>${S.walls.length?`<ul class="acclist">${S.walls.map(w=>`<li><label class="accrow"><input type="checkbox" class="upd-cb" data-accu="${u.id}" data-accw="${w.id}" ${canSee(u,w.id)?'checked':''}><span class="upd-ring" aria-hidden="true"></span><span class="accname">${esc(w.name)}<small>${w.status==='live'?'Live':w.status==='past'?'Past':'Draft'}</small></span></label></li>`).join('')}</ul>`:'<p class="hint">No walls yet. Create a wall to give access.</p>'}`}
+function accessHTML(uid){const u=S.users.find(x=>x.id===uid);if(!u)return '';return `<div class="pophead"><strong>Wall access</strong><button class="iconbtn" data-act="closepop" aria-label="Close">${ico('x','sm')}</button></div><p class="hint" style="margin:0 0 8px">Choose the walls ${esc(firstOf(u.name))} can open.</p>${S.walls.length?`<ul class="acclist">${S.walls.map(w=>`<li><label class="accrow"><input type="checkbox" class="upd-cb" data-accu="${u.id}" data-accw="${w.id}" ${canSee(u,w.id)?'checked':''}><span class="upd-ring" aria-hidden="true"></span><span class="accname">${esc(w.name)}<small>${statusName(w)}</small></span></label></li>`).join('')}</ul>`:'<p class="hint">No walls yet. Create a wall to give access.</p>'}`}
 function refreshShare(){if(popKind!=='share'||!popEl)return;popEl.innerHTML=shareHTML();placePop();const i=$('#sh-email',popEl);i&&i.focus()}
 function addUser(email,role){const em=email.trim().toLowerCase();const nm=em.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const u={id:uid(),name:nm,email:em,role,status:'Invited',walls:[...inv.walls]};S.users.push(u);save();return u}
 /* settings view */
@@ -2570,7 +2874,7 @@ const helpFormHTML=()=>`<strong>Still need help?</strong><form id="helpform" nov
 
 /* ---------- display ---------- */
 let idleT=0;
-function renderDisplay(){const w=W()||S.walls[0];S.cur=w.id;const live=w.status==='live';
+function renderDisplay(){const w=W()||S.walls[0];S.cur=w.id;const live=w.status==='live';if(w.status==='paused'){renderPausedDisplay(w);return}
  app.innerHTML=`<div class="display idle" id="dsp"><div id="dstage" style="display:contents"></div><div class="dctl" role="toolbar" aria-label="Display controls"><button class="btn sm" data-act="exitdisp">${ico('back','sm')} Back to editor</button></div></div>`;
  const o=()=>({live:true,hideChrome:W()&&W().status==='live'});o.wall=()=>liveWall(W()||S.walls[0]);stage=Stage($('#dstage'),o);stage.refresh();const sid=(()=>{try{let x=sessionStorage.getItem('walls.sid');if(!x){x=uid();sessionStorage.setItem('walls.sid',x)}return x}catch(e){return 'tab'}})();const beat=()=>{try{const o=readSessions(w.id),now=Date.now();Object.keys(o).forEach(k=>{if(now-o[k].last>600000)delete o[k]});if(!o[sid])o[sid]={name:'Display '+(Object.keys(o).length+1),first:now};o[sid].last=now;localStorage.setItem('walls.sess.'+w.id,JSON.stringify(o))}catch(e){}};beat();dispHB=setInterval(beat,5000);
  const d=$('#dsp');const wake=()=>{d.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>d.classList.add('idle'),3000)};
@@ -2586,13 +2890,13 @@ async function initCloud(){if(cloud.state==='none')return;
  if(cloud.state==='ready'&&cloud.admin){startInbox();if(W()&&(view==='editor'||view==='display'))pushPublic(W())}
  if(view==='submit')renderSubmit();else if(view==='editor'&&$('#editor'))renderPanel()}
 let pubT=0,pubSig='';
-function pushPublic(w){if(cloud.state!=='ready'||!cloud.admin||!w)return;clearTimeout(pubT);pubT=setTimeout(()=>{const lc=liveCfg(w),a=lc.audience;const doc={wallId:w.id,name:w.name,title:lc.title,bg:lc.bg,audience:{enabled:!!a.enabled,cta:a.cta,cooldown:a.cooldown,consent:a.consent,fields:a.fields},moderation:{words:w.config.audience.moderation.words.slice(0,200),profanity:!!w.config.moderation.profanity}};const sig=JSON.stringify(doc);if(sig===pubSig)return;pubSig=sig;cloud.db.doc('public/active').set({...doc,updated:Date.now()}).catch(()=>{pubSig=''})},700)}
+function pushPublic(w){if(cloud.state!=='ready'||!cloud.admin||!w)return;clearTimeout(pubT);pubT=setTimeout(()=>{const lc=liveCfg(w),a=lc.audience;const doc={wallId:w.id,name:w.name,title:lc.title,bg:lc.bg,audience:{enabled:!!a.enabled&&w.status!=='paused',cta:a.cta,cooldown:a.cooldown,consent:a.consent,fields:a.fields},moderation:{words:w.config.audience.moderation.words.slice(0,200),profanity:!!w.config.moderation.profanity}};const sig=JSON.stringify(doc);if(sig===pubSig)return;pubSig=sig;cloud.db.doc('public/active').set({...doc,updated:Date.now()}).catch(()=>{pubSig=''})},700)}
 let inboxOff=null;
 const IMGOK=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
 function startInbox(){if(inboxOff||cloud.state!=='ready'||!cloud.admin)return;
  inboxOff=cloud.db.collection('inbox').onSnapshot(snap=>{const added=[];snap.docs.forEach(d=>{const dd=d.data()||{};mergeVisits(dd.visits);const posts=dd.posts||{};Object.keys(posts).forEach(pid=>{const r=posts[pid]||{};const w=S.walls.find(x=>x.id===r.wallId);if(!w||w.posts.some(p=>p.id===pid))return;added.push({w,p:mergePost(w,pid,r,d.id)})})});if(visitsNew){visitsNew=false;save();if(view==='editor'&&ed.area==='reports')renderPanel(true)}if(added.length)afterMerge(added)},()=>{inboxOff=null})}
-function mergePost(w,pid,r,by){const c=w.config;const text=String(r.text||'').slice(0,280),author=String(r.author||'Guest').slice(0,60);const reason=moderate(text+' '+author,c,'Audience');const st=incomingStatus(c,reason,'Audience');const img=typeof r.img==='string'&&IMGOK.test(r.img)?r.img:'';
- const p={id:String(pid),author,by:by||'',source:'Audience',type:img?'image':'text',img,lang:'English',sentiment:'Neutral',text,hue:Number(r.hue)||200,time:Number(r.time)||Date.now(),status:st,approvedAt:st==='approved'?Date.now():0,reason:reason||'',contact:r.contact&&typeof r.contact==='object'?{email:String(r.contact.email||''),phone:String(r.contact.phone||'')}:{}};
+function mergePost(w,pid,r,by){const c=w.config;const text=String(r.text||'').slice(0,280),author=String(r.author||'Guest').slice(0,60);const reason=moderate(text+' '+author,c,'Audience');const ar=aiArrival(c,reason,'Audience',text,author),st=ar.st;const img=typeof r.img==='string'&&IMGOK.test(r.img)?r.img:'';
+ const p={id:String(pid),author,by:by||'',source:'Audience',type:img?'image':'text',img,lang:'English',sentiment:'Neutral',text,hue:Number(r.hue)||200,time:Number(r.time)||Date.now(),status:st,approvedAt:st==='approved'?Date.now():0,reason:ar.reason,contact:r.contact&&typeof r.contact==='object'?{email:String(r.contact.email||''),phone:String(r.contact.phone||'')}:{}};
  w.posts.unshift(p);w.updated=Date.now();return p}
 function afterMerge(added){save();const fresh=added.filter(x=>Date.now()-x.p.time<180000);
  if(view==='editor'){renderChrome();if(ed.page==='moderation'||(!ed.page&&!ed.q&&ed.area==='content'))renderPanel();stage&&stage.refresh()}
@@ -2615,7 +2919,7 @@ function renderSubmit(){
   const to=setTimeout(()=>{if(view==='submit')guestMsg('We can’t reach the wall','Check your connection, then scan the code again.')},10000);
   cloud.db.doc('public/active').get().then(s=>{clearTimeout(to);if(view!=='submit')return;if(!s.exists){guestMsg('This wall isn’t taking posts yet','Ask the organizer to open it, then scan the code again.');return}const d=s.data()||{};renderGuestForm({wallId:d.wallId,title:d.title,bg:d.bg,audience:d.audience,moderation:d.moderation},'cloud')}).catch(()=>{clearTimeout(to);if(view==='submit')guestMsg('We can’t load the form','Please try again in a moment.')});return}
  if(cloud.state==='off'){guestMsg('Sign in to post','Posting needs you to be signed in to Claude with access to this page. Ask the organizer to share it with you.');return}
- const w=W()||S.walls.find(x=>x.config.audience.enabled)||S.walls[0];if(!w){guestMsg('Nothing to post to yet','The organizer hasn’t set up a wall.');return}S.cur=w.id;const lc=liveCfg(w);renderGuestForm({wallId:w.id,title:lc.title,bg:lc.bg,audience:lc.audience,moderation:{words:w.config.audience.moderation.words,profanity:!!w.config.moderation.profanity}},'local')}
+ const w=W()||S.walls.find(x=>x.config.audience.enabled)||S.walls[0];if(!w){guestMsg('Nothing to post to yet','The organizer hasn’t set up a wall.');return}S.cur=w.id;if(w.status==='paused'){guestMsg('Posting is paused','This wall is taking a short break. Please try again soon.');return}const lc=liveCfg(w);renderGuestForm({wallId:w.id,title:lc.title,bg:lc.bg,audience:lc.audience,moderation:{words:w.config.audience.moderation.words,profanity:!!w.config.moderation.profanity}},'local')}
 const deviceId=()=>{try{let d=localStorage.getItem('walls.did');if(!d){d=uid();localStorage.setItem('walls.did',d)}return d}catch(e){return 'local'}};
 function trackVisit(cfg,mode){if(mode==='cloud'){if(!cloud.admin)recordVisit(cfg.wallId);return}const w=S.walls.find(x=>x.id===cfg.wallId);if(w){(w.visitLog=w.visitLog||[]).push(Date.now());if(w.visitLog.length>3000)w.visitLog.shift();save()}}
 async function recordVisit(wallId){try{if(!cloud.uid||!cloud.db)return;const ref=cloud.db.doc('inbox/'+cloud.uid);const sn=await ref.get();const d=sn.exists?(sn.data()||{}):{};const visits={...(d.visits||{})};visits[uid()]={wallId,time:Date.now()};const ks=Object.keys(visits).sort((x,y)=>visits[x].time-visits[y].time);while(ks.length>30)delete visits[ks.shift()];await ref.set({...d,uid:cloud.uid,posts:d.posts||{},visits})}catch(e){}}
@@ -2659,8 +2963,8 @@ function renderGuestForm(cfg,mode){const a=cfg.audience;
   const stamp=()=>{try{localStorage.setItem(lk,String(Date.now()))}catch(x){}};
   if(mode==='cloud'){try{await sendToInbox(id,{wallId:cfg.wallId,author,text,img:photo||'',hue,time:Date.now(),contact:{email:v('email'),phone:v('phone')}})}catch(err){btn.disabled=false;$('#e-consent').textContent=cloudErr(err);return}
    stamp();showDone('Thanks, '+(v('name')||'friend')+'!','Your post was sent to the organizer.');return}
-  const w=S.walls.find(x=>x.id===cfg.wallId);const c=w.config;const r=moderate(text+' '+author,c,'Audience');const st=incomingStatus(c,r,'Audience');
-  const p={id,author,by:deviceId(),source:'Audience',type:photo?'image':'text',img:photo||'',lang:'English',sentiment:'Neutral',text,hue,time:Date.now(),status:st,approvedAt:st==='approved'?Date.now():0,reason:r||'',contact:{email:v('email'),phone:v('phone')}};
+  const w=S.walls.find(x=>x.id===cfg.wallId);const c=w.config;const r=moderate(text+' '+author,c,'Audience');const ar=aiArrival(c,r,'Audience',text,author),st=ar.st;
+  const p={id,author,by:deviceId(),source:'Audience',type:photo?'image':'text',img:photo||'',lang:'English',sentiment:'Neutral',text,hue,time:Date.now(),status:st,approvedAt:st==='approved'?Date.now():0,reason:ar.reason,contact:{email:v('email'),phone:v('phone')}};
   w.posts.unshift(p);w.updated=Date.now();save();stamp();
   showDone('Thanks, '+(v('name')||'friend')+'!',st==='approved'?'Your post is on the wall.':'Your post is waiting for the organizer to approve it.')})}
 function showDone(h,p){const f=$('.phone .gform');if(!f)return;f.outerHTML=`<div class="done"><span class="okc">${ico('check','lg')}</span><h2>${esc(h)}</h2><p style="margin:0;color:var(--mut)">${esc(p)}</p><button class="btn" data-act="again">Send another</button></div>`}
